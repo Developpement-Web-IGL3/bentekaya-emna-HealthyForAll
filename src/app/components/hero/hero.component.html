@@ -1,0 +1,46 @@
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="pill">Nutrition thérapeutique · conçue par des diététiciens</span>
+      <h1>Des repas qui soignent, livrés chez vous.</h1>
+      <p class="lead">
+        Diabète, cœur, reins, cancer, grossesse, ménopause… Chaque plat respecte votre régime à la
+        lettre, avec le goût de la cuisine tunisienne.
+      </p>
+      <div class="hero-actions">
+        <a href="#profil" class="btn btn-accent">Choisir mon régime</a>
+        <a href="#professionnels" class="btn btn-outline">Parler à une diététicienne</a>
+      </div>
+      <ul class="trust">
+        <li *ngFor="let point of trustPoints">✓ {{ point }}</li>
+      </ul>
+    </div>
+
+    <aside class="picker" id="profil" aria-labelledby="picker-title">
+      <h2 id="picker-title" class="picker-title">Quel est votre besoin ?</h2>
+      <p class="picker-sub">Sélectionnez un profil pour voir les menus adaptés.</p>
+
+      <div class="picker-chips" role="radiogroup" aria-label="Profils">
+        <button
+          *ngFor="let regime of regimes"
+          type="button"
+          class="chip"
+          role="radio"
+          [class.is-active]="selected?.id === regime.id"
+          [attr.aria-checked]="selected?.id === regime.id"
+          (click)="select(regime)"
+        >
+          {{ regime.name }}
+        </button>
+      </div>
+
+      <div *ngIf="selected" class="picker-result" aria-live="polite">
+        <span class="picker-label">Profil sélectionné</span>
+        <strong>{{ selected.name }}</strong>
+        <p>{{ selected.description }}</p>
+      </div>
+
+      <a href="#formules" class="btn btn-primary btn-block">Voir les formules</a>
+    </aside>
+  </div>
+</section>

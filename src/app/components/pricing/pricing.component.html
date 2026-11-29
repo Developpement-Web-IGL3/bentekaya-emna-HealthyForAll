@@ -1,0 +1,26 @@
+<section class="section" id="formules">
+  <div class="container">
+    <h2 class="section-title">Nos formules</h2>
+    <p class="subtitle">Sans engagement. Tarif dégressif à partir de 2 personnes.</p>
+
+    <div class="plans">
+      <article *ngFor="let plan of plans" class="plan" [class.is-featured]="plan.featured">
+        <span *ngIf="plan.badge" class="badge">{{ plan.badge }}</span>
+        <h3>{{ plan.name }}</h3>
+        <p class="plan-desc">{{ plan.description }}</p>
+        <p class="price">
+          <strong>{{ plan.price }}</strong>
+          <span>{{ plan.unit }}</span>
+        </p>
+        <a
+          href="#profil"
+          class="btn btn-block"
+          [class.btn-light]="plan.featured"
+          [class.btn-outline]="!plan.featured"
+        >
+          Choisir
+        </a>
+      </article>
+    </div>
+  </div>
+</section>

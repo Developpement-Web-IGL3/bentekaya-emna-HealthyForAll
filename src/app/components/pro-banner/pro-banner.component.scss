@@ -1,0 +1,39 @@
+.pro {
+  padding-bottom: 72px;
+}
+
+.pro-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--green-100);
+
+  h2 {
+    max-width: 560px;
+    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+}
+
+.pro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 860px) {
+  .pro-box {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px;
+  }
+}

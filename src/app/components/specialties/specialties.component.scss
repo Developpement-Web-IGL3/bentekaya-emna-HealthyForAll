@@ -1,0 +1,113 @@
+.specialties {
+  background: var(--surface);
+}
+
+.section-title {
+  max-width: 560px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  --tag-bg: var(--tag-chronic-bg);
+  --tag-fg: var(--tag-chronic-fg);
+
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+
+  &:hover {
+    border-color: var(--tag-fg);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+
+  &[data-category='support'] {
+    --tag-bg: var(--tag-support-bg);
+    --tag-fg: var(--tag-support-fg);
+  }
+
+  &[data-category='women'] {
+    --tag-bg: var(--tag-women-bg);
+    --tag-fg: var(--tag-women-fg);
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  p {
+    flex: 1;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+}
+
+.tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.highlight {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green-900);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

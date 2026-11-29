@@ -1,1 +1,211 @@
-/* You can add global styles to this file, and also import other style files */
+/* Design tokens + shared primitives (buttons, chips, layout). Component-specific styles live in each component. */
+:root {
+  --green-900: #1d3b2c;
+  --green-800: #24493a;
+  --green-100: #e3ebe5;
+  --green-50: #f1f5f1;
+  --accent: #c4471c;
+  --accent-hover: #a83b16;
+  --ink: #18241d;
+  --ink-soft: #55625a;
+  --ink-muted: #7c877f;
+  --bg: #f5f7f3;
+  --surface: #ffffff;
+  --surface-soft: #fbfcf9;
+  --border: #e2e7e0;
+
+  --tag-chronic-bg: #e3f1ec;
+  --tag-chronic-fg: #2c7a5f;
+  --tag-support-bg: #eeeafb;
+  --tag-support-fg: #6b4fc4;
+  --tag-women-bg: #fbe8ef;
+  --tag-women-fg: #c23f6e;
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 12px 40px rgba(29, 59, 44, 0.08);
+
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--green-900);
+  margin: 0;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 88px 0;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-primary {
+  background: var(--green-900);
+  color: #fff;
+
+  &:hover {
+    background: var(--green-800);
+  }
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--green-900);
+  color: var(--green-900);
+
+  &:hover {
+    background: var(--green-900);
+    color: #fff;
+  }
+}
+
+.btn-light {
+  background: #fff;
+  color: var(--green-900);
+
+  &:hover {
+    background: var(--green-100);
+  }
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Chips (filters, profile pickers) */
+.chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+
+  &:hover {
+    border-color: var(--green-900);
+  }
+
+  &.is-active {
+    background: var(--green-900);
+    border-color: var(--green-900);
+    color: #fff;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}

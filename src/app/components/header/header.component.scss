@@ -1,0 +1,99 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245, 247, 243, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 68px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--green-900);
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--green-900);
+  color: #fff;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  margin: 0 auto;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+
+  a:hover {
+    color: var(--green-900);
+  }
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: auto;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+
+  span {
+    width: 20px;
+    height: 2px;
+    background: var(--green-900);
+    border-radius: 2px;
+  }
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 16px 20px;
+  border-top: 1px solid var(--border);
+
+  a:not(.btn) {
+    padding: 12px 0;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .btn {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 920px) {
+  .nav,
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+@media (min-width: 921px) {
+  .mobile-nav {
+    display: none;
+  }
+}

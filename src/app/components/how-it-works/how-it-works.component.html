@@ -1,0 +1,12 @@
+<section class="section" id="comment-ca-marche">
+  <div class="container">
+    <h2 class="section-title">Comment ça marche</h2>
+    <ol class="steps">
+      <li *ngFor="let step of steps" class="step">
+        <span class="step-number">{{ step.number }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.description }}</p>
+      </li>
+    </ol>
+  </div>
+</section>
