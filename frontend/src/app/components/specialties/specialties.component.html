@@ -3,14 +3,13 @@
     <span class="eyebrow">Nos spécialités</span>
     <h2 class="section-title">11 régimes, une seule cuisine exigeante.</h2>
 
-    <div class="filters" role="tablist" aria-label="Filtrer les régimes">
+    <div class="filters" role="group" aria-label="Filtrer les régimes">
       <button
         *ngFor="let filter of filters"
         type="button"
         class="chip"
-        role="tab"
         [class.is-active]="activeFilter === filter.id"
-        [attr.aria-selected]="activeFilter === filter.id"
+        [attr.aria-pressed]="activeFilter === filter.id"
         (click)="setFilter(filter)"
       >
         {{ filter.label }}

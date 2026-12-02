@@ -1,7 +1,24 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "angular", "runtimeExecutable": "npm", "runtimeArgs": ["start"], "port": 4200 },
-    { "name": "dist-static", "runtimeExecutable": "node", "runtimeArgs": ["C:/Users/user/AppData/Local/Temp/claude/9d68de71deb6ecf3/b461930e-c589-476b-8e18-23fafe507ee4/scratchpad/serve.js", "dist/healthy-for-all/browser"], "port": 4300 }
+    {
+      "name": "angular",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "frontend",
+        "start"
+      ],
+      "port": 4200
+    },
+    {
+      "name": "dist-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/user/AppData/Local/Temp/claude/9d68de71deb6ecf3/b461930e-c589-476b-8e18-23fafe507ee4/scratchpad/serve.js",
+        "frontend/dist/healthy-for-all/browser"
+      ],
+      "port": 4300
+    }
   ]
 }

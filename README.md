@@ -1,59 +1,63 @@
-# HealthyForAll
+# Healthy for All
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.24.
+Application de repas thérapeutiques livrés chaque semaine (Tunisie). Une personne suivant un régime strict (diabète, cardiaque, rénal, grossesse, post-partum…) choisit son profil et son budget hebdomadaire, puis compose sa semaine de repas (petit-déjeuner, déjeuner, dîner, collation) parmi des plats compatibles. L'application vérifie le respect du régime et du budget avant la commande.
 
-## Development server
+Projet individuel du module **Développement Angular**.
 
-To start a local development server, run:
+## Architecture
 
-```bash
-ng serve
+| Partie | Technologies |
+|---|---|
+| Frontend | Angular 21, SCSS, servi par Nginx |
+| API REST | FastAPI (Python 3.12), documentée avec Swagger UI |
+| Base de données | PostgreSQL 16 |
+| Déploiement | Docker, Docker Compose |
+
+## Structure du dépôt
+
+```
+├── README.md
+├── docker-compose.yml      (à venir)
+├── .env.example            (à venir)
+├── frontend/               application Angular + Dockerfile
+├── backend/                API FastAPI + Dockerfile
+├── docs/                   plan d'exécution, cahier des charges, maquettes, conception
+├── rapport/                rapport (PDF)
+└── presentation/           support de soutenance
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Prérequis
 
-## Code scaffolding
+- Docker Desktop (avec Docker Compose)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Lancement
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+> En cours de mise en place : la commande ci-dessous fonctionnera une fois la conteneurisation terminée.
 
 ```bash
-ng generate --help
+docker compose up --build
 ```
 
-## Building
+## URL d'accès
 
-To build the project run:
+| Service | URL |
+|---|---|
+| Application | http://localhost:4200 |
+| API | http://localhost:5000/api |
+| Swagger UI | http://localhost:5000/swagger |
 
-```bash
-ng build
-```
+## Documentation de l'API
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Capture de Swagger UI : à venir.
 
-## Running unit tests
+## Suivi du projet
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Plan d'exécution : [docs/plan-execution.md](docs/plan-execution.md)
+- Kanban : GitHub Projects « Suivi du projet - Healthy for All » (à créer)
 
-```bash
-ng test
-```
+## Sources
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Documentation Angular](https://angular.dev)
+- [Documentation FastAPI](https://fastapi.tiangolo.com)
+- Polices : [Bricolage Grotesque et Inter](https://fonts.google.com) (Google Fonts)
+- Aide à la conception et au code : Claude Code (Anthropic), utilisé comme assistant ; chaque partie du code a été relue et comprise.

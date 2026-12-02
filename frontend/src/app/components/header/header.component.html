@@ -20,7 +20,7 @@
       type="button"
       class="menu-toggle"
       [attr.aria-expanded]="menuOpen"
-      aria-label="Ouvrir le menu"
+      [attr.aria-label]="menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
       (click)="toggleMenu()"
     >
       <span></span><span></span><span></span>

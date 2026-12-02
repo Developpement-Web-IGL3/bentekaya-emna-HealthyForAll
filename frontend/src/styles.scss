@@ -8,18 +8,18 @@
   --accent-hover: #a83b16;
   --ink: #18241d;
   --ink-soft: #55625a;
-  --ink-muted: #7c877f;
+  --ink-muted: #636e67;
   --bg: #f5f7f3;
   --surface: #ffffff;
   --surface-soft: #fbfcf9;
   --border: #e2e7e0;
 
   --tag-chronic-bg: #e3f1ec;
-  --tag-chronic-fg: #2c7a5f;
+  --tag-chronic-fg: #23674f;
   --tag-support-bg: #eeeafb;
   --tag-support-fg: #6b4fc4;
   --tag-women-bg: #fbe8ef;
-  --tag-women-fg: #c23f6e;
+  --tag-women-fg: #a3325b;
 
   --radius-sm: 10px;
   --radius: 16px;
@@ -175,7 +175,7 @@ button {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 
@@ -187,6 +187,14 @@ button {
     background: var(--green-900);
     border-color: var(--green-900);
     color: #fff;
+  }
+}
+
+/* Touch screens: every tappable control gets a 44px minimum target */
+@media (pointer: coarse) {
+  .chip,
+  .btn {
+    min-height: 44px;
   }
 }
 
