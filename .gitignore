@@ -1,17 +1,36 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
 
-# Node
-/node_modules
+# ---- Frontend (Angular) ----
+frontend/dist/
+frontend/tmp/
+frontend/out-tsc/
+frontend/bazel-out/
+frontend/.angular/
+frontend/coverage/
+node_modules/
 npm-debug.log
 yarn-error.log
+.sass-cache/
+testem.log
+__screenshots__/
 
-# IDEs and editors
+# ---- Backend (Python / FastAPI) ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# ---- IDEs and editors ----
 .idea/
 .project
 .classpath
@@ -19,6 +38,7 @@ yarn-error.log
 *.launch
 .settings/
 *.sublime-workspace
+.history/*
 
 # Visual Studio Code
 .vscode/*
@@ -27,18 +47,10 @@ yarn-error.log
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/mcp.json
-.history/*
 
-# Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-__screenshots__/
+# Claude Code: personal settings stay local
+.claude/settings.local.json
 
-# System files
+# ---- System files ----
 .DS_Store
 Thumbs.db

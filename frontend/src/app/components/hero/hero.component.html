@@ -20,14 +20,13 @@
       <h2 id="picker-title" class="picker-title">Quel est votre besoin ?</h2>
       <p class="picker-sub">Sélectionnez un profil pour voir les menus adaptés.</p>
 
-      <div class="picker-chips" role="radiogroup" aria-label="Profils">
+      <div class="picker-chips" role="group" aria-label="Profils">
         <button
           *ngFor="let regime of regimes"
           type="button"
           class="chip"
-          role="radio"
           [class.is-active]="selected?.id === regime.id"
-          [attr.aria-checked]="selected?.id === regime.id"
+          [attr.aria-pressed]="selected?.id === regime.id"
           (click)="select(regime)"
         >
           {{ regime.name }}

@@ -45,7 +45,7 @@ h1 {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   color: var(--ink-muted);
 }
 
@@ -63,7 +63,7 @@ h1 {
 
 .picker-sub {
   margin: 4px 0 20px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   color: var(--ink-muted);
 }
 
@@ -87,14 +87,14 @@ h1 {
   }
 
   p {
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     color: var(--ink-soft);
   }
 }
 
 .picker-label {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
