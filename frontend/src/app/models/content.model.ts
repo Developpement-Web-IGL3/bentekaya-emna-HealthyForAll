@@ -11,5 +11,8 @@ export interface ValueItem {
 
 export interface NavLink {
   label: string;
-  anchor: string;
+  /** Route to open, e.g. "/" or "/plats". */
+  path: string;
+  /** Optional section id on that page, e.g. "specialites" for /#specialites. */
+  fragment?: string;
 }

@@ -1,0 +1,1398 @@
+[
+  {
+    "id": 1,
+    "slug": "bsissa-orge-lait",
+    "nom": "Bsissa à l'orge et au lait, sans sucre",
+    "cuisine": "Tunisienne",
+    "description": "La bsissa tunisienne (orge grillée, pois chiches, fenugrec, anis) délayée dans du lait, relevée d'un filet d'huile d'olive et d'amandes. Sans sucre ajouté.",
+    "prix": 5.5,
+    "poids": 250,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
+    "indexGlycemique": "moyen",
+    "ingredients": [
+      { "nom": "Bsissa d'orge (orge grillée, pois chiches, fenugrec, anis)", "quantite": "40 g" },
+      { "nom": "Lait demi-écrémé pasteurisé", "quantite": "200 ml" },
+      { "nom": "Amandes concassées", "quantite": "10 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" }
+    ],
+    "macros": { "calories": 335, "proteines": 15, "glucides": 42, "sucres": 11, "fibres": 6, "lipides": 12, "graissesSaturees": 3 },
+    "micros": { "sodium": 120, "potassium": 520, "calcium": 320, "fer": 2.8, "magnesium": 85, "folates": 60, "vitamineC": 2, "vitamineD": 0.2 },
+    "allergenes": ["gluten", "lait", "fruits à coque"],
+    "atouts": [
+      "Glucides complexes de l'orge, sans sucre ajouté",
+      "Calcium du lait pour les os",
+      "Rassasie jusqu'au déjeuner"
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "omelette-epinards-pain-orge",
+    "nom": "Omelette aux épinards et pain d'orge",
+    "cuisine": "Méditerranéenne",
+    "description": "Omelette de deux œufs cuits à cœur, épinards et oignon fondants, servie avec une tranche de pain d'orge.",
+    "prix": 6,
+    "poids": 230,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Œufs", "quantite": "2" },
+      { "nom": "Épinards frais", "quantite": "80 g" },
+      { "nom": "Oignon", "quantite": "20 g" },
+      { "nom": "Pain d'orge", "quantite": "40 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" }
+    ],
+    "macros": { "calories": 295, "proteines": 18, "glucides": 22, "sucres": 3, "fibres": 5, "lipides": 15, "graissesSaturees": 4 },
+    "micros": { "sodium": 380, "potassium": 560, "calcium": 140, "fer": 3.6, "magnesium": 75, "folates": 160, "vitamineC": 12, "vitamineD": 2 },
+    "allergenes": ["œufs", "gluten"],
+    "atouts": [
+      "Œufs cuits à cœur, sans risque pendant la grossesse",
+      "Folates et fer des épinards",
+      "Peu de glucides, idéal pour la glycémie du matin"
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "yaourt-grec-avoine-lin-fruits-rouges",
+    "nom": "Yaourt grec, avoine, lin et fruits rouges",
+    "cuisine": "Grecque",
+    "description": "Yaourt grec pasteurisé, flocons d'avoine, graines de lin moulues et fruits rouges, parfumé à la cannelle.",
+    "prix": 5,
+    "poids": 270,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["grossesse", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Yaourt grec nature pasteurisé", "quantite": "150 g" },
+      { "nom": "Flocons d'avoine", "quantite": "30 g" },
+      { "nom": "Graines de lin moulues", "quantite": "10 g" },
+      { "nom": "Fruits rouges", "quantite": "80 g" },
+      { "nom": "Cannelle", "quantite": "1 pincée" }
+    ],
+    "macros": { "calories": 280, "proteines": 18, "glucides": 32, "sucres": 10, "fibres": 7, "lipides": 9, "graissesSaturees": 3 },
+    "micros": { "sodium": 70, "potassium": 420, "calcium": 230, "fer": 1.9, "magnesium": 90, "folates": 35, "vitamineC": 20, "vitamineD": 0.1 },
+    "allergenes": ["lait", "gluten"],
+    "atouts": [
+      "Lignanes du lin, des phyto-œstrogènes doux pour la ménopause",
+      "Fibres solubles de l'avoine qui lissent la glycémie",
+      "Protéines du yaourt grec"
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "bouillie-avoine-dattes-amandes",
+    "nom": "Bouillie d'avoine aux dattes et amandes",
+    "cuisine": "Tunisienne",
+    "description": "Flocons d'avoine cuits dans le lait, dattes deglet nour, amandes et une touche d'eau de fleur d'oranger.",
+    "prix": 5.5,
+    "poids": 300,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["grossesse", "post-partum"],
+    "indexGlycemique": "moyen",
+    "ingredients": [
+      { "nom": "Flocons d'avoine", "quantite": "50 g" },
+      { "nom": "Lait demi-écrémé pasteurisé", "quantite": "200 ml" },
+      { "nom": "Dattes deglet nour", "quantite": "3 (24 g)" },
+      { "nom": "Amandes effilées", "quantite": "15 g" },
+      { "nom": "Eau de fleur d'oranger", "quantite": "1 c. à café" }
+    ],
+    "macros": { "calories": 460, "proteines": 16, "glucides": 66, "sucres": 30, "fibres": 7, "lipides": 15, "graissesSaturees": 3 },
+    "micros": { "sodium": 110, "potassium": 690, "calcium": 330, "fer": 2.9, "magnesium": 130, "folates": 40, "vitamineC": 1, "vitamineD": 0.2 },
+    "allergenes": ["lait", "gluten", "fruits à coque"],
+    "atouts": [
+      "Énergie durable pour l'allaitement et la récupération",
+      "Dattes deglet nour : fer, potassium et fibres",
+      "Plat chaud et réconfortant"
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "tartine-ricotta-tomate-zaatar",
+    "nom": "Tartine ricotta, tomate et zaatar",
+    "cuisine": "Libanaise",
+    "description": "Pain complet grillé, ricotta pasteurisée, tomate fraîche et zaatar, avec quelques rondelles de concombre.",
+    "prix": 4.5,
+    "poids": 220,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["grossesse", "diabete-type-1", "menopause"],
+    "indexGlycemique": "moyen",
+    "ingredients": [
+      { "nom": "Pain complet", "quantite": "60 g" },
+      { "nom": "Ricotta pasteurisée", "quantite": "60 g" },
+      { "nom": "Tomate", "quantite": "80 g" },
+      { "nom": "Concombre", "quantite": "40 g" },
+      { "nom": "Zaatar (thym, sésame, sumac)", "quantite": "1 c. à café" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" }
+    ],
+    "macros": { "calories": 270, "proteines": 13, "glucides": 30, "sucres": 5, "fibres": 5, "lipides": 11, "graissesSaturees": 4 },
+    "micros": { "sodium": 390, "potassium": 380, "calcium": 190, "fer": 1.8, "magnesium": 60, "folates": 45, "vitamineC": 14, "vitamineD": 0.1 },
+    "allergenes": ["gluten", "lait", "sésame"],
+    "atouts": [
+      "Ricotta pasteurisée : du calcium sans risque de listériose",
+      "Pain complet riche en fibres",
+      "Glucides comptés : 30 g"
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "chakchouka-oeufs-bien-cuits",
+    "nom": "Chakchouka aux œufs bien cuits",
+    "cuisine": "Tunisienne",
+    "description": "Poivrons et tomates mijotés au carvi et à l'ail, deux œufs cuits à cœur, un morceau de pain d'orge pour saucer.",
+    "prix": 6.5,
+    "poids": 330,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Poivrons", "quantite": "100 g" },
+      { "nom": "Tomates", "quantite": "120 g" },
+      { "nom": "Oignon", "quantite": "30 g" },
+      { "nom": "Œufs", "quantite": "2" },
+      { "nom": "Pain d'orge", "quantite": "30 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
+      { "nom": "Ail, carvi", "quantite": "1 pincée" }
+    ],
+    "macros": { "calories": 285, "proteines": 15, "glucides": 20, "sucres": 9, "fibres": 5, "lipides": 16, "graissesSaturees": 4 },
+    "micros": { "sodium": 420, "potassium": 720, "calcium": 90, "fer": 2.8, "magnesium": 55, "folates": 110, "vitamineC": 120, "vitamineD": 2 },
+    "allergenes": ["œufs", "gluten"],
+    "atouts": [
+      "Vitamine C des poivrons, qui aide à absorber le fer",
+      "Peu de glucides, IG bas",
+      "Œufs cuits à cœur"
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "pudding-chia-soja-pomme",
+    "nom": "Pudding de chia au lait de soja et pomme",
+    "cuisine": "Healthy",
+    "description": "Graines de chia gonflées une nuit dans du lait de soja enrichi, dés de pomme, noix et cannelle.",
+    "prix": 5,
+    "poids": 280,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Lait de soja enrichi en calcium et vitamine D", "quantite": "200 ml" },
+      { "nom": "Graines de chia", "quantite": "25 g" },
+      { "nom": "Pomme", "quantite": "80 g" },
+      { "nom": "Noix", "quantite": "10 g" },
+      { "nom": "Cannelle", "quantite": "1 pincée" }
+    ],
+    "macros": { "calories": 265, "proteines": 11, "glucides": 22, "sucres": 10, "fibres": 11, "lipides": 15, "graissesSaturees": 1.5 },
+    "micros": { "sodium": 95, "potassium": 430, "calcium": 360, "fer": 2.6, "magnesium": 120, "folates": 45, "vitamineC": 4, "vitamineD": 1.5 },
+    "allergenes": ["soja", "fruits à coque"],
+    "atouts": [
+      "Isoflavones du soja, étudiées pour les bouffées de chaleur",
+      "Lait de soja enrichi en calcium et vitamine D",
+      "11 g de fibres pour une glycémie stable"
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "couscous-orge-poulet-legumes",
+    "nom": "Couscous d'orge au poulet et légumes",
+    "cuisine": "Tunisienne",
+    "description": "Belboula (couscous d'orge) cuit à la vapeur, poulet, carottes, courgettes, navet et pois chiches, sauce légèrement relevée.",
+    "prix": 15,
+    "poids": 450,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
+    "indexGlycemique": "moyen",
+    "ingredients": [
+      { "nom": "Couscous d'orge (cuit)", "quantite": "150 g" },
+      { "nom": "Blanc de poulet", "quantite": "110 g" },
+      { "nom": "Carottes, courgettes, navet", "quantite": "150 g" },
+      { "nom": "Pois chiches", "quantite": "30 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
+      { "nom": "Harissa douce, curcuma, tabel", "quantite": "1 c. à café" }
+    ],
+    "macros": { "calories": 475, "proteines": 34, "glucides": 55, "sucres": 7, "fibres": 10, "lipides": 13, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 520, "potassium": 820, "calcium": 80, "fer": 3.2, "magnesium": 95, "folates": 70, "vitamineC": 18, "vitamineD": 0.2 },
+    "allergenes": ["gluten"],
+    "atouts": [
+      "Orge : fibres bêta-glucanes et IG plus bas que le blé",
+      "Plat tunisien complet et équilibré",
+      "55 g de glucides comptés pour ajuster l'insuline"
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "loubia-boeuf-maigre",
+    "nom": "Loubia au bœuf maigre",
+    "cuisine": "Tunisienne",
+    "description": "Ragoût de haricots blancs à la tomate, à l'ail et au cumin, avec des morceaux de bœuf maigre et un peu de pain d'orge.",
+    "prix": 13.5,
+    "poids": 420,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Haricots blancs (cuits)", "quantite": "180 g" },
+      { "nom": "Bœuf maigre", "quantite": "90 g" },
+      { "nom": "Sauce tomate maison", "quantite": "80 g" },
+      { "nom": "Pain d'orge", "quantite": "30 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" },
+      { "nom": "Ail, cumin, laurier", "quantite": "1 pincée" }
+    ],
+    "macros": { "calories": 430, "proteines": 33, "glucides": 48, "sucres": 6, "fibres": 14, "lipides": 12, "graissesSaturees": 3.5 },
+    "micros": { "sodium": 560, "potassium": 1050, "calcium": 130, "fer": 6, "magnesium": 120, "folates": 140, "vitamineC": 10, "vitamineD": 0.1 },
+    "allergenes": ["gluten"],
+    "atouts": [
+      "6 mg de fer, idéal pour reconstituer les réserves",
+      "14 g de fibres : les glucides passent lentement dans le sang",
+      "Légumineuses riches en folates"
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "daurade-grillee-mechouia-boulgour",
+    "nom": "Daurade grillée, salade méchouia et boulgour",
+    "cuisine": "Tunisienne",
+    "description": "Filet de daurade grillé au citron, salade méchouia de poivrons et tomates grillés, boulgour aux herbes.",
+    "prix": 17.5,
+    "poids": 470,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Filet de daurade", "quantite": "150 g" },
+      { "nom": "Salade méchouia (poivrons, tomates, ail grillés)", "quantite": "150 g" },
+      { "nom": "Boulgour (cuit)", "quantite": "120 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
+      { "nom": "Citron, persil", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 420, "proteines": 36, "glucides": 38, "sucres": 7, "fibres": 8, "lipides": 14, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 450, "potassium": 900, "calcium": 90, "fer": 2.4, "magnesium": 110, "folates": 65, "vitamineC": 95, "vitamineD": 4.5 },
+    "allergenes": ["poisson", "gluten"],
+    "atouts": [
+      "Poisson maigre peu chargé en mercure, sûr pendant la grossesse",
+      "Oméga-3 et vitamine D",
+      "Boulgour à IG bas"
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "mloukhia-boeuf",
+    "nom": "Mloukhia au bœuf (version allégée)",
+    "cuisine": "Tunisienne",
+    "description": "Le ragoût tunisien de corète longuement mijoté avec du bœuf maigre et du laurier, en version allégée en huile, avec du pain d'orge.",
+    "prix": 14.5,
+    "poids": 380,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Poudre de corète (mloukhia)", "quantite": "15 g" },
+      { "nom": "Bœuf maigre", "quantite": "100 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à soupe" },
+      { "nom": "Pain d'orge", "quantite": "40 g" },
+      { "nom": "Ail, laurier", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 385, "proteines": 30, "glucides": 26, "sucres": 2, "fibres": 9, "lipides": 18, "graissesSaturees": 4.5 },
+    "micros": { "sodium": 480, "potassium": 780, "calcium": 210, "fer": 5.5, "magnesium": 95, "folates": 90, "vitamineC": 8, "vitamineD": 0.1 },
+    "allergenes": ["gluten"],
+    "atouts": [
+      "Corète riche en fer, calcium et fibres",
+      "Trois fois moins d'huile que la recette traditionnelle",
+      "Peu de glucides"
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "salade-lentilles-saumon-epinards",
+    "nom": "Salade tiède de lentilles, saumon et épinards",
+    "cuisine": "Méditerranéenne",
+    "description": "Lentilles vertes, pavé de saumon bien cuit au four, jeunes pousses d'épinards, oignon rouge et vinaigrette citron.",
+    "prix": 18,
+    "poids": 360,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Lentilles vertes (cuites)", "quantite": "150 g" },
+      { "nom": "Saumon cuit au four", "quantite": "100 g" },
+      { "nom": "Jeunes pousses d'épinards", "quantite": "50 g" },
+      { "nom": "Oignon rouge", "quantite": "20 g" },
+      { "nom": "Vinaigrette citron et huile d'olive", "quantite": "1 c. à soupe" },
+      { "nom": "Persil", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 435, "proteines": 36, "glucides": 32, "sucres": 3, "fibres": 11, "lipides": 18, "graissesSaturees": 3 },
+    "micros": { "sodium": 330, "potassium": 1020, "calcium": 70, "fer": 5.2, "magnesium": 105, "folates": 280, "vitamineC": 20, "vitamineD": 9 },
+    "allergenes": ["poisson"],
+    "atouts": [
+      "Saumon bien cuit : oméga-3 DHA pour le cerveau du bébé",
+      "280 µg de folates",
+      "Vitamine D pour les os à la ménopause"
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "tajine-poulet-epinards",
+    "nom": "Tajine tunisien au poulet et épinards",
+    "cuisine": "Tunisienne",
+    "description": "Le tajine tunisien, gratin d'œufs cuit au four, garni de poulet, d'épinards et de fromage pasteurisé, avec une salade verte.",
+    "prix": 13,
+    "poids": 340,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Œufs", "quantite": "2" },
+      { "nom": "Blanc de poulet", "quantite": "80 g" },
+      { "nom": "Épinards", "quantite": "100 g" },
+      { "nom": "Fromage râpé pasteurisé", "quantite": "20 g" },
+      { "nom": "Pain complet", "quantite": "30 g" },
+      { "nom": "Salade verte, persil", "quantite": "50 g" }
+    ],
+    "macros": { "calories": 400, "proteines": 37, "glucides": 18, "sucres": 3, "fibres": 5, "lipides": 20, "graissesSaturees": 7 },
+    "micros": { "sodium": 540, "potassium": 760, "calcium": 280, "fer": 4, "magnesium": 95, "folates": 190, "vitamineC": 25, "vitamineD": 2.2 },
+    "allergenes": ["œufs", "lait", "gluten"],
+    "atouts": [
+      "Riche en protéines pour la récupération",
+      "Calcium du fromage pasteurisé",
+      "Seulement 18 g de glucides"
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "bol-quinoa-pois-chiches-betterave-feta",
+    "nom": "Bol de quinoa, pois chiches, betterave et feta",
+    "cuisine": "Healthy",
+    "description": "Quinoa, pois chiches rôtis au cumin, betterave, roquette et feta pasteurisée, sauce citron-tahini.",
+    "prix": 12.5,
+    "poids": 400,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Quinoa (cuit)", "quantite": "130 g" },
+      { "nom": "Pois chiches rôtis au cumin", "quantite": "80 g" },
+      { "nom": "Betterave cuite", "quantite": "80 g" },
+      { "nom": "Feta pasteurisée", "quantite": "30 g" },
+      { "nom": "Roquette", "quantite": "30 g" },
+      { "nom": "Sauce citron-tahini", "quantite": "1 c. à soupe" }
+    ],
+    "macros": { "calories": 440, "proteines": 20, "glucides": 52, "sucres": 9, "fibres": 11, "lipides": 17, "graissesSaturees": 5 },
+    "micros": { "sodium": 560, "potassium": 820, "calcium": 210, "fer": 4.2, "magnesium": 140, "folates": 210, "vitamineC": 15, "vitamineD": 0.2 },
+    "allergenes": ["lait", "sésame"],
+    "atouts": [
+      "Option végétarienne complète",
+      "Betterave et pois chiches riches en folates",
+      "Feta pasteurisée, autorisée pendant la grossesse"
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "chorba-frik-poulet",
+    "nom": "Chorba frik au poulet",
+    "cuisine": "Tunisienne",
+    "description": "La soupe tunisienne au blé vert concassé (frik), poulet, tomate, céleri et coriandre fraîche.",
+    "prix": 10.5,
+    "poids": 450,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Frik (blé vert concassé)", "quantite": "40 g" },
+      { "nom": "Blanc de poulet", "quantite": "80 g" },
+      { "nom": "Tomate, céleri, oignon", "quantite": "120 g" },
+      { "nom": "Pois chiches", "quantite": "20 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" },
+      { "nom": "Coriandre, menthe séchée", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 320, "proteines": 24, "glucides": 36, "sucres": 4, "fibres": 8, "lipides": 9, "graissesSaturees": 2 },
+    "micros": { "sodium": 590, "potassium": 560, "calcium": 50, "fer": 2.6, "magnesium": 80, "folates": 45, "vitamineC": 8, "vitamineD": 0.1 },
+    "allergenes": ["gluten", "céleri"],
+    "atouts": [
+      "Soupe chaude et réconfortante, hydratante pendant l'allaitement",
+      "Frik (blé vert) à IG bas",
+      "Digeste le soir"
+    ]
+  },
+  {
+    "id": 16,
+    "slug": "loup-four-legumes-pommes-de-terre",
+    "nom": "Loup au four, légumes et pommes de terre vapeur",
+    "cuisine": "Méditerranéenne",
+    "description": "Filet de loup (bar) cuit au four avec courgettes, tomates et fenouil, citron et thym, pommes de terre vapeur.",
+    "prix": 15.5,
+    "poids": 430,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1"],
+    "indexGlycemique": "moyen",
+    "ingredients": [
+      { "nom": "Filet de loup (bar)", "quantite": "140 g" },
+      { "nom": "Pommes de terre vapeur", "quantite": "150 g" },
+      { "nom": "Courgettes, tomates, fenouil", "quantite": "130 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
+      { "nom": "Citron, thym", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 350, "proteines": 32, "glucides": 33, "sucres": 5, "fibres": 6, "lipides": 10, "graissesSaturees": 2 },
+    "micros": { "sodium": 300, "potassium": 1100, "calcium": 60, "fer": 1.6, "magnesium": 85, "folates": 50, "vitamineC": 35, "vitamineD": 5 },
+    "allergenes": ["poisson"],
+    "atouts": [
+      "Poisson cuit au four, pauvre en mercure",
+      "Potassium des légumes et des pommes de terre",
+      "Glucides comptés : 33 g"
+    ]
+  },
+  {
+    "id": 17,
+    "slug": "lablabi-leger",
+    "nom": "Lablabi léger",
+    "cuisine": "Tunisienne",
+    "description": "Le lablabi tunisien, bouillon de pois chiches au cumin et à l'ail versé sur du pain complet, œuf poché cuit à cœur. Allégé en sel et en huile.",
+    "prix": 9,
+    "poids": 450,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Pois chiches (cuits)", "quantite": "180 g" },
+      { "nom": "Pain complet rassis", "quantite": "40 g" },
+      { "nom": "Œuf poché cuit à cœur", "quantite": "1" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" },
+      { "nom": "Cumin, ail, harissa douce, citron", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 440, "proteines": 23, "glucides": 58, "sucres": 4, "fibres": 14, "lipides": 13, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 620, "potassium": 600, "calcium": 120, "fer": 4.8, "magnesium": 95, "folates": 230, "vitamineC": 6, "vitamineD": 1 },
+    "allergenes": ["œufs", "gluten"],
+    "atouts": [
+      "Le classique tunisien, allégé en sel et en huile",
+      "Œuf cuit à cœur",
+      "Folates et fer des pois chiches"
+    ]
+  },
+  {
+    "id": 18,
+    "slug": "brochettes-dinde-legumes-quinoa",
+    "nom": "Brochettes de dinde, légumes grillés et quinoa",
+    "cuisine": "Méditerranéenne",
+    "description": "Brochettes de dinde marinées au paprika, poivrons, oignon et courgette grillés, quinoa et sauce yaourt-menthe.",
+    "prix": 14,
+    "poids": 420,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Filet de dinde", "quantite": "130 g" },
+      { "nom": "Poivrons, oignon, courgette", "quantite": "150 g" },
+      { "nom": "Quinoa (cuit)", "quantite": "120 g" },
+      { "nom": "Sauce yaourt pasteurisé et menthe", "quantite": "40 g" },
+      { "nom": "Huile d'olive, paprika", "quantite": "1 c. à café" }
+    ],
+    "macros": { "calories": 385, "proteines": 38, "glucides": 34, "sucres": 8, "fibres": 6, "lipides": 11, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 380, "potassium": 850, "calcium": 110, "fer": 3, "magnesium": 120, "folates": 80, "vitamineC": 90, "vitamineD": 0.4 },
+    "allergenes": ["lait"],
+    "atouts": [
+      "Protéines maigres",
+      "Quinoa : protéine complète, IG bas",
+      "Vitamine C des légumes grillés"
+    ]
+  },
+  {
+    "id": 19,
+    "slug": "saute-tofu-brocolis-riz-complet",
+    "nom": "Sauté de tofu, brocolis et riz complet",
+    "cuisine": "Asiatique",
+    "description": "Tofu ferme doré, brocolis croquants, gingembre et sésame, sauce soja réduite en sel, riz complet.",
+    "prix": 12,
+    "poids": 390,
+    "creneaux": ["diner"],
+    "regimes": ["diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Tofu ferme", "quantite": "150 g" },
+      { "nom": "Brocolis", "quantite": "120 g" },
+      { "nom": "Riz complet (cuit)", "quantite": "100 g" },
+      { "nom": "Graines de sésame", "quantite": "5 g" },
+      { "nom": "Sauce soja réduite en sel", "quantite": "1 c. à café" },
+      { "nom": "Gingembre, ail", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 365, "proteines": 26, "glucides": 32, "sucres": 4, "fibres": 7, "lipides": 15, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 450, "potassium": 620, "calcium": 420, "fer": 4.5, "magnesium": 120, "folates": 110, "vitamineC": 85, "vitamineD": 0 },
+    "allergenes": ["soja", "sésame"],
+    "atouts": [
+      "Isoflavones et calcium du tofu",
+      "Brocolis riches en vitamine C",
+      "Riz complet à la place du riz blanc"
+    ]
+  },
+  {
+    "id": 20,
+    "slug": "soupe-lentilles-corail-cumin",
+    "nom": "Soupe de lentilles corail au cumin",
+    "cuisine": "Orientale",
+    "description": "Velouté de lentilles corail, carotte et oignon, relevé au cumin et au citron, avec une cuillerée de yaourt.",
+    "prix": 9.5,
+    "poids": 400,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Lentilles corail (crues)", "quantite": "60 g" },
+      { "nom": "Carotte, oignon", "quantite": "120 g" },
+      { "nom": "Yaourt nature pasteurisé", "quantite": "50 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" },
+      { "nom": "Cumin, citron", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 310, "proteines": 20, "glucides": 40, "sucres": 7, "fibres": 9, "lipides": 8, "graissesSaturees": 2 },
+    "micros": { "sodium": 360, "potassium": 720, "calcium": 110, "fer": 4.2, "magnesium": 70, "folates": 190, "vitamineC": 8, "vitamineD": 0.1 },
+    "allergenes": ["lait"],
+    "atouts": [
+      "Fer et folates des lentilles",
+      "Légère et rassasiante pour le soir",
+      "IG bas"
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "sardines-grillees-fenouil-pain-orge",
+    "nom": "Sardines grillées, salade de fenouil et pain d'orge",
+    "cuisine": "Méditerranéenne",
+    "description": "Sardines fraîches grillées, salade de fenouil et d'orange à l'huile d'olive, pain d'orge.",
+    "prix": 11,
+    "poids": 330,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Sardines fraîches", "quantite": "130 g" },
+      { "nom": "Fenouil et orange", "quantite": "120 g" },
+      { "nom": "Pain d'orge", "quantite": "40 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" },
+      { "nom": "Citron, persil", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 385, "proteines": 30, "glucides": 28, "sucres": 8, "fibres": 6, "lipides": 17, "graissesSaturees": 4 },
+    "micros": { "sodium": 420, "potassium": 780, "calcium": 330, "fer": 3.4, "magnesium": 70, "folates": 50, "vitamineC": 40, "vitamineD": 7 },
+    "allergenes": ["poisson", "gluten"],
+    "atouts": [
+      "Sardines : calcium, vitamine D et oméga-3",
+      "Petit poisson peu chargé en mercure",
+      "Fenouil et orange pour la vitamine C"
+    ]
+  },
+  {
+    "id": 22,
+    "slug": "amandes-dattes",
+    "nom": "Amandes et dattes deglet nour",
+    "cuisine": "Tunisienne",
+    "description": "Une poignée d'amandes et trois dattes deglet nour, la collation énergétique du terroir.",
+    "prix": 3.5,
+    "poids": 45,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "post-partum"],
+    "indexGlycemique": "moyen",
+    "ingredients": [
+      { "nom": "Amandes", "quantite": "20 g" },
+      { "nom": "Dattes deglet nour", "quantite": "3 (24 g)" }
+    ],
+    "macros": { "calories": 200, "proteines": 5, "glucides": 22, "sucres": 17, "fibres": 4, "lipides": 10.5, "graissesSaturees": 1 },
+    "micros": { "sodium": 3, "potassium": 320, "calcium": 65, "fer": 1, "magnesium": 65, "folates": 15, "vitamineC": 0, "vitamineD": 0 },
+    "allergenes": ["fruits à coque"],
+    "atouts": [
+      "Énergie rapide pour les tétées de nuit",
+      "Magnésium des amandes",
+      "Fer et potassium des dattes"
+    ]
+  },
+  {
+    "id": 23,
+    "slug": "yaourt-sesame-cannelle",
+    "nom": "Yaourt nature au sésame et à la cannelle",
+    "cuisine": "Méditerranéenne",
+    "description": "Yaourt nature pasteurisé, graines de sésame torréfiées et cannelle. Sans sucre ajouté.",
+    "prix": 3,
+    "poids": 135,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Yaourt nature pasteurisé", "quantite": "125 g" },
+      { "nom": "Graines de sésame torréfiées", "quantite": "8 g" },
+      { "nom": "Cannelle", "quantite": "1 pincée" }
+    ],
+    "macros": { "calories": 130, "proteines": 7, "glucides": 8, "sucres": 7, "fibres": 1, "lipides": 8, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 60, "potassium": 250, "calcium": 250, "fer": 1.3, "magnesium": 45, "folates": 15, "vitamineC": 1, "vitamineD": 0.1 },
+    "allergenes": ["lait", "sésame"],
+    "atouts": [
+      "250 mg de calcium",
+      "Seulement 8 g de glucides",
+      "Sans sucre ajouté"
+    ]
+  },
+  {
+    "id": 24,
+    "slug": "houmous-batonnets-legumes",
+    "nom": "Houmous et bâtonnets de légumes",
+    "cuisine": "Libanaise",
+    "description": "Houmous maison au citron et au cumin, bâtonnets de carotte, concombre et poivron.",
+    "prix": 4,
+    "poids": 190,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Houmous maison (pois chiches, tahini, citron)", "quantite": "70 g" },
+      { "nom": "Carotte, concombre, poivron", "quantite": "120 g" }
+    ],
+    "macros": { "calories": 170, "proteines": 6, "glucides": 16, "sucres": 6, "fibres": 6, "lipides": 9, "graissesSaturees": 1.2 },
+    "micros": { "sodium": 260, "potassium": 400, "calcium": 50, "fer": 1.6, "magnesium": 45, "folates": 70, "vitamineC": 60, "vitamineD": 0 },
+    "allergenes": ["sésame"],
+    "atouts": [
+      "Protéines et fibres des pois chiches",
+      "Légumes crus croquants, riches en vitamine C",
+      "Convient à tous nos régimes"
+    ]
+  },
+  {
+    "id": 25,
+    "slug": "pomme-puree-amande",
+    "nom": "Pomme et purée d'amande",
+    "cuisine": "Healthy",
+    "description": "Une pomme en quartiers à tremper dans une cuillerée de purée d'amande complète.",
+    "prix": 3.5,
+    "poids": 165,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Pomme", "quantite": "150 g" },
+      { "nom": "Purée d'amande complète", "quantite": "15 g" }
+    ],
+    "macros": { "calories": 180, "proteines": 4, "glucides": 23, "sucres": 16, "fibres": 5.5, "lipides": 8, "graissesSaturees": 0.7 },
+    "micros": { "sodium": 2, "potassium": 260, "calcium": 50, "fer": 0.7, "magnesium": 45, "folates": 10, "vitamineC": 7, "vitamineD": 0 },
+    "allergenes": ["fruits à coque"],
+    "atouts": [
+      "Les lipides de l'amande ralentissent l'absorption du sucre de la pomme",
+      "Glucides comptés : 23 g",
+      "Fibres et vitamine C"
+    ]
+  },
+  {
+    "id": 26,
+    "slug": "lben-galette-orge",
+    "nom": "Lben et galette d'orge",
+    "cuisine": "Tunisienne",
+    "description": "Un verre de lben (lait fermenté pasteurisé) et une galette d'orge, la collation tunisienne de l'après-midi.",
+    "prix": 3,
+    "poids": 290,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
+    "indexGlycemique": "moyen",
+    "ingredients": [
+      { "nom": "Lben pasteurisé", "quantite": "250 ml" },
+      { "nom": "Galette d'orge (kesra)", "quantite": "40 g" }
+    ],
+    "macros": { "calories": 220, "proteines": 10, "glucides": 31, "sucres": 12, "fibres": 4, "lipides": 6, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 340, "potassium": 450, "calcium": 300, "fer": 1.2, "magnesium": 50, "folates": 25, "vitamineC": 2, "vitamineD": 0.1 },
+    "allergenes": ["lait", "gluten"],
+    "atouts": [
+      "Lben pasteurisé : calcium et ferments",
+      "Hydratation pendant l'allaitement",
+      "Collation tunisienne traditionnelle"
+    ]
+  },
+  {
+    "id": 27,
+    "slug": "pois-chiches-grilles-epices",
+    "nom": "Pois chiches grillés aux épices",
+    "cuisine": "Orientale",
+    "description": "Pois chiches grillés au four avec cumin et paprika, croquants et sans friture.",
+    "prix": 2.5,
+    "poids": 40,
+    "creneaux": ["collation"],
+    "regimes": ["diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Pois chiches grillés", "quantite": "40 g" },
+      { "nom": "Cumin, paprika", "quantite": "1 pincée" }
+    ],
+    "macros": { "calories": 140, "proteines": 8, "glucides": 20, "sucres": 2, "fibres": 7, "lipides": 3, "graissesSaturees": 0.3 },
+    "micros": { "sodium": 150, "potassium": 300, "calcium": 40, "fer": 2, "magnesium": 50, "folates": 110, "vitamineC": 1, "vitamineD": 0 },
+    "allergenes": [],
+    "atouts": [
+      "Croquant sans friture",
+      "8 g de protéines végétales",
+      "IG bas"
+    ]
+  },
+  {
+    "id": 28,
+    "slug": "smoothie-lait-banane-avoine",
+    "nom": "Smoothie lait, banane et avoine",
+    "cuisine": "Healthy",
+    "description": "Lait pasteurisé mixé avec une banane, des flocons d'avoine et des graines de lin.",
+    "prix": 4,
+    "poids": 375,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "post-partum"],
+    "indexGlycemique": "moyen",
+    "ingredients": [
+      { "nom": "Lait demi-écrémé pasteurisé", "quantite": "250 ml" },
+      { "nom": "Banane", "quantite": "100 g" },
+      { "nom": "Flocons d'avoine", "quantite": "20 g" },
+      { "nom": "Graines de lin moulues", "quantite": "5 g" }
+    ],
+    "macros": { "calories": 325, "proteines": 13, "glucides": 50, "sucres": 30, "fibres": 5, "lipides": 8, "graissesSaturees": 3 },
+    "micros": { "sodium": 120, "potassium": 820, "calcium": 330, "fer": 1.4, "magnesium": 85, "folates": 45, "vitamineC": 9, "vitamineD": 0.2 },
+    "allergenes": ["lait", "gluten"],
+    "atouts": [
+      "Calories et hydratation pour soutenir la lactation",
+      "Potassium de la banane",
+      "Se boit d'une main, bébé dans l'autre"
+    ]
+  },
+  {
+    "id": 29,
+    "slug": "overnight-oats-pomme-cannelle",
+    "nom": "Overnight oats pomme-cannelle",
+    "cuisine": "Healthy",
+    "description": "Flocons d'avoine gonflés une nuit dans du lait et du yaourt, pomme râpée, chia et cannelle. Prêts à manger au réveil.",
+    "prix": 5,
+    "poids": 300,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Flocons d'avoine", "quantite": "45 g" },
+      { "nom": "Lait demi-écrémé pasteurisé", "quantite": "150 ml" },
+      { "nom": "Yaourt nature pasteurisé", "quantite": "60 g" },
+      { "nom": "Pomme râpée", "quantite": "60 g" },
+      { "nom": "Graines de chia", "quantite": "5 g" },
+      { "nom": "Cannelle", "quantite": "1 pincée" }
+    ],
+    "macros": { "calories": 325, "proteines": 14, "glucides": 45, "sucres": 12, "fibres": 7, "lipides": 10, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 90, "potassium": 420, "calcium": 260, "fer": 2.4, "magnesium": 95, "folates": 30, "vitamineC": 3, "vitamineD": 0.2 },
+    "allergenes": ["lait", "gluten"],
+    "atouts": [
+      "Avoine trempée : digestion douce et glycémie stable",
+      "Calcium du lait et du yaourt",
+      "Sans sucre ajouté, la pomme suffit"
+    ]
+  },
+  {
+    "id": 30,
+    "slug": "avocado-toast-oeuf-dur",
+    "nom": "Avocado toast et œuf dur",
+    "cuisine": "Healthy",
+    "description": "Pain de seigle complet, avocat écrasé au citron, œuf dur, tomates cerises et graines de courge.",
+    "prix": 7,
+    "poids": 220,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Pain de seigle complet", "quantite": "50 g" },
+      { "nom": "Avocat", "quantite": "60 g" },
+      { "nom": "Œuf dur", "quantite": "1" },
+      { "nom": "Tomates cerises", "quantite": "50 g" },
+      { "nom": "Graines de courge", "quantite": "5 g" },
+      { "nom": "Citron, piment d'Espelette", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 310, "proteines": 14, "glucides": 26, "sucres": 3, "fibres": 8, "lipides": 17, "graissesSaturees": 3.5 },
+    "micros": { "sodium": 380, "potassium": 620, "calcium": 70, "fer": 2.3, "magnesium": 75, "folates": 110, "vitamineC": 10, "vitamineD": 1.1 },
+    "allergenes": ["gluten", "œufs"],
+    "atouts": [
+      "Bonnes graisses de l'avocat",
+      "Œuf dur, cuit à cœur",
+      "Pain de seigle complet à IG bas"
+    ]
+  },
+  {
+    "id": 31,
+    "slug": "pancakes-proteines-fruits-rouges",
+    "nom": "Pancakes protéinés aux fruits rouges",
+    "cuisine": "Healthy",
+    "description": "Pancakes moelleux à l'avoine, à l'œuf et au fromage blanc, servis avec des fruits rouges. Sans farine blanche ni sucre ajouté.",
+    "prix": 6.5,
+    "poids": 240,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Flocons d'avoine mixés", "quantite": "40 g" },
+      { "nom": "Œuf", "quantite": "1" },
+      { "nom": "Fromage blanc pasteurisé", "quantite": "100 g" },
+      { "nom": "Fruits rouges", "quantite": "60 g" },
+      { "nom": "Levure, vanille", "quantite": "1 pincée" }
+    ],
+    "macros": { "calories": 295, "proteines": 22, "glucides": 34, "sucres": 9, "fibres": 5, "lipides": 8, "graissesSaturees": 3 },
+    "micros": { "sodium": 210, "potassium": 380, "calcium": 180, "fer": 2, "magnesium": 70, "folates": 45, "vitamineC": 15, "vitamineD": 1 },
+    "allergenes": ["gluten", "œufs", "lait"],
+    "atouts": [
+      "22 g de protéines dès le matin",
+      "Avoine à la place de la farine blanche",
+      "Le plaisir des pancakes sans pic de glycémie"
+    ]
+  },
+  {
+    "id": 32,
+    "slug": "foul-medames",
+    "nom": "Foul medames et pain pita complet",
+    "cuisine": "Orientale",
+    "description": "Fèves mijotées au cumin, huile d'olive, citron et tomate, comme au Caire, avec un pain pita complet.",
+    "prix": 5.5,
+    "poids": 320,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Fèves cuites", "quantite": "150 g" },
+      { "nom": "Pain pita complet", "quantite": "40 g" },
+      { "nom": "Tomate, persil", "quantite": "60 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
+      { "nom": "Cumin, ail, citron", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 350, "proteines": 19, "glucides": 46, "sucres": 4, "fibres": 13, "lipides": 10, "graissesSaturees": 1.5 },
+    "micros": { "sodium": 450, "potassium": 640, "calcium": 80, "fer": 3.5, "magnesium": 90, "folates": 160, "vitamineC": 15, "vitamineD": 0 },
+    "allergenes": ["gluten"],
+    "atouts": [
+      "13 g de fibres pour tenir jusqu'à midi",
+      "Fer et folates des fèves",
+      "Petit-déjeuner salé et végétal"
+    ]
+  },
+  {
+    "id": 33,
+    "slug": "skyr-granola-maison-kiwi",
+    "nom": "Skyr, granola maison et kiwi",
+    "cuisine": "Healthy",
+    "description": "Skyr nature, granola maison sans sucre (avoine, noix, graines) et kiwi frais.",
+    "prix": 6,
+    "poids": 260,
+    "creneaux": ["petit-dejeuner"],
+    "regimes": ["grossesse", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Skyr nature pasteurisé", "quantite": "150 g" },
+      { "nom": "Granola maison sans sucre (avoine, noix, graines)", "quantite": "35 g" },
+      { "nom": "Kiwi", "quantite": "75 g" }
+    ],
+    "macros": { "calories": 300, "proteines": 20, "glucides": 30, "sucres": 10, "fibres": 5, "lipides": 11, "graissesSaturees": 2 },
+    "micros": { "sodium": 70, "potassium": 450, "calcium": 220, "fer": 1.8, "magnesium": 80, "folates": 40, "vitamineC": 50, "vitamineD": 0 },
+    "allergenes": ["lait", "gluten", "fruits à coque"],
+    "atouts": [
+      "Skyr très riche en protéines",
+      "Granola maison, zéro sucre ajouté",
+      "Vitamine C du kiwi"
+    ]
+  },
+  {
+    "id": 34,
+    "slug": "chich-taouk-taboule",
+    "nom": "Chich taouk, taboulé et sauce toum légère",
+    "cuisine": "Libanaise",
+    "description": "Brochettes de poulet marinées au yaourt, à l'ail et au paprika, taboulé libanais bien vert et sauce à l'ail allégée au yaourt.",
+    "prix": 16.5,
+    "poids": 450,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Blanc de poulet mariné (yaourt, ail, paprika, citron)", "quantite": "140 g" },
+      { "nom": "Taboulé (persil, menthe, tomate, boulgour)", "quantite": "180 g" },
+      { "nom": "Sauce toum légère au yaourt", "quantite": "40 g" },
+      { "nom": "Légumes croquants (concombre, radis)", "quantite": "60 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" }
+    ],
+    "macros": { "calories": 455, "proteines": 42, "glucides": 40, "sucres": 5, "fibres": 8, "lipides": 14, "graissesSaturees": 3 },
+    "micros": { "sodium": 620, "potassium": 760, "calcium": 120, "fer": 3.5, "magnesium": 90, "folates": 90, "vitamineC": 40, "vitamineD": 0.3 },
+    "allergenes": ["lait", "gluten"],
+    "atouts": [
+      "42 g de protéines maigres",
+      "Taboulé riche en persil : vitamine C et fer",
+      "Sauce à l'ail allégée au yaourt"
+    ]
+  },
+  {
+    "id": 35,
+    "slug": "protein-bowl-poulet-quinoa-avocat",
+    "nom": "Protein bowl poulet, quinoa et avocat",
+    "cuisine": "Healthy",
+    "description": "Poulet grillé, quinoa, avocat, edamame, chou rouge et carotte râpée, sauce citron-tahini.",
+    "prix": 17,
+    "poids": 460,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Blanc de poulet grillé", "quantite": "130 g" },
+      { "nom": "Quinoa (cuit)", "quantite": "100 g" },
+      { "nom": "Avocat", "quantite": "50 g" },
+      { "nom": "Edamame cuits", "quantite": "40 g" },
+      { "nom": "Chou rouge, carotte", "quantite": "80 g" },
+      { "nom": "Sauce citron-tahini", "quantite": "1 c. à soupe" }
+    ],
+    "macros": { "calories": 500, "proteines": 44, "glucides": 38, "sucres": 5, "fibres": 11, "lipides": 19, "graissesSaturees": 3 },
+    "micros": { "sodium": 420, "potassium": 980, "calcium": 110, "fer": 4, "magnesium": 140, "folates": 180, "vitamineC": 35, "vitamineD": 0.2 },
+    "allergenes": ["soja", "sésame"],
+    "atouts": [
+      "44 g de protéines pour la récupération",
+      "Quinoa et edamame : protéines complètes",
+      "Bonnes graisses de l'avocat"
+    ]
+  },
+  {
+    "id": 36,
+    "slug": "assiette-falafels-four-houmous",
+    "nom": "Assiette falafels au four et houmous",
+    "cuisine": "Libanaise",
+    "description": "Falafels cuits au four (pas frits), houmous, crudités façon fattouche, pain pita complet et sauce yaourt-menthe.",
+    "prix": 13,
+    "poids": 420,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Falafels au four (pois chiches, herbes, cumin)", "quantite": "5 (120 g)" },
+      { "nom": "Houmous", "quantite": "50 g" },
+      { "nom": "Crudités (tomate, concombre, radis, sumac)", "quantite": "120 g" },
+      { "nom": "Pain pita complet", "quantite": "40 g" },
+      { "nom": "Sauce yaourt pasteurisé et menthe", "quantite": "40 g" }
+    ],
+    "macros": { "calories": 470, "proteines": 22, "glucides": 55, "sucres": 6, "fibres": 14, "lipides": 18, "graissesSaturees": 3 },
+    "micros": { "sodium": 640, "potassium": 720, "calcium": 160, "fer": 5, "magnesium": 110, "folates": 220, "vitamineC": 30, "vitamineD": 0.1 },
+    "allergenes": ["gluten", "sésame", "lait"],
+    "atouts": [
+      "Falafels cuits au four : deux fois moins de graisses",
+      "Option végétarienne riche en fer",
+      "220 µg de folates"
+    ]
+  },
+  {
+    "id": 37,
+    "slug": "souvlaki-poulet-tzatziki-salade-grecque",
+    "nom": "Souvlaki de poulet, tzatziki et salade grecque",
+    "cuisine": "Grecque",
+    "description": "Brochettes de poulet à l'origan, tzatziki, salade grecque (tomate, concombre, olives, feta pasteurisée) et un peu de pita.",
+    "prix": 16,
+    "poids": 430,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Blanc de poulet à l'origan", "quantite": "130 g" },
+      { "nom": "Tzatziki (yaourt, concombre, ail)", "quantite": "60 g" },
+      { "nom": "Tomate, concombre, oignon rouge", "quantite": "150 g" },
+      { "nom": "Feta pasteurisée", "quantite": "30 g" },
+      { "nom": "Olives noires", "quantite": "15 g" },
+      { "nom": "Pain pita complet", "quantite": "30 g" }
+    ],
+    "macros": { "calories": 435, "proteines": 40, "glucides": 28, "sucres": 7, "fibres": 6, "lipides": 18, "graissesSaturees": 6 },
+    "micros": { "sodium": 680, "potassium": 700, "calcium": 230, "fer": 2.5, "magnesium": 70, "folates": 80, "vitamineC": 35, "vitamineD": 0.4 },
+    "allergenes": ["lait", "gluten"],
+    "atouts": [
+      "Feta pasteurisée, autorisée pendant la grossesse",
+      "Calcium du tzatziki et de la feta",
+      "Peu de glucides, beaucoup de légumes"
+    ]
+  },
+  {
+    "id": 38,
+    "slug": "poke-bowl-saumon-cuit",
+    "nom": "Poke bowl au saumon cuit",
+    "cuisine": "Asiatique",
+    "description": "Saumon cuit à cœur, riz complet, edamame, concombre, mangue, algues et sésame, sauce soja allégée en sel.",
+    "prix": 18.5,
+    "poids": 430,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
+    "indexGlycemique": "moyen",
+    "ingredients": [
+      { "nom": "Saumon cuit à cœur", "quantite": "110 g" },
+      { "nom": "Riz complet (cuit)", "quantite": "110 g" },
+      { "nom": "Edamame cuits", "quantite": "40 g" },
+      { "nom": "Concombre, chou", "quantite": "70 g" },
+      { "nom": "Mangue", "quantite": "40 g" },
+      { "nom": "Algues wakamé, sésame", "quantite": "10 g" },
+      { "nom": "Sauce soja réduite en sel", "quantite": "1 c. à café" }
+    ],
+    "macros": { "calories": 495, "proteines": 33, "glucides": 50, "sucres": 8, "fibres": 7, "lipides": 18, "graissesSaturees": 3.5 },
+    "micros": { "sodium": 560, "potassium": 780, "calcium": 80, "fer": 2.6, "magnesium": 110, "folates": 120, "vitamineC": 25, "vitamineD": 9 },
+    "allergenes": ["poisson", "soja", "sésame"],
+    "atouts": [
+      "Saumon cuit, jamais cru : sûr pendant la grossesse",
+      "Oméga-3 et vitamine D",
+      "Riz complet à la place du riz blanc"
+    ]
+  },
+  {
+    "id": 39,
+    "slug": "buddha-bowl-lentilles-patate-douce",
+    "nom": "Buddha bowl lentilles et patate douce",
+    "cuisine": "Healthy",
+    "description": "Lentilles beluga, patate douce rôtie, jeunes pousses d'épinards, chou kale massé et graines de courge, sauce tahini. 100 % végétal.",
+    "prix": 13.5,
+    "poids": 420,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
+    "indexGlycemique": "moyen",
+    "ingredients": [
+      { "nom": "Lentilles beluga (cuites)", "quantite": "120 g" },
+      { "nom": "Patate douce rôtie", "quantite": "100 g" },
+      { "nom": "Épinards, chou kale", "quantite": "80 g" },
+      { "nom": "Graines de courge", "quantite": "10 g" },
+      { "nom": "Sauce tahini-citron", "quantite": "1 c. à soupe" }
+    ],
+    "macros": { "calories": 440, "proteines": 20, "glucides": 58, "sucres": 10, "fibres": 15, "lipides": 14, "graissesSaturees": 2 },
+    "micros": { "sodium": 380, "potassium": 1100, "calcium": 140, "fer": 6, "magnesium": 150, "folates": 250, "vitamineC": 30, "vitamineD": 0 },
+    "allergenes": ["sésame"],
+    "atouts": [
+      "6 mg de fer végétal, avec de la vitamine C pour l'absorber",
+      "15 g de fibres",
+      "Bêta-carotène de la patate douce"
+    ]
+  },
+  {
+    "id": 40,
+    "slug": "penne-completes-poulet-pesto",
+    "nom": "Penne complètes au poulet et pesto",
+    "cuisine": "Italienne",
+    "description": "Penne complètes al dente, poulet grillé, pesto au basilic, tomates cerises, roquette et copeaux de parmesan.",
+    "prix": 14.5,
+    "poids": 400,
+    "creneaux": ["dejeuner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Penne complètes (crues)", "quantite": "70 g" },
+      { "nom": "Blanc de poulet grillé", "quantite": "100 g" },
+      { "nom": "Pesto au basilic", "quantite": "15 g" },
+      { "nom": "Tomates cerises, roquette", "quantite": "100 g" },
+      { "nom": "Parmesan (affiné, sûr pendant la grossesse)", "quantite": "10 g" }
+    ],
+    "macros": { "calories": 525, "proteines": 40, "glucides": 55, "sucres": 4, "fibres": 8, "lipides": 16, "graissesSaturees": 4 },
+    "micros": { "sodium": 480, "potassium": 600, "calcium": 180, "fer": 3, "magnesium": 110, "folates": 60, "vitamineC": 20, "vitamineD": 0.2 },
+    "allergenes": ["gluten", "lait", "fruits à coque"],
+    "atouts": [
+      "Pâtes complètes al dente : IG bas",
+      "Glucides comptés : 55 g",
+      "Énergie durable pour l'allaitement"
+    ]
+  },
+  {
+    "id": 41,
+    "slug": "chili-dinde-haricots-rouges",
+    "nom": "Chili de dinde aux haricots rouges",
+    "cuisine": "Mexicaine",
+    "description": "Dinde hachée, haricots rouges, tomates et poivrons mijotés aux épices douces, avec une cuillerée de yaourt et de la coriandre.",
+    "prix": 13,
+    "poids": 420,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Dinde hachée", "quantite": "100 g" },
+      { "nom": "Haricots rouges (cuits)", "quantite": "120 g" },
+      { "nom": "Tomates concassées, poivrons, oignon", "quantite": "160 g" },
+      { "nom": "Yaourt nature pasteurisé", "quantite": "30 g" },
+      { "nom": "Cumin, paprika fumé, coriandre", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 375, "proteines": 36, "glucides": 35, "sucres": 8, "fibres": 12, "lipides": 10, "graissesSaturees": 3 },
+    "micros": { "sodium": 520, "potassium": 950, "calcium": 110, "fer": 4.5, "magnesium": 90, "folates": 110, "vitamineC": 60, "vitamineD": 0.2 },
+    "allergenes": ["lait"],
+    "atouts": [
+      "Protéines maigres et légumineuses",
+      "12 g de fibres : IG bas",
+      "Épicé sans être piquant"
+    ]
+  },
+  {
+    "id": 42,
+    "slug": "curry-pois-chiches-epinards-riz",
+    "nom": "Curry de pois chiches aux épinards et riz basmati",
+    "cuisine": "Indienne",
+    "description": "Pois chiches et épinards mijotés dans une sauce tomate au curcuma et au lait de coco léger, riz basmati complet.",
+    "prix": 11.5,
+    "poids": 430,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
+    "indexGlycemique": "moyen",
+    "ingredients": [
+      { "nom": "Pois chiches (cuits)", "quantite": "150 g" },
+      { "nom": "Épinards", "quantite": "80 g" },
+      { "nom": "Sauce tomate", "quantite": "80 g" },
+      { "nom": "Lait de coco léger", "quantite": "50 ml" },
+      { "nom": "Riz basmati complet (cuit)", "quantite": "80 g" },
+      { "nom": "Curcuma, garam masala, gingembre", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 405, "proteines": 17, "glucides": 55, "sucres": 6, "fibres": 13, "lipides": 13, "graissesSaturees": 6 },
+    "micros": { "sodium": 480, "potassium": 820, "calcium": 160, "fer": 5.5, "magnesium": 110, "folates": 240, "vitamineC": 20, "vitamineD": 0 },
+    "allergenes": [],
+    "atouts": [
+      "Végétarien, riche en fer et folates",
+      "Basmati complet : l'IG le plus bas des riz",
+      "Plat chaud et parfumé"
+    ]
+  },
+  {
+    "id": 43,
+    "slug": "ratatouille-poulet-herbes",
+    "nom": "Ratatouille et filet de poulet aux herbes",
+    "cuisine": "Française",
+    "description": "Ratatouille provençale (aubergine, courgette, poivron, tomate) et filet de poulet rôti au thym et au romarin.",
+    "prix": 12.5,
+    "poids": 420,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Filet de poulet", "quantite": "130 g" },
+      { "nom": "Aubergine, courgette, poivron, tomate", "quantite": "250 g" },
+      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
+      { "nom": "Thym, romarin, ail", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 335, "proteines": 34, "glucides": 20, "sucres": 11, "fibres": 7, "lipides": 13, "graissesSaturees": 2 },
+    "micros": { "sodium": 400, "potassium": 980, "calcium": 70, "fer": 2.2, "magnesium": 75, "folates": 70, "vitamineC": 70, "vitamineD": 0.2 },
+    "allergenes": [],
+    "atouts": [
+      "Seulement 20 g de glucides",
+      "Une grosse portion de légumes",
+      "Léger pour le soir"
+    ]
+  },
+  {
+    "id": 44,
+    "slug": "wok-crevettes-nouilles-sarrasin",
+    "nom": "Wok de crevettes et nouilles de sarrasin",
+    "cuisine": "Asiatique",
+    "description": "Crevettes bien cuites sautées au gingembre, brocolis, poivron et pois gourmands, nouilles soba au sarrasin.",
+    "prix": 15.5,
+    "poids": 400,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Crevettes décortiquées (cuites à cœur)", "quantite": "120 g" },
+      { "nom": "Nouilles soba (cuites)", "quantite": "110 g" },
+      { "nom": "Brocolis, poivron, pois gourmands", "quantite": "150 g" },
+      { "nom": "Sauce soja réduite en sel", "quantite": "1 c. à café" },
+      { "nom": "Huile de sésame, gingembre, ail", "quantite": "1 c. à café" }
+    ],
+    "macros": { "calories": 360, "proteines": 30, "glucides": 40, "sucres": 6, "fibres": 6, "lipides": 9, "graissesSaturees": 1.5 },
+    "micros": { "sodium": 650, "potassium": 520, "calcium": 120, "fer": 2.8, "magnesium": 95, "folates": 60, "vitamineC": 55, "vitamineD": 0.1 },
+    "allergenes": ["crustacés", "soja", "gluten", "sésame"],
+    "atouts": [
+      "Crevettes riches en protéines et en iode",
+      "Sarrasin à IG bas",
+      "Légumes croquants, vitamine C"
+    ]
+  },
+  {
+    "id": 45,
+    "slug": "minestrone-haricots-parmesan",
+    "nom": "Minestrone aux haricots et parmesan",
+    "cuisine": "Italienne",
+    "description": "Soupe de légumes italienne, haricots blancs, petites pâtes complètes, basilic et parmesan râpé.",
+    "prix": 9,
+    "poids": 450,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Légumes (carotte, courgette, céleri, tomate, chou)", "quantite": "220 g" },
+      { "nom": "Haricots blancs (cuits)", "quantite": "80 g" },
+      { "nom": "Petites pâtes complètes (crues)", "quantite": "25 g" },
+      { "nom": "Parmesan râpé", "quantite": "10 g" },
+      { "nom": "Huile d'olive, basilic", "quantite": "1 c. à café" }
+    ],
+    "macros": { "calories": 275, "proteines": 15, "glucides": 38, "sucres": 8, "fibres": 11, "lipides": 7, "graissesSaturees": 2 },
+    "micros": { "sodium": 520, "potassium": 820, "calcium": 150, "fer": 3, "magnesium": 80, "folates": 110, "vitamineC": 30, "vitamineD": 0.1 },
+    "allergenes": ["gluten", "lait", "céleri"],
+    "atouts": [
+      "Hydratant et rassasiant",
+      "11 g de fibres",
+      "Moins de 300 kcal"
+    ]
+  },
+  {
+    "id": 46,
+    "slug": "kefta-boeuf-puree-chou-fleur",
+    "nom": "Kefta de bœuf au four et purée de chou-fleur",
+    "cuisine": "Orientale",
+    "description": "Boulettes de bœuf maigre aux herbes et au cumin cuites au four, purée onctueuse de chou-fleur, sauce yaourt.",
+    "prix": 13.5,
+    "poids": 380,
+    "creneaux": ["diner"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Bœuf haché maigre (5 %)", "quantite": "120 g" },
+      { "nom": "Purée de chou-fleur", "quantite": "200 g" },
+      { "nom": "Sauce yaourt pasteurisé", "quantite": "40 g" },
+      { "nom": "Persil, coriandre, cumin, oignon", "quantite": "au goût" }
+    ],
+    "macros": { "calories": 365, "proteines": 32, "glucides": 14, "sucres": 6, "fibres": 6, "lipides": 20, "graissesSaturees": 7 },
+    "micros": { "sodium": 500, "potassium": 850, "calcium": 120, "fer": 4, "magnesium": 60, "folates": 90, "vitamineC": 75, "vitamineD": 0.2 },
+    "allergenes": ["lait"],
+    "atouts": [
+      "Chou-fleur à la place des pommes de terre : 14 g de glucides",
+      "Fer du bœuf, bien absorbé",
+      "Viande cuite à cœur"
+    ]
+  },
+  {
+    "id": 47,
+    "slug": "brownie-ig-bas-haricots-noirs",
+    "nom": "Brownie IG bas aux haricots noirs",
+    "cuisine": "Douceur IG bas",
+    "description": "Brownie fondant au cacao, à base de haricots noirs et de purée d'amande au lieu de farine blanche, sucré à l'érythritol.",
+    "prix": 3.5,
+    "poids": 60,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Haricots noirs (cuits)", "quantite": "30 g" },
+      { "nom": "Cacao non sucré", "quantite": "6 g" },
+      { "nom": "Œuf", "quantite": "1/4" },
+      { "nom": "Purée d'amande", "quantite": "8 g" },
+      { "nom": "Chocolat noir 85 %", "quantite": "5 g" },
+      { "nom": "Érythritol (édulcorant)", "quantite": "8 g" }
+    ],
+    "macros": { "calories": 160, "proteines": 6, "glucides": 14, "sucres": 4, "fibres": 5, "lipides": 9, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 90, "potassium": 300, "calcium": 40, "fer": 2, "magnesium": 60, "folates": 50, "vitamineC": 0, "vitamineD": 0.2 },
+    "allergenes": ["œufs", "fruits à coque"],
+    "atouts": [
+      "Haricots noirs et amande à la place de la farine blanche",
+      "Érythritol : le goût sucré sans pic de glycémie",
+      "Seulement 14 g de glucides"
+    ]
+  },
+  {
+    "id": 48,
+    "slug": "energy-balls-cacao-noisette",
+    "nom": "Energy balls cacao-noisette",
+    "cuisine": "Douceur IG bas",
+    "description": "Trois bouchées crues à l'avoine, à la purée de noisette, au cacao et au chia, à peine sucrées par une datte.",
+    "prix": 3.5,
+    "poids": 45,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Flocons d'avoine", "quantite": "15 g" },
+      { "nom": "Purée de noisette", "quantite": "12 g" },
+      { "nom": "Cacao non sucré", "quantite": "5 g" },
+      { "nom": "Graines de chia", "quantite": "5 g" },
+      { "nom": "Datte deglet nour", "quantite": "1 (8 g)" }
+    ],
+    "macros": { "calories": 170, "proteines": 5, "glucides": 15, "sucres": 6, "fibres": 4, "lipides": 10, "graissesSaturees": 1.5 },
+    "micros": { "sodium": 5, "potassium": 200, "calcium": 40, "fer": 1.5, "magnesium": 55, "folates": 20, "vitamineC": 0, "vitamineD": 0 },
+    "allergenes": ["gluten", "fruits à coque"],
+    "atouts": [
+      "Fibres et lipides qui ralentissent le sucre",
+      "Une seule datte pour trois bouchées",
+      "Facile à emporter"
+    ]
+  },
+  {
+    "id": 49,
+    "slug": "cheesecake-leger-fromage-blanc",
+    "nom": "Cheesecake léger au fromage blanc",
+    "cuisine": "Douceur IG bas",
+    "description": "Cheesecake cuit au fromage blanc pasteurisé sur une base avoine-amande, coulis de fruits rouges, sucré à l'érythritol.",
+    "prix": 4.5,
+    "poids": 110,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Fromage blanc pasteurisé", "quantite": "70 g" },
+      { "nom": "Base avoine et poudre d'amande", "quantite": "15 g" },
+      { "nom": "Œuf", "quantite": "1/4" },
+      { "nom": "Coulis de fruits rouges sans sucre", "quantite": "20 g" },
+      { "nom": "Érythritol (édulcorant), vanille", "quantite": "6 g" }
+    ],
+    "macros": { "calories": 165, "proteines": 12, "glucides": 14, "sucres": 7, "fibres": 2, "lipides": 7, "graissesSaturees": 3 },
+    "micros": { "sodium": 120, "potassium": 200, "calcium": 150, "fer": 0.5, "magnesium": 20, "folates": 20, "vitamineC": 10, "vitamineD": 0.2 },
+    "allergenes": ["lait", "œufs", "gluten", "fruits à coque"],
+    "atouts": [
+      "12 g de protéines : un dessert qui rassasie",
+      "Cuit, avec un fromage pasteurisé",
+      "Sans sucre ajouté"
+    ]
+  },
+  {
+    "id": 50,
+    "slug": "cookies-avoine-amande-chocolat-noir",
+    "nom": "Cookies avoine, amande et chocolat noir",
+    "cuisine": "Douceur IG bas",
+    "description": "Deux cookies moelleux à la poudre d'amande et à l'avoine, pépites de chocolat noir 85 %, sucrés à l'érythritol.",
+    "prix": 3,
+    "poids": 40,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Poudre d'amande", "quantite": "12 g" },
+      { "nom": "Flocons d'avoine", "quantite": "12 g" },
+      { "nom": "Chocolat noir 85 %", "quantite": "6 g" },
+      { "nom": "Œuf", "quantite": "1/6" },
+      { "nom": "Érythritol (édulcorant)", "quantite": "6 g" }
+    ],
+    "macros": { "calories": 175, "proteines": 5, "glucides": 14, "sucres": 3, "fibres": 3, "lipides": 11, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 60, "potassium": 150, "calcium": 40, "fer": 1.2, "magnesium": 50, "folates": 10, "vitamineC": 0, "vitamineD": 0.1 },
+    "allergenes": ["gluten", "fruits à coque", "œufs"],
+    "atouts": [
+      "Poudre d'amande à la place de la farine blanche",
+      "Chocolat noir 85 % : peu de sucre, du magnésium",
+      "14 g de glucides pour deux cookies"
+    ]
+  },
+  {
+    "id": 51,
+    "slug": "mousse-chocolat-avocat",
+    "nom": "Mousse au chocolat noir et avocat",
+    "cuisine": "Douceur IG bas",
+    "description": "Mousse onctueuse à l'avocat, au cacao et au chocolat noir 85 %, sans crème ni œuf cru, sucrée à l'érythritol.",
+    "prix": 4,
+    "poids": 100,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Avocat", "quantite": "60 g" },
+      { "nom": "Chocolat noir 85 % fondu", "quantite": "10 g" },
+      { "nom": "Cacao non sucré", "quantite": "5 g" },
+      { "nom": "Boisson à l'amande sans sucre", "quantite": "20 ml" },
+      { "nom": "Érythritol (édulcorant)", "quantite": "6 g" }
+    ],
+    "macros": { "calories": 190, "proteines": 4, "glucides": 12, "sucres": 5, "fibres": 7, "lipides": 14, "graissesSaturees": 4 },
+    "micros": { "sodium": 20, "potassium": 450, "calcium": 50, "fer": 2.5, "magnesium": 70, "folates": 60, "vitamineC": 5, "vitamineD": 0 },
+    "allergenes": ["fruits à coque"],
+    "atouts": [
+      "Sans œuf cru : sûre pendant la grossesse",
+      "7 g de fibres et de bonnes graisses",
+      "12 g de glucides seulement"
+    ]
+  },
+  {
+    "id": 52,
+    "slug": "edamame-vapeur-citron",
+    "nom": "Edamame vapeur au citron",
+    "cuisine": "Asiatique",
+    "description": "Fèves de soja cuites à la vapeur, zeste de citron et une pincée de fleur de sel.",
+    "prix": 3,
+    "poids": 100,
+    "creneaux": ["collation"],
+    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
+    "indexGlycemique": "bas",
+    "ingredients": [
+      { "nom": "Edamame (fèves de soja) cuits vapeur", "quantite": "100 g" },
+      { "nom": "Citron, fleur de sel", "quantite": "1 pincée" }
+    ],
+    "macros": { "calories": 125, "proteines": 11, "glucides": 9, "sucres": 2, "fibres": 5, "lipides": 5, "graissesSaturees": 0.7 },
+    "micros": { "sodium": 180, "potassium": 430, "calcium": 60, "fer": 2.2, "magnesium": 60, "folates": 310, "vitamineC": 6, "vitamineD": 0 },
+    "allergenes": ["soja"],
+    "atouts": [
+      "310 µg de folates",
+      "Isoflavones du soja pour la ménopause",
+      "11 g de protéines végétales"
+    ]
+  }
+]

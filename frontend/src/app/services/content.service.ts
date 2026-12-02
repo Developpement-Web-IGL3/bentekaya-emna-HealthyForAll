@@ -6,10 +6,11 @@ import { Plan } from '../models/plan.model';
 export class ContentService {
   getNavLinks(): NavLink[] {
     return [
-      { label: 'Spécialités', anchor: 'specialites' },
-      { label: 'Comment ça marche', anchor: 'comment-ca-marche' },
-      { label: 'Formules', anchor: 'formules' },
-      { label: 'Professionnels de santé', anchor: 'professionnels' },
+      { label: 'Nos plats', path: '/plats' },
+      { label: 'Spécialités', path: '/', fragment: 'specialites' },
+      { label: 'Comment ça marche', path: '/', fragment: 'comment-ca-marche' },
+      { label: 'Formules', path: '/', fragment: 'formules' },
+      { label: 'Professionnels de santé', path: '/', fragment: 'professionnels' },
     ];
   }
 
@@ -18,17 +19,17 @@ export class ContentService {
       {
         number: '01',
         title: 'Choisissez votre profil',
-        description: 'Un ou plusieurs régimes : diabète et hypertension se combinent.',
+        description: 'Diabète, grossesse, post-partum ou ménopause, avec votre budget et vos allergènes.',
       },
       {
         number: '02',
         title: 'Bilan avec une diététicienne',
-        description: 'Ordonnance, analyses, allergies : on ajuste calories, sel, potassium, textures.',
+        description: 'Ordonnance, analyses, allergies : on ajuste calories, glucides, fer et calcium.',
       },
       {
         number: '03',
         title: 'On cuisine pour vous',
-        description: 'Recettes tunisiennes revisitées, pesées et étiquetées une par une.',
+        description: "Recettes d'ici et d'ailleurs revisitées, pesées et étiquetées une par une.",
       },
       {
         number: '04',
@@ -41,20 +42,20 @@ export class ContentService {
   getValues(): ValueItem[] {
     return [
       {
-        title: 'Cuisine tunisienne revisitée',
-        description: 'Couscous, mloukhia, chorba : réinventés pour votre régime, jamais fades.',
+        title: 'Une cuisine variée',
+        description: 'Couscous, chich taouk, protein bowls, curry, brownie IG bas : adaptés à votre régime, jamais fades.',
       },
       {
         title: 'Transparence totale',
-        description: 'Calories, glucides, sel, potassium, phosphore affichés sur chaque plat.',
+        description: 'Calories, glucides, protéines, fer, calcium, folates affichés sur chaque plat.',
       },
       {
         title: 'Toute la famille à table',
         description: 'Un même menu décliné : version diabétique pour papa, version grossesse pour maman.',
       },
       {
-        title: 'Textures sécurisées',
-        description: 'Mixé, haché, tendre : textures conformes au référentiel international IDDSI.',
+        title: 'Allergènes maîtrisés',
+        description: 'Excluez vos allergènes : les plats qui en contiennent ne vous sont jamais proposés.',
       },
     ];
   }

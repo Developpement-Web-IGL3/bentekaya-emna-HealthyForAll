@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { RegimeService } from '../../services/regime.service';
 import { Regime } from '../../models/regime.model';
 
 @Component({
   selector: 'app-hero',
-  imports: [NgFor, NgIf],
+  imports: [NgFor, NgIf, RouterLink],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
 })

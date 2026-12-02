@@ -1,0 +1,101 @@
+<section class="intro">
+  <div class="container">
+    <span class="eyebrow">Nos plats</span>
+    <h1 class="section-title">Les menus de votre régime</h1>
+    <p class="lead">
+      Choisissez votre profil : nous vous montrons les petits-déjeuners, déjeuners, dîners et
+      collations conçus pour lui, avec leurs valeurs nutritionnelles.
+    </p>
+
+    <h2 class="picker-title" id="picker-title">1. Votre régime</h2>
+    <p *ngIf="chargement()" class="status">Chargement des régimes…</p>
+    <app-regime-picker
+      *ngIf="!chargement()"
+      label="Votre régime"
+      [regimes]="regimesDisponibles()"
+      [selectedId]="regime()?.id ?? null"
+      (selectedChange)="choisirRegime($event)"
+    />
+  </div>
+</section>
+
+<section class="section menus" aria-live="polite">
+  <div class="container">
+    <p *ngIf="erreur()" class="status status-error" role="alert">{{ erreur() }}</p>
+
+    <div *ngIf="!chargement() && !erreur() && !regime()" class="empty">
+      <h2>2. Découvrez les plats</h2>
+      <p>Sélectionnez un régime ci-dessus pour voir les plats adaptés.</p>
+    </div>
+
+    <ng-container *ngIf="!chargement() && regime() as regimeChoisi">
+      <div class="menus-head">
+        <div>
+          <h2>2. Plats « {{ regimeChoisi.name }} »</h2>
+          <p class="count">
+            {{ platsDuRegime().length }} plat{{ platsDuRegime().length > 1 ? 's' : '' }} adapté{{ platsDuRegime().length > 1 ? 's' : '' }} ·
+            {{ regimeChoisi.description }}
+          </p>
+          <p *ngIf="nombreMasques()" class="count">
+            {{ nombreMasques() }} plat{{ nombreMasques() > 1 ? 's' : '' }} masqué{{ nombreMasques() > 1 ? 's' : '' }}
+            car contenant : {{ allergenes().join(', ') }}.
+            <a routerLink="/espace" class="lien">Modifier mes allergènes</a>
+          </p>
+        </div>
+
+        <div *ngIf="platsDuRegime().length" class="filters" role="group" aria-label="Filtrer par repas">
+          <button
+            *ngFor="let filtre of filtres"
+            type="button"
+            class="chip"
+            [class.is-active]="creneauActif() === filtre"
+            [attr.aria-pressed]="creneauActif() === filtre"
+            (click)="choisirCreneau(filtre)"
+          >
+            {{ libelleFiltre(filtre) }}
+          </button>
+        </div>
+      </div>
+
+      <p *ngIf="!platsDuRegime().length" class="empty">
+        Pas encore de plats pour ce régime. Notre équipe y travaille.
+      </p>
+
+      <section *ngFor="let groupe of groupes(); trackBy: trackByCreneau" class="groupe">
+        <h3 class="groupe-title">
+          {{ creneauLabels[groupe.creneau] }}
+          <span>{{ groupe.plats.length }}</span>
+        </h3>
+        <div class="grid">
+          <app-plat-card
+            *ngFor="let plat of groupe.plats; trackBy: trackByPlat"
+            [plat]="plat"
+            [regimeActifId]="regimeChoisi.id"
+            [ajoutable]="true"
+            (ajouter)="demanderAjout($event)"
+          />
+        </div>
+      </section>
+    </ng-container>
+  </div>
+</section>
+
+<a *ngIf="plan.nombrePlats() && !message()" [routerLink]="plan.lienSemaine()" class="ma-semaine">
+  Ma semaine · {{ plan.nombrePlats() }} plat{{ plan.nombrePlats() > 1 ? 's' : '' }} · {{ plan.total() | prix }} →
+</a>
+
+<app-ajout-semaine
+  [plat]="platAAjouter()"
+  [jours]="plan.jours()"
+  [restant]="plan.restant()"
+  (confirmer)="confirmerAjout($event)"
+  (fermer)="platAAjouter.set(null)"
+/>
+
+<app-toast
+  [message]="message()?.texte ?? null"
+  [erreur]="message()?.erreur ?? false"
+  [lien]="plan.lienSemaine()"
+  lienTexte="Voir ma semaine"
+  (fermer)="message.set(null)"
+/>

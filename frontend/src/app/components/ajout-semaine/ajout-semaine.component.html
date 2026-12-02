@@ -1,0 +1,35 @@
+<dialog #dialog class="dialog" aria-labelledby="ajout-titre" (close)="fermer.emit()">
+  <form *ngIf="plat as p" (submit)="valider($event)">
+    <h2 id="ajout-titre">Ajouter à ma semaine</h2>
+    <p class="plat">{{ p.nom }} · <strong>{{ p.prix | prix }}</strong></p>
+
+    <fieldset>
+      <legend>Quel jour ?</legend>
+      <div class="options jours">
+        <label *ngFor="let j of jours" class="option" [class.is-active]="jour === j.index">
+          <input type="radio" name="jour" [value]="j.index" [checked]="jour === j.index" (change)="jour = j.index" />
+          <span class="nom">{{ j.nom }}</span>
+          <span class="date">{{ j.date | date: 'd MMM' }}</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset *ngIf="p.creneaux.length > 1">
+      <legend>Pour quel repas ?</legend>
+      <div class="options">
+        <label *ngFor="let c of p.creneaux" class="option" [class.is-active]="creneau === c">
+          <input type="radio" name="creneau" [value]="c" [checked]="creneau === c" (change)="creneau = c" />
+          <span class="nom">{{ creneauLabels[c] }}</span>
+        </label>
+      </div>
+    </fieldset>
+    <p *ngIf="p.creneaux.length === 1" class="hint">Servi {{ creneauMoments[p.creneaux[0]] }}.</p>
+
+    <p *ngIf="!rentre" class="field-error" role="alert">Budget insuffisant : il reste {{ restant | prix }}.</p>
+
+    <div class="actions">
+      <button type="button" class="btn btn-light" (click)="annuler()">Annuler</button>
+      <button type="submit" class="btn btn-primary" [disabled]="!rentre">Ajouter</button>
+    </div>
+  </form>
+</dialog>

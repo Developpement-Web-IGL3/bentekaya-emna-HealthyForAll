@@ -1,0 +1,131 @@
+<div class="container page">
+  <a *ngIf="depuisComposer()" class="back" [routerLink]="plan.lienSemaine()" [queryParams]="{ jour: jourInitial() }">← Retour à ma semaine</a>
+  <a *ngIf="!depuisComposer()" class="back" routerLink="/plats" [queryParams]="{ regime: regime()?.id }">← Retour aux plats</a>
+
+  <p *ngIf="chargement()" class="status">Chargement du plat…</p>
+
+  <div *ngIf="!chargement() && !plat()" class="empty">
+    <h1>Plat introuvable</h1>
+    <p>Ce plat n'existe pas ou n'est plus proposé.</p>
+    <a routerLink="/plats" class="btn btn-primary">Voir tous les plats</a>
+  </div>
+
+  <article *ngIf="plat() as p">
+    <header class="head">
+      <div class="head-main">
+        <ul class="creneaux" aria-label="Moments de la journée">
+          <li *ngFor="let creneau of p.creneaux">{{ creneauLabels[creneau] }}</li>
+        </ul>
+        <h1>{{ p.nom }}</h1>
+        <p class="description">{{ p.description }}</p>
+
+        <div class="meta">
+          <span class="prix">{{ p.prix | prix }}</span>
+          <span>{{ p.cuisine }}</span>
+          <span>{{ p.poids }} g</span>
+          <span class="ig" [attr.data-ig]="p.indexGlycemique">{{ igLabels[p.indexGlycemique] }}</span>
+        </div>
+
+        <div *ngIf="ajoutable()" class="ajout">
+          <button type="button" class="btn btn-accent" (click)="demanderAjout()">+ Ajouter à ma semaine</button>
+          <a *ngIf="plan.nombrePlats()" [routerLink]="plan.lienSemaine()" class="lien-semaine">
+            Ma semaine : {{ plan.nombrePlats() }} plat{{ plan.nombrePlats() > 1 ? 's' : '' }} · {{ plan.total() | prix }}
+          </a>
+        </div>
+
+        <p *ngIf="compatible() === true" class="notice notice-ok">
+          ✓ Adapté à votre régime « {{ regime()!.name }} ».
+        </p>
+        <p *ngIf="compatible() === false" class="notice notice-warn" role="note">
+          Ce plat n'est pas prévu pour votre régime « {{ regime()!.name }} ».
+        </p>
+
+        <p *ngIf="allergenesExclus().length" class="notice notice-warn" role="note">
+          Attention : ce plat contient {{ allergenesExclus().join(', ') }}, que vous avez exclu{{ allergenesExclus().length > 1 ? 's' : '' }}.
+        </p>
+
+        <h2 class="small-title">Adapté aux régimes</h2>
+        <ul class="regimes">
+          <li *ngFor="let id of p.regimes">
+            <a routerLink="/plats" [queryParams]="{ regime: id }">{{ id | regimeNom }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="panel nutrition"aria-labelledby="nutrition-title">
+        <h2 id="nutrition-title">Valeurs nutritionnelles</h2>
+        <p class="portion">Pour une portion de {{ p.poids }} g</p>
+        <p class="kcal"><strong>{{ p.macros.calories }}</strong> kcal</p>
+        <table class="table">
+          <caption class="sr-only">Macronutriments par portion</caption>
+          <tbody>
+            <tr><th scope="row">Protéines</th><td>{{ p.macros.proteines | number }} g</td></tr>
+            <tr><th scope="row">Glucides</th><td>{{ p.macros.glucides | number }} g</td></tr>
+            <tr class="sub"><th scope="row">dont sucres</th><td>{{ p.macros.sucres | number }} g</td></tr>
+            <tr><th scope="row">Fibres</th><td>{{ p.macros.fibres | number }} g</td></tr>
+            <tr><th scope="row">Lipides</th><td>{{ p.macros.lipides | number }} g</td></tr>
+            <tr class="sub"><th scope="row">dont saturés</th><td>{{ p.macros.graissesSaturees | number }} g</td></tr>
+          </tbody>
+        </table>
+        <p *ngIf="portionsGlucides() !== null" class="portions">
+          ≈ <strong>{{ portionsGlucides() | number }}</strong> portions de glucides
+          (1 portion = {{ grammesParPortion }} g)
+        </p>
+      </aside>
+    </header>
+
+    <div class="details">
+      <section class="panel">
+        <h2>Ingrédients</h2>
+        <ul class="ingredients">
+          <li *ngFor="let ingredient of p.ingredients">
+            <span>{{ ingredient.nom }}</span>
+            <span class="qte">{{ ingredient.quantite }}</span>
+          </li>
+        </ul>
+        <p *ngIf="p.allergenes.length" class="allergenes">
+          <strong>Allergènes :</strong> {{ p.allergenes.join(', ') }}
+        </p>
+        <p *ngIf="!p.allergenes.length" class="allergenes">Aucun allergène majeur.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Micronutriments</h2>
+        <table class="table">
+          <caption class="sr-only">Micronutriments par portion</caption>
+          <tbody>
+            <tr *ngFor="let cle of microCles">
+              <th scope="row">{{ microLabels[cle] }}</th>
+              <td>{{ p.micros[cle] | number }} {{ microUnites[cle] }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>Pourquoi ce plat</h2>
+        <ul class="atouts">
+          <li *ngFor="let atout of p.atouts">{{ atout }}</li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</div>
+
+<app-ajout-semaine
+  [plat]="dialogueOuvert() ? plat() ?? null : null"
+  [jours]="plan.jours()"
+  [restant]="plan.restant()"
+  [jourInitial]="jourInitial()"
+  [creneauInitial]="creneauInitial()"
+  (confirmer)="confirmerAjout($event)"
+  (fermer)="dialogueOuvert.set(false)"
+/>
+
+<app-toast
+  [message]="message()?.texte ?? null"
+  [erreur]="message()?.erreur ?? false"
+  [lien]="plan.lienSemaine()"
+  lienTexte="Voir ma semaine"
+  (fermer)="message.set(null)"
+/>

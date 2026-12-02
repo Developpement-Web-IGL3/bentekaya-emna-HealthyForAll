@@ -1,4 +1,4 @@
-export type RegimeCategory = 'chronic' | 'support' | 'women';
+export type RegimeCategory = 'chronic' | 'women';
 
 export interface Regime {
   id: string;
@@ -15,6 +15,5 @@ export interface RegimeFilter {
 
 export const REGIME_CATEGORY_LABELS: Record<RegimeCategory, string> = {
   chronic: 'Maladies chroniques',
-  support: 'Accompagnement',
   women: 'Femme & maternité',
 };

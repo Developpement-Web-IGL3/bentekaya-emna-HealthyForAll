@@ -2,11 +2,11 @@
 
 Therapeutic meal delivery app (Tunisia). UI copy is in **French**.
 
-This is an **individual university project** (module "Développement Angular"). The course requirements below are mandatory and are graded; when a choice conflicts with them, the requirements win. The full execution plan is in [docs/plan-execution.md](docs/plan-execution.md).
+This is an **individual university project** (module "Développement Angular"). The course requirements below are mandatory and are graded; when a choice conflicts with them, the requirements win. The full execution plan is in [docs/plan-execution.md](docs/plan-execution.md). Current state, open questions and next steps are in [HANDOFF.md](HANDOFF.md); keep it updated at the end of each work session.
 
 ## Product
 
-People on a strict diet (diabetes, heart disease, hypertension, kidney disease, pregnancy, post-partum, etc.) order their food **once a week, according to their budget**:
+People on a strict diet (diabetes type 1 or 2, pregnancy, post-partum, menopause) order their food **once a week, according to their budget**:
 
 1. Choose their diet profile.
 2. Choose a weekly budget.
@@ -16,18 +16,43 @@ People on a strict diet (diabetes, heart disease, hypertension, kidney disease, 
 
 Diet rules and budget checks are core business logic: they live in services (and the API), never in components.
 
+### Meal catalogue (decided 2026-12-02)
+
+- **Only 5 diets are offered** (decided 2026-12-02): `diabete-type-1`, `diabete-type-2` (category "Maladies chroniques"), `grossesse`, `post-partum`, `menopause` (category "Femme & maternité"). Cardiaque, hypertension, rénal, cancer, déglutition, FODMAP and allaitement were removed from `RegimeService`, along with the "Accompagnement" category; the homepage copy mentions only the 5 diets. Diabetes is split into **type 1** (carbs counted for insulin, shown as "portions de glucides", 1 portion = 10 g) and **type 2** (fewer carbs and calories, low GI). A diet saved in the browser that no longer exists is ignored.
+- 52 dishes (12 breakfasts, 14 lunches, 13 dinners, 13 snacks), each with a `cuisine` label, ingredients, macros, micros, glycaemic index, allergens, price (TND) and the diets it suits. Values are dietitian-style estimates for the demo, not lab analyses.
+- The menu is **not only Tunisian** (decided 2026-12-02): Tunisian dishes sit next to protein bowls, Mediterranean/Lebanese/Greek plates (chich taouk, falafels au four, souvlaki), Italian, Asian, Mexican, Indian and French dishes. Snacks include **low-GI sweets** (cuisine "Douceur IG bas": brownie, cheesecake, cookies, energy balls, mousse), made with almond/oat/bean bases and sweetened with erythritol or a single date. Homepage copy (hero, "Une cuisine variée" value, step 3, meta description) was reworded to match: never present the menu as Tunisian-only.
+- Until the API exists the data is a static file, `frontend/public/data/plats.json`, loaded by `PlatService` with `HttpClient`. Switching to the API only changes the URL in the service. `backend/seed.py` should reuse this file.
+- Routes: `/plats` (pick a diet, then meals grouped by slot; the diet is kept in `RegimeService.selected` and mirrored in `?regime=`), `/plats/:slug` (meal detail, URL uses the slug, not the id).
+### Client space and weekly order (decided 2026-12-02)
+
+- No login yet: one anonymous client per browser. Profile, diet and orders are stored in `localStorage` through `StockageService` (keys `hfa.profil`, `hfa.regime`, `hfa.commandes`). When the API and auth exist, `CommandeService`/`ProfilService` switch to `HttpClient`; components stay the same.
+- `/espace`: reactive form (diet `<select>`, weekly budget 20–1500 DT with the custom `budgetValidator`, allergens as checkboxes from the fixed list `ALLERGENES` in `profil.model.ts`) + the list of orders.
+- Meals containing an excluded allergen are hidden everywhere (catalogue shows how many are hidden; detail page warns).
+- `/composer` (guarded by `profilCompletGuard`) and `/commandes/:id/modifier` use the same `ComposerComponent`. The client picks a day, then adds meals per slot; **no limit per slot** (two lunches the same day is fine), the same meal twice becomes quantity 2. The only cap is the budget: a meal that doesn't fit is disabled.
+- Rules live in `PlanSemaineService` (`erreurs` computed): at least one meal, total ≤ budget, every meal fits the diet and has no excluded allergen. Prices are summed in millimes (integers). An existing order that conflicts with a newly excluded allergen can't be saved until fixed.
+- Orders (`Commande`): statuses `validee` → (`livree` later, by the back office) or `annulee`. Only `validee` orders can be changed or cancelled; only `annulee` orders can be deleted. This replaces the plan's "draft-only edits": the client can change a placed order until delivery. The week ordered is next Monday to Sunday.
+- `/commandes/:id`: read-only view (per day: meals, quantities, prices, kcal and carbs).
+- Meals can be added to the week from three places: the composer, the catalogue cards and the meal page. Catalogue and meal page open the `ajout-semaine` dialog (native `<dialog>`, pick the day, and the slot if the dish has several). All three call `PlanSemaineService.ajouter()`, which returns `{ ok }` or `{ ok: false, raison }` and is the single place the rules are checked. The result shows in the `toast` component with a "Voir ma semaine" link.
+- The week in progress is saved in `localStorage` (`hfa.brouillon`), so it survives navigation and reloads. A saved copy of an order that can no longer change is dropped on load.
+- Composer meal names link to the meal page with `?depuis=composer&jour=N&creneau=X`: the meal page then shows "Retour à ma semaine" (back to `/composer?jour=N`) and the day picker starts on that day.
+- `PlanSemaineService.lienSemaine` is where "Ma semaine" links go: `/composer`, or `/commandes/:id/modifier` while an order is being changed.
+
+### Meal data rules
+
+- Pregnancy-safe rules applied to the data: eggs cooked through (no raw-egg mousses), pasteurised or aged hard cheese only, fish and seafood always cooked (poke uses cooked salmon), low-mercury fish, no liver.
+
 ## Course requirements (from the énoncé, all mandatory unless marked bonus)
 
 ### Angular
-- [ ] Reusable components communicating with `@Input` / `@Output`
-- [ ] Structural directives (`*ngIf`, `*ngFor`, see template rules) **and at least one custom pipe**
-- [ ] Business logic and data access in services, via dependency injection
-- [ ] Routing with navigation **and route parameters** (e.g. `/plats/:id`)
-- [ ] Reactive forms with validation, **including a custom validator**
+- [x] Reusable components communicating with `@Input` / `@Output` (`regime-picker`, `plat-card`)
+- [x] Structural directives (`*ngIf`, `*ngFor`, see template rules) **and at least one custom pipe** (`PrixPipe`, `RegimeNomPipe`)
+- [x] Business logic and data access in services, via dependency injection (`PlatService`, `RegimeService`)
+- [x] Routing with navigation **and route parameters** (`/plats/:slug`, plus `?regime=` query param)
+- [x] Reactive forms with validation, **including a custom validator** (profile form in `espace`, `budgetValidator`)
 - [ ] `HttpClient` consuming our own REST API with **full CRUD**
-- [ ] State management with services **and Signals**
+- [x] State management with services **and Signals** (diet, profile, catalogue, week plan and orders are all signals in services)
 - [ ] Unit tests for **at least one service and one component**
-- [ ] Bonus: guards (auth / roles)
+- [ ] Bonus: guards (auth / roles) (started: `profilCompletGuard` protects the composer; auth/role guards come with login)
 - [ ] Bonus: interceptors (add token, central error handling)
 
 ### REST API
@@ -128,7 +153,9 @@ src/app/
 - Class names carry the suffix: `HeaderComponent`, `RegimeService`, `PrixPipe`. Model files hold interfaces only (plus small constant maps tied to them).
 - Data comes from services. Once the API exists, services call it with `HttpClient`; the API base URL comes from environment config, never hard-coded in a service.
 - Shared state (selected profile, budget, weekly plan, logged-in user) lives in services as **Signals** (`signal`, `computed`); components read them, never duplicate them.
-- Child components receive data with `@Input` and report user actions with `@Output`; only pages talk to services.
+- Child components receive data with `@Input` and report user actions with `@Output`; only pages talk to services (pipes may inject a service for lookups, e.g. `RegimeNomPipe`).
+- The app runs with `LOCALE_ID = 'fr'`: use the `number` pipe for decimals (2,5 not 2.5) and `PrixPipe` for prices (12,500 DT).
+- Static data files go in `frontend/public/data/`. Styles used by several components go in `src/styles.scss`: `.ig`, `.sr-only`, `.page`, `.page-title`, `.panel`, `.notice*`, `.back`, `.statut`, and form primitives `.field`, `.input`, `.hint`, `.field-error`.
 
 ## Template rules (required)
 
@@ -142,6 +169,7 @@ src/app/
 - Design tokens (colours, radii, fonts) and shared primitives (`.container`, `.section`, `.btn*`, `.chip`, `.eyebrow`) live in `src/styles.scss`. Reuse them instead of redefining per component.
 - Fonts: Bricolage Grotesque (headings), Inter (body), loaded from Google Fonts in `src/index.html`.
 - Every layout must work down to 375 px wide.
+- The header switches to the mobile menu below 1080 px (5 nav links since "Nos plats" was added).
 
 ## Accessibility (required)
 

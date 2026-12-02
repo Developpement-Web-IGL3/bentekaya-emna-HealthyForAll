@@ -16,8 +16,6 @@
 
   --tag-chronic-bg: #e3f1ec;
   --tag-chronic-fg: #23674f;
-  --tag-support-bg: #eeeafb;
-  --tag-support-fg: #6b4fc4;
   --tag-women-bg: #fbe8ef;
   --tag-women-fg: #a3325b;
 
@@ -188,6 +186,151 @@ button {
     border-color: var(--green-900);
     color: #fff;
   }
+}
+
+/* Inner pages (meal detail, client space, composer, order) */
+.page {
+  padding-top: 32px;
+  padding-bottom: 88px;
+}
+
+.page-title {
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  margin-bottom: 8px;
+}
+
+.panel {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  h2 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+}
+
+.notice {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.notice-ok {
+  background: var(--tag-chronic-bg);
+  color: var(--tag-chronic-fg);
+}
+
+.notice-warn {
+  background: #fdeee8;
+  color: #9a3412;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--green-900);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Forms */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+
+  label,
+  legend {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+}
+
+.input {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+
+  &:focus-visible {
+    border-color: var(--green-900);
+  }
+
+  &.ng-invalid.ng-touched {
+    border-color: #b42318;
+  }
+}
+
+.hint {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.field-error {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #b42318;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Order status badge */
+.statut {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--tag-chronic-bg);
+  color: var(--tag-chronic-fg);
+
+  &[data-statut='annulee'] {
+    background: #eef0ee;
+    color: var(--ink-soft);
+  }
+}
+
+/* Glycaemic index badge (meal card + meal detail) */
+.ig {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--tag-chronic-bg);
+  color: var(--tag-chronic-fg);
+
+  &[data-ig='moyen'] {
+    background: #fdf0e1;
+    color: #8a4b0f;
+  }
+}
+
+/* Visually hidden, still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* Touch screens: every tappable control gets a 44px minimum target */

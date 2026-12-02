@@ -1,57 +1,23 @@
-import { Injectable } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Regime, RegimeCategory, RegimeFilter } from '../models/regime.model';
+import { StockageService } from './stockage.service';
 
 @Injectable({ providedIn: 'root' })
 export class RegimeService {
   private readonly regimes: Regime[] = [
     {
-      id: 'diabete',
-      name: 'Diabète',
+      id: 'diabete-type-1',
+      name: 'Diabète type 1',
       category: 'chronic',
-      description: 'Glucides complexes dosés, index glycémique bas, zéro sucre ajouté.',
-      highlight: 'Glucides contrôlés à chaque repas',
+      description: "Glucides comptés au gramme près pour ajuster l'insuline, index glycémique bas.",
+      highlight: 'Glucides comptés à chaque repas',
     },
     {
-      id: 'cardiaque',
-      name: 'Cardiaque',
+      id: 'diabete-type-2',
+      name: 'Diabète type 2',
       category: 'chronic',
-      description: 'Peu de graisses saturées, oméga-3, fibres : le cœur protégé.',
-      highlight: 'Graisses saturées limitées',
-    },
-    {
-      id: 'hypertension',
-      name: 'Hypertension',
-      category: 'chronic',
-      description: 'Saveur par les herbes et épices, pas par le sel.',
-      highlight: 'Sodium réduit',
-    },
-    {
-      id: 'renale',
-      name: 'Maladie rénale',
-      category: 'chronic',
-      description: 'Sodium, potassium et phosphore calibrés selon votre stade, dialyse incluse.',
-      highlight: 'Selon votre stade',
-    },
-    {
-      id: 'cancer',
-      name: 'Cancer & chimiothérapie',
-      category: 'support',
-      description: "Repas riches en protéines, faciles à manger quand l'appétit manque.",
-      highlight: 'Hyperprotéiné',
-    },
-    {
-      id: 'deglutition',
-      name: 'Troubles de la déglutition',
-      category: 'support',
-      description: 'Textures mixées, hachées ou tendres, enrichies pour éviter la dénutrition.',
-      highlight: 'Textures IDDSI',
-    },
-    {
-      id: 'fodmap',
-      name: 'Côlon irritable (FODMAP)',
-      category: 'support',
-      description: 'Sans ail ni oignon, ingrédients pauvres en FODMAP pour un ventre apaisé.',
-      highlight: 'Low FODMAP',
+      description: 'Moins de glucides et de calories, index glycémique bas, zéro sucre ajouté.',
+      highlight: 'Glucides et calories réduits',
     },
     {
       id: 'grossesse',
@@ -59,13 +25,6 @@ export class RegimeService {
       category: 'women',
       description: 'Fer, folates, calcium, et option diabète gestationnel.',
       highlight: 'Nutriments clés de la grossesse',
-    },
-    {
-      id: 'allaitement',
-      name: 'Allaitement',
-      category: 'women',
-      description: 'Calories et hydratation renforcées pour soutenir la lactation.',
-      highlight: '+ énergie, + protéines',
     },
     {
       id: 'post-partum',
@@ -86,12 +45,40 @@ export class RegimeService {
   private readonly filters: RegimeFilter[] = [
     { id: 'all', label: 'Tous les régimes' },
     { id: 'chronic', label: 'Maladies chroniques' },
-    { id: 'support', label: 'Accompagnement' },
     { id: 'women', label: 'Femme & maternité' },
   ];
 
+  /**
+   * Diet profile the user picked. Shared state: the catalogue sets it, and later the week composer
+   * and the order will read it. A signal so every component reading it updates on its own.
+   */
+  private readonly stockage = inject(StockageService);
+  private readonly selectedId = signal<string | null>(this.regimeEnregistre());
+
+  /** Read-only view of the selected diet: components can read it but only `select()` changes it. */
+  readonly selected = computed(() => this.getById(this.selectedId()));
+
+  constructor() {
+    // Remember the diet between visits (until it is stored on the user's account).
+    effect(() => this.stockage.ecrire('regime', this.selectedId()));
+  }
+
+  select(id: string | null): void {
+    this.selectedId.set(this.getById(id) ? id : null);
+  }
+
+  /** Saved diet, ignored if it no longer exists (e.g. a diet removed from the offer). */
+  private regimeEnregistre(): string | null {
+    const id = this.stockage.lire<string | null>('regime', null);
+    return this.getById(id) ? id : null;
+  }
+
   getAll(): Regime[] {
     return this.regimes;
+  }
+
+  getById(id: string | null): Regime | undefined {
+    return this.regimes.find((regime) => regime.id === id);
   }
 
   getByCategory(category: RegimeCategory | 'all'): Regime[] {
