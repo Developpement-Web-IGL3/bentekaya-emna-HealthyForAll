@@ -41,6 +41,7 @@
   margin: 0 auto;
   font-size: 0.875rem;
   color: var(--ink-soft);
+  white-space: nowrap;
 
   a:hover {
     color: var(--green-900);
@@ -86,7 +87,7 @@
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
   .nav,
   .header-cta {
     display: none;
@@ -97,7 +98,7 @@
   }
 }
 
-@media (min-width: 921px) {
+@media (min-width: 1081px) {
   .mobile-nav {
     display: none;
   }

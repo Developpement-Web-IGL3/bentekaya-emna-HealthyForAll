@@ -4,8 +4,8 @@
       <span class="pill">Nutrition thérapeutique · conçue par des diététiciens</span>
       <h1>Des repas qui soignent, livrés chez vous.</h1>
       <p class="lead">
-        Diabète, cœur, reins, cancer, grossesse, ménopause… Chaque plat respecte votre régime à la
-        lettre, avec le goût de la cuisine tunisienne.
+        Diabète de type 1 ou 2, grossesse, post-partum, ménopause : chaque plat respecte votre
+        régime à la lettre, des classiques tunisiens aux bowls et assiettes méditerranéennes.
       </p>
       <div class="hero-actions">
         <a href="#profil" class="btn btn-accent">Choisir mon régime</a>
@@ -39,7 +39,9 @@
         <p>{{ selected.description }}</p>
       </div>
 
-      <a href="#formules" class="btn btn-primary btn-block">Voir les formules</a>
+      <a routerLink="/plats" [queryParams]="{ regime: selected?.id }" class="btn btn-primary btn-block">
+        Voir les plats adaptés
+      </a>
     </aside>
   </div>
 </section>

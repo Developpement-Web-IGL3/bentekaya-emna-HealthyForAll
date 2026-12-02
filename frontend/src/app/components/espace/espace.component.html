@@ -1,0 +1,91 @@
+<div class="container page">
+  <span class="eyebrow">Mon espace</span>
+  <h1 class="page-title">Bonjour !</h1>
+  <p class="lead">Réglez votre profil une fois, puis composez vos semaines de repas.</p>
+
+  <p *ngIf="profilIncomplet() && !profilComplet()" class="notice notice-warn" role="alert">
+    Choisissez votre régime et votre budget avant de composer votre semaine.
+  </p>
+
+  <div class="layout">
+    <form class="panel" [formGroup]="form" (ngSubmit)="enregistrer()" novalidate>
+      <h2>Mon profil</h2>
+
+      <div class="field">
+        <label for="regime">Régime</label>
+        <select id="regime" class="input" formControlName="regimeId" aria-describedby="regime-erreur">
+          <option value="" disabled>Choisir…</option>
+          <option *ngFor="let r of regimes" [value]="r.id" [disabled]="!regimesDisponibles().has(r.id)">
+            {{ r.name }}{{ regimesDisponibles().has(r.id) ? '' : ' (bientôt)' }}
+          </option>
+        </select>
+        <span *ngIf="regimeId.touched && regimeId.hasError('required')" id="regime-erreur" class="field-error">
+          Choisissez votre régime.
+        </span>
+      </div>
+
+      <div class="field">
+        <label for="budget">Budget par semaine (DT)</label>
+        <input
+          id="budget"
+          class="input"
+          type="number"
+          inputmode="decimal"
+          step="0.5"
+          formControlName="budget"
+          aria-describedby="budget-aide budget-erreur"
+        />
+        <span id="budget-aide" class="hint">Entre {{ budgetMin }} et {{ budgetMax }} DT. Une journée complète coûte environ 25 à 40 DT.</span>
+        <span id="budget-erreur" class="field-error" *ngIf="budget.touched && budget.invalid">
+          <ng-container *ngIf="budget.hasError('required')">Indiquez votre budget.</ng-container>
+          <ng-container *ngIf="budget.hasError('budgetInvalide')">Montant invalide (3 décimales au maximum).</ng-container>
+          <ng-container *ngIf="budget.hasError('budgetTropBas')">Le budget minimum est de {{ budgetMin }} DT.</ng-container>
+          <ng-container *ngIf="budget.hasError('budgetTropHaut')">Le budget maximum est de {{ budgetMax }} DT.</ng-container>
+        </span>
+      </div>
+
+      <fieldset class="field allergenes" formArrayName="allergenes">
+        <legend>Allergènes à exclure</legend>
+        <span class="hint">Les plats qui en contiennent ne vous seront jamais proposés.</span>
+        <div class="checks">
+          <label *ngFor="let allergene of allergenes; let i = index" class="check">
+            <input type="checkbox" [formControlName]="i" />
+            {{ allergene }}
+          </label>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary">Enregistrer mon profil</button>
+      <p *ngIf="enregistre() && form.pristine" class="saved" role="status">✓ Profil enregistré.</p>
+    </form>
+
+    <section class="panel commandes" aria-labelledby="commandes-titre">
+      <div class="commandes-head">
+        <h2 id="commandes-titre">Mes commandes</h2>
+        <a *ngIf="profilComplet()" routerLink="/composer" class="btn btn-accent">Composer ma semaine</a>
+      </div>
+      <p *ngIf="!profilComplet()" class="hint">Enregistrez votre profil pour composer votre première semaine.</p>
+
+      <p *ngIf="!commandes().length" class="vide">Aucune commande pour l'instant.</p>
+
+      <ul class="liste">
+        <li *ngFor="let c of commandes(); trackBy: trackById" class="commande">
+          <div class="commande-top">
+            <strong>Semaine du {{ c.semaineDu | date: 'd MMMM y' }}</strong>
+            <span class="statut" [attr.data-statut]="c.statut">{{ statutLabels[c.statut] }}</span>
+          </div>
+          <p class="commande-info">
+            Commande n° {{ c.id }} · {{ c.regimeId | regimeNom }} · {{ nombrePlats(c) }} plats ·
+            <strong>{{ c.total | prix }}</strong>
+          </p>
+          <div class="actions">
+            <a [routerLink]="['/commandes', c.id]" class="btn btn-outline">Consulter</a>
+            <a *ngIf="modifiable(c)" [routerLink]="['/commandes', c.id, 'modifier']" class="btn btn-outline">Modifier</a>
+            <button *ngIf="modifiable(c)" type="button" class="btn btn-light" (click)="annuler(c)">Annuler</button>
+            <button *ngIf="c.statut === 'annulee'" type="button" class="btn btn-light" (click)="supprimer(c)">Supprimer</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+</div>

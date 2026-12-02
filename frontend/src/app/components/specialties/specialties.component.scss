@@ -15,7 +15,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -35,11 +35,6 @@
     border-color: var(--tag-fg);
     box-shadow: var(--shadow);
     transform: translateY(-2px);
-  }
-
-  &[data-category='support'] {
-    --tag-bg: var(--tag-support-bg);
-    --tag-fg: var(--tag-support-fg);
   }
 
   &[data-category='women'] {

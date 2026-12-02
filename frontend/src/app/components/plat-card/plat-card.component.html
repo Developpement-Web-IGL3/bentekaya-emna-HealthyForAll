@@ -1,0 +1,41 @@
+<article class="card">
+  <div class="card-top">
+    <span class="ig" [attr.data-ig]="plat.indexGlycemique">{{ igLabels[plat.indexGlycemique] }}</span>
+    <span class="prix">{{ plat.prix | prix }}</span>
+  </div>
+
+  <span class="cuisine">{{ plat.cuisine }}</span>
+  <!-- The title link is stretched over the whole card (see .lien::after), so the card stays clickable
+       while the "Ajouter" button below remains a separate control (a button can't sit inside a link). -->
+  <h3><a class="lien" [routerLink]="['/plats', plat.slug]">{{ plat.nom }}</a></h3>
+  <p class="description">{{ plat.description }}</p>
+
+  <dl class="stats">
+    <div>
+      <dt>Énergie</dt>
+      <dd>{{ plat.macros.calories }} kcal</dd>
+    </div>
+    <div>
+      <dt>Glucides</dt>
+      <dd>{{ plat.macros.glucides }} g</dd>
+    </div>
+    <div>
+      <dt>Protéines</dt>
+      <dd>{{ plat.macros.proteines }} g</dd>
+    </div>
+  </dl>
+
+  <ul class="regimes" aria-label="Régimes compatibles">
+    <li *ngFor="let id of regimesTries" [class.is-active]="id === regimeActifId">{{ id | regimeNom }}</li>
+  </ul>
+
+  <button
+    *ngIf="ajoutable"
+    type="button"
+    class="btn btn-outline ajouter"
+    [attr.aria-label]="'Ajouter ' + plat.nom + ' à ma semaine'"
+    (click)="ajouter.emit(plat)"
+  >
+    + Ajouter à ma semaine
+  </button>
+</article>

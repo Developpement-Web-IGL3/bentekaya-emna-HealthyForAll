@@ -1,0 +1,146 @@
+.lead {
+  max-width: 720px;
+  margin-bottom: 28px;
+  color: var(--ink-soft);
+}
+
+.lien-catalogue {
+  font-weight: 600;
+  color: var(--green-900);
+  text-decoration: underline;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+.jours {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.jour {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 4px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+
+  &:hover {
+    border-color: var(--green-900);
+  }
+
+  &.is-active {
+    border-color: var(--green-900);
+    background: var(--green-900);
+    color: #fff;
+  }
+}
+
+.jour-nom {
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.jour-date {
+  font-size: 0.75rem;
+}
+
+.jour-compte {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.jour-resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 14px;
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+}
+
+.creneaux {
+  display: grid;
+  gap: 12px;
+}
+
+.resume {
+  position: sticky;
+  top: 88px;
+  box-shadow: var(--shadow);
+}
+
+.erreurs {
+  margin: 16px 0 0;
+  padding: 12px 14px 12px 30px;
+  border-radius: var(--radius-sm);
+  background: #fdeee8;
+  color: #9a3412;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+p.erreurs {
+  padding-left: 14px;
+}
+
+.btn-block {
+  margin-top: 16px;
+}
+
+.vider {
+  margin-top: 8px;
+  border-color: var(--border);
+}
+
+.lien {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .resume {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .jour-date {
+    display: none;
+  }
+}

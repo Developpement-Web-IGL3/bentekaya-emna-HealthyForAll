@@ -1,0 +1,14 @@
+<div class="picker" role="group" [attr.aria-label]="label">
+  <button
+    *ngFor="let regime of regimes; trackBy: trackById"
+    type="button"
+    class="option"
+    [class.is-active]="regime.id === selectedId"
+    [attr.aria-pressed]="regime.id === selectedId"
+    [attr.data-category]="regime.category"
+    (click)="choisir(regime)"
+  >
+    <strong>{{ regime.name }}</strong>
+    <span>{{ regime.highlight }}</span>
+  </button>
+</div>

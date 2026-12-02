@@ -1,0 +1,72 @@
+<div class="container page">
+  <a routerLink="/espace" class="back">← Mon espace</a>
+  <h1 class="page-title">{{ enModification() ? 'Modifier ma commande n° ' + plan.commandeId() : 'Composer ma semaine' }}</h1>
+  <p class="lead">
+    Semaine du {{ plan.semaineDu() | date: 'd MMMM y' }} · régime {{ regime()?.name }}
+    <ng-container *ngIf="allergenes().length"> · sans {{ allergenes().join(', ') }}</ng-container>.
+    Ajoutez autant de plats que vous voulez, tant que le budget le permet.
+    Cliquez sur un plat pour voir son détail, ou
+    <a routerLink="/plats" class="lien-catalogue">parcourez le catalogue</a> et ajoutez-y vos plats.
+  </p>
+
+  <p *ngIf="chargement()" class="hint">Chargement des plats…</p>
+
+  <div *ngIf="!chargement()" class="layout">
+    <div>
+      <div class="jours" role="group" aria-label="Jour de la semaine">
+        <button
+          *ngFor="let jour of jours()"
+          type="button"
+          class="jour"
+          [class.is-active]="jour.index === jourActif()"
+          [attr.aria-pressed]="jour.index === jourActif()"
+          (click)="choisirJour(jour.index)"
+        >
+          <span class="jour-nom">{{ jour.nom.slice(0, 3) }}</span>
+          <span class="jour-date">{{ jour.date | date: 'd/MM' }}</span>
+          <span *ngIf="platsParJour()[jour.index]" class="jour-compte">{{ platsParJour()[jour.index] }}</span>
+        </button>
+      </div>
+
+      <div class="jour-resume">
+        <h2>{{ jours()[jourActif()].nom }} {{ jours()[jourActif()].date | date: 'd MMMM' }}</h2>
+        <p *ngIf="totalJour().plats">
+          {{ totalJour().calories | number }} kcal · {{ totalJour().glucides | number }} g de glucides ·
+          {{ totalJour().prix | prix }}
+        </p>
+      </div>
+
+      <div class="creneaux">
+        <app-creneau-repas
+          *ngFor="let creneau of creneaux"
+          [titre]="creneauLabels[creneau]"
+          [jour]="jourActif()"
+          [creneau]="creneau"
+          [lignes]="lignesDuJour()[creneau]"
+          [candidats]="candidats()[creneau]"
+          [restant]="plan.restant()"
+          (ajouter)="ajouter(creneau, $event)"
+          (retirer)="retirer(creneau, $event)"
+        />
+      </div>
+    </div>
+
+    <aside class="panel resume" aria-labelledby="resume-titre">
+      <h2 id="resume-titre">Ma semaine</h2>
+      <app-budget-resume [budget]="plan.budget()" [total]="plan.total()" [nombrePlats]="plan.nombrePlats()" />
+
+      <ul *ngIf="plan.lignes().length && plan.erreurs().length" class="erreurs" role="alert">
+        <li *ngFor="let erreur of plan.erreurs()">{{ erreur }}</li>
+      </ul>
+      <p *ngIf="messageErreur()" class="erreurs" role="alert">{{ messageErreur() }}</p>
+
+      <button type="button" class="btn btn-accent btn-block" [disabled]="!plan.valide()" (click)="valider()">
+        {{ enModification() ? 'Enregistrer les modifications' : 'Valider ma commande' }}
+      </button>
+      <button *ngIf="plan.lignes().length" type="button" class="btn btn-light btn-block vider" (click)="vider()">
+        Vider la semaine
+      </button>
+      <a routerLink="/espace" class="hint lien">Modifier mon budget ou mes allergènes</a>
+    </aside>
+  </div>
+</div>

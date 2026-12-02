@@ -1,0 +1,55 @@
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.option {
+  --tag-fg: var(--tag-chronic-fg);
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 44px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-left: 4px solid var(--tag-fg);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+
+  &[data-category='women'] {
+    --tag-fg: var(--tag-women-fg);
+  }
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--green-900);
+  }
+
+  span {
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  &:hover {
+    border-color: var(--green-900);
+    border-left-color: var(--tag-fg);
+  }
+
+  &.is-active {
+    border-color: var(--green-900);
+    border-left-color: var(--tag-fg);
+    background: var(--green-50);
+    box-shadow: inset 0 0 0 1px var(--green-900);
+  }
+}
+
+@media (max-width: 480px) {
+  .picker {
+    grid-template-columns: 1fr 1fr;
+  }
+}

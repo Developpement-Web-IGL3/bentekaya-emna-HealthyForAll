@@ -1,0 +1,79 @@
+# Handoff · Healthy for All
+
+Snapshot of where the project stands, for picking it up in a new session. Last updated **2026-12-02**.
+
+Read these first: [CLAUDE.md](CLAUDE.md) (rules and course requirements, binding) and [docs/plan-execution.md](docs/plan-execution.md) (the full task plan, in French).
+
+## The project in brief
+
+Individual university project for the "Développement Angular" module. A therapeutic meal delivery app for Tunisia: someone on a strict diet (diabetes type 1 or 2, pregnancy, post-partum, menopause) picks a diet profile and a weekly budget, then composes a week of meals (breakfast, lunch, dinner, snack) from dishes compatible with their diet. The app checks diet rules and budget before the order.
+
+The course requires: Angular app + our own REST API documented with Swagger UI + PostgreSQL, everything started with `docker compose up --build`, a GitHub Kanban with Issues, one branch and one Pull Request per feature, a PDF report and a presentation.
+
+## Git state
+
+| | |
+|---|---|
+| Remote | `origin` = `github.com/emnabentekaya/healthy-for-all` (personal account, **not yet** the course organisation) |
+| Current branch | `feature/catalogue-plats` (branched from `chore/structure-depot`), **uncommitted**: meal catalogue + CLAUDE.md/HANDOFF.md edits |
+| Commits | `588cbb7` initial commit → `f91e774` home-page → `0ace142` structure-repo |
+| `master` | Still at `f91e774`; `chore/structure-depot` is **not merged** and has **no Pull Request** yet |
+
+## Done
+
+- **Homepage** (Angular, French copy) built from the user's mockup: header with mobile menu, hero with a working diet-profile picker, 11 diet cards with category filter, "Comment ça marche", values band, pricing, healthcare-professional banner, footer. Data comes from `RegimeService` and `ContentService`.
+- **Accessibility pass**: contrast ≥ 4.5:1 (three colours darkened), no text under 12px, 44px tap targets on touch screens, `aria-pressed` toggle chips, stateful menu-button label. Verified at 375px.
+- **Repo restructured to the course layout**: Angular moved to `frontend/`; `backend/`, `docs/`, `rapport/`, `presentation/` created; root and frontend READMEs (root README already has a Sources section citing Claude Code); `.gitignore` rewritten for frontend + Python + `.env`; VS Code tasks run in `frontend/`.
+- **Decisions recorded in CLAUDE.md**: folder structure, `*ngIf`/`*ngFor`, Signals for state, accessibility rules, Git workflow, academic-integrity rules, FastAPI backend stack and layout, skills-used log.
+- **Meal catalogue (plan task 3.6, front only)**: 52 dishes (Tunisian, bowls, Lebanese/Greek/Mediterranean plates, Italian, Asian, Mexican, Indian, French, plus low-GI sweets for snacks), each with a `cuisine` label shown on the card and detail page, in `frontend/public/data/plats.json` for 5 diets (grossesse, post-partum, diabète type 1, diabète type 2, ménopause), with ingredients, macros, micros, GI, allergens, price. Pages `/plats` (diet picker → meals grouped by slot, slot filter, `?regime=` in the URL) and `/plats/:slug` (detail: nutrition table, carb portions for diabetics, micros, ingredients, "pourquoi ce plat", compatibility notice). New: `PlatService`, `PrixPipe`, `RegimeNomPipe`, `regime-picker` and `plat-card` child components; `RegimeService.selected` signal; "Diabète" split into type 1 / type 2 on the homepage; homepage copy reworded so the menu isn't presented as Tunisian-only; header uses router links and a "Nos plats" entry; hero button opens the catalogue for the chosen profile. Built and checked in the browser (desktop + 375px), no console errors.
+- **Client space and weekly order (front only, no login, localStorage)**: `/espace` (reactive profile form: diet, budget with custom `budgetValidator`, allergens checkboxes; list of orders with consult / modify / cancel / delete), `/composer` (day tabs, 4 slots per day via the `creneau-repas` child, unlimited meals per slot within budget, live `budget-resume`, daily kcal/carbs, blocking errors), `/commandes/:id` (order detail) and `/commandes/:id/modifier`. Services: `StockageService`, `ProfilService`, `CommandeService` (CRUD), `PlanSemaineService` (rules). `profilCompletGuard` on the composer. Allergen meals hidden in the catalogue. Full flow tested in the browser (guard redirect, validation errors, budget cap, 2 lunches same day, create, modify, allergen conflict, cancel, delete, reload, 375px).
+- **Add to week from anywhere**: "+ Ajouter à ma semaine" on catalogue cards and on the meal page opens a day-picker dialog (`ajout-semaine`), confirmation in a `toast`; floating "Ma semaine" pill in the catalogue. Composer meal names link to the meal page and back to the same day. Week in progress saved in localStorage. Tested in the browser (catalogue add, composer → meal → add → back, keyboard Enter/Esc, reload, 375px).
+- **Offer narrowed to 5 diets**: untreated diets and the "Accompagnement" category removed from the data and the homepage ("5 régimes", hero, steps, values and meta description reworded; "Textures sécurisées" value replaced by "Allergènes maîtrisés").
+- **Execution plan** written: architecture, data model, 13 API endpoints, mapping of every mandatory Angular principle, 35 tasks in 8 phases with branch names. Task 0.4 (restructure) is marked done.
+
+## Decisions taken
+
+| Topic | Decision |
+|---|---|
+| Frontend | Angular 21, standalone components, SCSS, Vitest |
+| Angular structure | Flat by kind: `components/ models/ services/ pipes/ validators/ guards/ interceptors/`. No `core/`, `shared/`, `features/` |
+| Templates | `*ngIf` / `*ngFor` only, never `@if` / `@for` |
+| State | Services + Signals |
+| Backend | FastAPI (Python 3.12), SQLModel, Alembic, PostgreSQL 16, PyJWT, pwdlib (Argon2), pytest; Swagger at `/swagger`; port 5000 |
+| BaaS | Rejected: conflicts with the course's "our own API + API Dockerfile + documented Swagger" requirements |
+| Orders | Stored in localStorage until the API; editable/cancellable while `validee`, deletable once `annulee`; no per-slot limit, budget is the only cap |
+| Meal URLs | `/plats/:slug` (readable name, not the id); diabetes split into type 1 and type 2 |
+| Entities | `Plat` and `Commande` (full CRUD each) + `Utilisateur` for auth; diet profiles are read-only reference data |
+| Frontend serving | Multi-stage Dockerfile: Node build → `nginxinc/nginx-unprivileged`, SPA fallback, proxy `/api` |
+| Target URLs | App http://localhost:4200 · API http://localhost:5000/api · Swagger http://localhost:5000/swagger |
+
+## Open questions (waiting on the user)
+
+1. **Deadline** of the project, to put dates on the plan and on the Issues.
+2. **Repo name** in the organisation: proposed `ben-tekaya-emna-healthy-for-all`.
+3. **Product rules**: free budget amount or fixed tiers? Must every day have all 4 meals? Can diets be combined (e.g. diabetes + pregnancy)? Does a dietitian approve each week, or only automatic rules? Can one order cover several family members?
+
+## Blockers and gotchas
+
+- **Windows Smart App Control** blocks Rollup's native binary (`rollup.win32-x64-msvc.node`), so `ng serve` and `ng test` fail on this machine. `ng build` works. Plan: run the dev server and tests in Docker (phase 2), or the user allows the file in Windows Security. **No unit test has run yet.**
+- **GitHub CLI (`gh`) is not installed.** Needed to create the 35 Issues automatically. The user must install it (`winget install --id GitHub.cli`), log in themselves (`gh auth login`) and add the project scope (`gh auth refresh -s project`).
+- **Repo is not in the course organisation `Angluar-ICE4` yet.** The user must send their GitHub username via Classroom and accept the invitation first. Create the Kanban only after the repo is in the organisation (a Project can't be moved between owners).
+- **`.claude/launch.json` is committed** but its `dist-static` entry points to a temp script on this machine (`serve.js` in the session scratchpad). To preview without `ng serve`: build in `frontend/`, then serve `frontend/dist/healthy-for-all/browser` with any static server.
+- **ui-ux-pro-max skill is incompletely installed** (only `SKILL.md`, no search script or data), so its design-system search can't be used.
+- **Commit preference**: the user decides when to commit. Never commit or push without being asked.
+
+## Next steps (in order)
+
+0. Review and commit on `feature/catalogue-plats` (it now also holds the client space and composer; consider splitting into a second commit/branch `feature/composer-semaine`), then open the PR(s). Data gap: with gluten + fish excluded, Diabète type 2 has only 1 lunch; add gluten-free lunches. Add unit tests for `PlatService` and `PrixPipe` once tests can run (Docker). Get the meal values checked by a dietitian if possible, and add meals for the 7 other diets.
+1. **User:** send GitHub username via Classroom, accept the `Angluar-ICE4` invitation, create the repo there, push the history, add the teacher as collaborator (plan tasks 0.1, 0.2).
+2. Open a Pull Request from `chore/structure-depot` into the default branch (course workflow: everything goes through PRs).
+3. **User:** create the Kanban "Suivi du projet - Healthy for All" (Board template; columns 📌 Backlog, 📝 À faire, 🔄 En cours, 👀 En revue, ✅ Terminé; a `Date limite` date field; workflows for added / closed / merged). Then create the Issues, manually or via `gh` (task 0.3).
+4. Tasks 0.5–0.7: cahier des charges, mockups, design diagrams in `docs/`.
+5. Phase 1: FastAPI backend (`feature/api-init` first).
+6. Phase 2: Docker (`frontend/Dockerfile`, `backend/Dockerfile`, `docker-compose.yml`, `.env.example`) early, to work around the Smart App Control block.
+
+## Working rules to keep (from the user)
+
+- After every change or decision, update CLAUDE.md and log the skills actually used in its "Skills used" table.
+- Explain technical choices as code is written: the student must justify every line at the defence.
+- One branch per task, named as in the plan; no direct commits to `master`.

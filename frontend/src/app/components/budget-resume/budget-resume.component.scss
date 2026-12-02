@@ -1,0 +1,42 @@
+.ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.875rem;
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--green-900);
+  }
+}
+
+.petit {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.barre {
+  height: 8px;
+  margin: 10px 0 8px;
+  border-radius: 999px;
+  background: var(--green-100);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--green-900);
+    transition: width 0.3s;
+  }
+}
+
+.depasse .barre span {
+  background: #b42318;
+}
+
+.alerte {
+  font-weight: 700;
+  color: #b42318;
+}

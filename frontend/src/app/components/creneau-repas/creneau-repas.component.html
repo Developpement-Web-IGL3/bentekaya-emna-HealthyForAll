@@ -1,0 +1,43 @@
+<section class="creneau">
+  <div class="head">
+    <h3>
+      {{ titre }}
+      <span *ngIf="nombre" class="compte">{{ nombre }}</span>
+    </h3>
+    <button type="button" class="btn btn-outline toggle" [attr.aria-expanded]="ouvert" (click)="ouvert = !ouvert">
+      {{ ouvert ? 'Fermer' : '+ Ajouter' }}
+    </button>
+  </div>
+
+  <p *ngIf="!lignes.length && !ouvert" class="vide">Aucun plat.</p>
+
+  <ul *ngIf="lignes.length" class="choisis">
+    <li *ngFor="let ligne of lignes; trackBy: trackByLigne">
+      <a [routerLink]="['/plats', ligne.plat.slug]" [queryParams]="contexte" class="nom">{{ ligne.plat.nom }}</a>
+      <span class="prix">{{ ligne.prixUnitaire * ligne.quantite | prix }}</span>
+      <div class="qte">
+        <button type="button" (click)="retirer.emit(ligne.plat)" [attr.aria-label]="'Retirer une portion de ' + ligne.plat.nom">−</button>
+        <span aria-live="polite">{{ ligne.quantite }}</span>
+        <button
+          type="button"
+          [disabled]="!rentre(ligne.plat) || !candidats.includes(ligne.plat)"
+          (click)="ajouter.emit(ligne.plat)"
+          [attr.aria-label]="'Ajouter une portion de ' + ligne.plat.nom"
+        >+</button>
+      </div>
+    </li>
+  </ul>
+
+  <ul *ngIf="ouvert" class="candidats">
+    <li *ngIf="!candidats.length" class="vide">Aucun plat compatible avec votre profil pour ce repas.</li>
+    <li *ngFor="let plat of candidats; trackBy: trackById">
+      <div>
+        <a [routerLink]="['/plats', plat.slug]" [queryParams]="contexte" class="nom">{{ plat.nom }}</a>
+        <span class="infos">{{ plat.macros.calories }} kcal · {{ plat.macros.glucides }} g glucides</span>
+      </div>
+      <button type="button" class="btn btn-primary ajouter" [disabled]="!rentre(plat)" (click)="ajouter.emit(plat)">
+        {{ rentre(plat) ? (plat.prix | prix) : 'Budget insuffisant' }}
+      </button>
+    </li>
+  </ul>
+</section>

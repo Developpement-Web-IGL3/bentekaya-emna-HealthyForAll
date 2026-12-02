@@ -1,0 +1,114 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { DatePipe, NgFor, NgIf } from '@angular/common';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
+import { ALLERGENES, BUDGET_MAX, BUDGET_MIN } from '../../models/profil.model';
+import { Commande, STATUT_LABELS } from '../../models/commande.model';
+import { budgetValidator } from '../../validators/budget.validator';
+import { CommandeService } from '../../services/commande.service';
+import { PlatService } from '../../services/plat.service';
+import { ProfilService } from '../../services/profil.service';
+import { RegimeService } from '../../services/regime.service';
+import { PrixPipe } from '../../pipes/prix.pipe';
+import { RegimeNomPipe } from '../../pipes/regime-nom.pipe';
+
+/** Page /espace: the client's profile (diet, budget, allergens) and their orders. */
+@Component({
+  selector: 'app-espace',
+  imports: [NgFor, NgIf, DatePipe, ReactiveFormsModule, RouterLink, PrixPipe, RegimeNomPipe],
+  templateUrl: './espace.component.html',
+  styleUrl: './espace.component.scss',
+})
+export class EspaceComponent {
+  private readonly fb = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
+  private readonly profilService = inject(ProfilService);
+  private readonly regimeService = inject(RegimeService);
+  private readonly platService = inject(PlatService);
+  private readonly commandeService = inject(CommandeService);
+
+  readonly allergenes = ALLERGENES;
+  readonly budgetMin = BUDGET_MIN;
+  readonly budgetMax = BUDGET_MAX;
+  readonly regimes = this.regimeService.getAll();
+  readonly regimesDisponibles = this.platService.regimesDisponibles;
+  readonly statutLabels = STATUT_LABELS;
+
+  readonly profilComplet = this.profilService.complet;
+  readonly commandes = this.commandeService.commandes;
+  readonly enregistre = signal(false);
+
+  /** Set by the guard when the client tried to open the composer without a profile. */
+  readonly profilIncomplet = toSignal(
+    this.route.queryParamMap.pipe(map((p) => p.get('profil') === 'incomplet')),
+    { initialValue: false },
+  );
+
+  /**
+   * Reactive form, pre-filled with the saved profile.
+   * allergenes is a FormArray of booleans, one per entry of ALLERGENES (checked = excluded).
+   */
+  readonly form = this.fb.group({
+    regimeId: [this.regimeService.selected()?.id ?? '', Validators.required],
+    budget: [
+      this.profilService.budget(),
+      [Validators.required, budgetValidator(BUDGET_MIN, BUDGET_MAX)],
+    ],
+    allergenes: this.fb.array(
+      ALLERGENES.map((a) => this.fb.nonNullable.control(this.profilService.allergenes().includes(a))),
+    ),
+  });
+
+  readonly nombreCommandesActives = computed(
+    () => this.commandes().filter((c) => c.statut === 'validee').length,
+  );
+
+  get budget() {
+    return this.form.controls.budget;
+  }
+
+  get regimeId() {
+    return this.form.controls.regimeId;
+  }
+
+  enregistrer(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched(); // shows every error message at once
+      return;
+    }
+    const valeur = this.form.getRawValue();
+    this.regimeService.select(valeur.regimeId);
+    this.profilService.enregistrer({
+      budget: Number(valeur.budget),
+      allergenes: ALLERGENES.filter((_, i) => valeur.allergenes[i]),
+    });
+    this.form.markAsPristine();
+    this.enregistre.set(true);
+  }
+
+  modifiable(commande: Commande): boolean {
+    return this.commandeService.estModifiable(commande);
+  }
+
+  annuler(commande: Commande): void {
+    if (confirm('Annuler cette commande ? Elle ne sera pas livrée.')) {
+      this.commandeService.annuler(commande.id);
+    }
+  }
+
+  supprimer(commande: Commande): void {
+    if (confirm('Supprimer définitivement cette commande annulée ?')) {
+      this.commandeService.supprimer(commande.id);
+    }
+  }
+
+  nombrePlats(commande: Commande): number {
+    return commande.lignes.reduce((n, l) => n + l.quantite, 0);
+  }
+
+  trackById(_: number, commande: Commande): number {
+    return commande.id;
+  }
+}

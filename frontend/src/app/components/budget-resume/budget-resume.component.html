@@ -1,0 +1,14 @@
+<div class="resume" [class.depasse]="restant < 0">
+  <div class="ligne">
+    <span>Total ({{ nombrePlats }} plat{{ nombrePlats > 1 ? 's' : '' }})</span>
+    <strong>{{ total | prix }}</strong>
+  </div>
+  <div class="barre" aria-hidden="true">
+    <span [style.width.%]="pourcentage"></span>
+  </div>
+  <div class="ligne petit">
+    <span>Budget : {{ budget | prix }}</span>
+    <span *ngIf="restant >= 0">Reste {{ restant | prix }}</span>
+    <span *ngIf="restant < 0" class="alerte">Dépassé de {{ -restant | prix }}</span>
+  </div>
+</div>

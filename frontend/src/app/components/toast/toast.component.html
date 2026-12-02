@@ -1,0 +1,8 @@
+<!-- The live region is always in the page, so screen readers announce the message when it appears. -->
+<div role="status" aria-live="polite">
+  <div *ngIf="message" class="toast" [class.is-error]="erreur">
+    <p>{{ message }}</p>
+    <a *ngIf="lien && !erreur" [routerLink]="lien">{{ lienTexte }}</a>
+    <button type="button" aria-label="Fermer le message" (click)="fermer.emit()">×</button>
+  </div>
+</div>
