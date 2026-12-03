@@ -1,0 +1,37 @@
+<div class="choisis" aria-live="polite">
+  <p *ngIf="!choisis.length" class="hint">Aucun ingrédient exclu pour l'instant.</p>
+  <button
+    *ngFor="let al of choisis; trackBy: trackById"
+    type="button"
+    class="tag"
+    (click)="basculer(al.id)"
+    [attr.aria-label]="'Retirer ' + al.nom + ' des ingrédients exclus'"
+  >
+    {{ al.nom }} <span aria-hidden="true">✕</span>
+  </button>
+</div>
+
+<label for="recherche-aliment" class="sr-only">Chercher un ingrédient</label>
+<input
+  id="recherche-aliment"
+  class="input"
+  type="search"
+  placeholder="Chercher : coriandre, poivron…"
+  [value]="recherche()"
+  (input)="chercher($event)"
+/>
+
+<p *ngIf="!groupesVisibles.length" class="hint vide">Aucun ingrédient ne correspond à « {{ recherche() }} ».</p>
+
+<details *ngFor="let g of groupesVisibles; trackBy: trackById" class="groupe" [open]="!!recherche()">
+  <summary>
+    {{ g.label }}
+    <span *ngIf="nombreChoisis(g)" class="compte">{{ nombreChoisis(g) }} exclu{{ nombreChoisis(g) > 1 ? 's' : '' }}</span>
+  </summary>
+  <div class="checks">
+    <label *ngFor="let al of g.aliments; trackBy: trackById" class="check">
+      <input type="checkbox" [checked]="estChoisi(al.id)" (change)="basculer(al.id)" />
+      {{ al.nom }}
+    </label>
+  </div>
+</details>

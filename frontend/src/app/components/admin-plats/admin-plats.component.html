@@ -1,0 +1,51 @@
+<div class="container page">
+  <span class="eyebrow">Administration</span>
+  <div class="head">
+    <div>
+      <h1 class="page-title">Gestion des plats</h1>
+      <p class="lead">{{ total() }} plats au catalogue.</p>
+    </div>
+    <a routerLink="/admin/plats/nouveau" class="btn btn-accent">+ Ajouter un plat</a>
+  </div>
+
+  <p *ngIf="confirmation() && !message()" class="notice notice-ok" role="status">{{ confirmation() }}</p>
+  <p *ngIf="message() as m" class="notice" [class.notice-ok]="m.type === 'ok'" [class.notice-warn]="m.type === 'warn'" role="status">
+    {{ m.texte }}
+  </p>
+  <p *ngIf="erreur()" class="notice notice-warn" role="alert">{{ erreur() }}</p>
+
+  <div class="toolbar">
+    <div class="field search">
+      <label for="recherche">Rechercher</label>
+      <input id="recherche" class="input" type="search" placeholder="Nom, cuisine ou régime" [value]="recherche()" (input)="chercher($event)" />
+    </div>
+    <button *ngIf="modifie()" type="button" class="btn btn-light" (click)="reinitialiser()">
+      Rétablir le catalogue d'origine
+    </button>
+  </div>
+
+  <p *ngIf="chargement()" class="hint">Chargement des plats…</p>
+  <p *ngIf="!chargement() && !plats().length" class="vide">Aucun plat ne correspond à « {{ recherche() }} ».</p>
+
+  <ul class="liste" *ngIf="!chargement()">
+    <li *ngFor="let p of plats(); trackBy: trackById" class="plat">
+      <div class="infos">
+        <strong class="nom">{{ p.nom }}</strong>
+        <p class="meta">
+          {{ p.cuisine }} ·
+          <ng-container *ngFor="let c of p.creneaux; let dernier = last">{{ creneauLabels[c] }}{{ dernier ? '' : ', ' }}</ng-container>
+          · {{ p.macros.calories }} kcal
+        </p>
+        <p class="meta">
+          <ng-container *ngFor="let r of p.regimes; let dernier = last">{{ r | regimeNom }}{{ dernier ? '' : ', ' }}</ng-container>
+        </p>
+      </div>
+      <strong class="prix">{{ p.prix | prix }}</strong>
+      <div class="actions">
+        <a [routerLink]="['/plats', p.slug]" class="btn btn-outline" [attr.aria-label]="'Voir ' + p.nom">Voir</a>
+        <a [routerLink]="['/admin/plats', p.id, 'modifier']" class="btn btn-outline" [attr.aria-label]="'Modifier ' + p.nom">Modifier</a>
+        <button type="button" class="btn btn-light" (click)="supprimer(p)" [attr.aria-label]="'Supprimer ' + p.nom">Supprimer</button>
+      </div>
+    </li>
+  </ul>
+</div>

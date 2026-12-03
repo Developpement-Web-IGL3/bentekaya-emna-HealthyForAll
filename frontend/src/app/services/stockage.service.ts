@@ -25,4 +25,12 @@ export class StockageService {
       // Storage unavailable: the app keeps working, data just isn't kept after a reload.
     }
   }
+
+  effacer(cle: string): void {
+    try {
+      localStorage.removeItem(this.prefixe + cle);
+    } catch {
+      // Nothing to do: if storage is blocked, nothing was saved either.
+    }
+  }
 }

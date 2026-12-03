@@ -22,6 +22,15 @@
   text-align: right;
 }
 
+.admin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green-900);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 @media (max-width: 760px) {
   .footer-inner {
     grid-template-columns: 1fr;

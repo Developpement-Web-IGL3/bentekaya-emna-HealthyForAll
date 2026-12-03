@@ -94,10 +94,12 @@ export class PlanSemaineService {
 
   readonly nombrePlats = computed(() => this._lignes().reduce((n, l) => n + l.quantite, 0));
 
-  /** Meals the client may add: right diet, no excluded allergen. */
+  /** Meals the client may add: right diet, no excluded allergen, no food they don't like. */
   readonly platsAdaptes = computed(() => {
     const regime = this.regimeService.selected();
-    return regime ? this.platService.adaptes(regime.id, this.profilService.allergenes()) : [];
+    return regime
+      ? this.platService.adaptes(regime.id, this.profilService.allergenes(), this.profilService.alimentsExclus())
+      : [];
   });
 
   /** Everything that blocks the order. Empty list = the order can be placed. */
@@ -158,7 +160,7 @@ export class PlanSemaineService {
       return { ok: false, raison: 'Choisissez votre régime et votre budget dans Mon espace.' };
     }
     if (!this.platsAdaptes().includes(plat)) {
-      return { ok: false, raison: "Ce plat ne convient pas à votre régime ou à vos allergènes." };
+      return { ok: false, raison: 'Ce plat ne convient pas à votre régime, à vos allergènes ou à vos goûts.' };
     }
     if (!plat.creneaux.includes(creneau) || jour < 0 || jour > 6) {
       return { ok: false, raison: `Ce plat n'est pas proposé ${CRENEAU_MOMENT[creneau]}.` };

@@ -1,0 +1,183 @@
+<div class="container page">
+  <a routerLink="/admin/plats" class="back">← Retour à la gestion des plats</a>
+  <span class="eyebrow">Administration</span>
+  <h1 class="page-title">{{ id === null ? 'Ajouter un plat' : 'Modifier un plat' }}</h1>
+
+  <p *ngIf="id !== null && chargement()" class="hint">Chargement du plat…</p>
+  <p *ngIf="id !== null && !chargement() && !plat()" class="notice notice-warn" role="alert">
+    Ce plat n'existe pas ou a été supprimé.
+  </p>
+
+  <form *ngIf="id === null || plat()" [formGroup]="form" (ngSubmit)="enregistrer()" novalidate>
+    <p *ngIf="form.invalid && form.touched" class="notice notice-warn" role="alert">
+      Certains champs sont à corriger : les erreurs sont indiquées sous chaque champ.
+    </p>
+    <p *ngIf="erreurEnregistrement()" class="notice notice-warn" role="alert">{{ erreurEnregistrement() }}</p>
+
+    <!-- 1. General information -->
+    <section class="panel" aria-labelledby="t-infos">
+      <h2 id="t-infos">Informations</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="nom">Nom du plat</label>
+          <input id="nom" class="input" formControlName="nom" maxlength="80" aria-describedby="nom-err" />
+          <span id="nom-err" class="field-error" *ngIf="invalide(c.nom)">
+            <ng-container *ngIf="c.nom.hasError('required')">Indiquez le nom du plat.</ng-container>
+            <ng-container *ngIf="c.nom.hasError('nomPris')">Un plat porte déjà ce nom.</ng-container>
+            <ng-container *ngIf="c.nom.hasError('maxlength')">80 caractères au maximum.</ng-container>
+          </span>
+        </div>
+        <div class="field">
+          <label for="cuisine">Cuisine</label>
+          <input id="cuisine" class="input" formControlName="cuisine" list="cuisines" maxlength="40" aria-describedby="cuisine-aide cuisine-err" />
+          <datalist id="cuisines"><option *ngFor="let cu of cuisines()" [value]="cu"></option></datalist>
+          <span id="cuisine-aide" class="hint">Choisissez une cuisine existante ou tapez-en une nouvelle.</span>
+          <span id="cuisine-err" class="field-error" *ngIf="invalide(c.cuisine)">Indiquez la cuisine (40 caractères au maximum).</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" class="input" rows="3" formControlName="description" maxlength="400" aria-describedby="desc-aide desc-err"></textarea>
+        <span id="desc-aide" class="hint">{{ c.description.value.length }} / 400 caractères, 20 au minimum.</span>
+        <span id="desc-err" class="field-error" *ngIf="invalide(c.description)">
+          <ng-container *ngIf="c.description.hasError('required')">Décrivez le plat.</ng-container>
+          <ng-container *ngIf="c.description.hasError('minlength')">Au moins 20 caractères.</ng-container>
+        </span>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="prix">Prix (DT)</label>
+          <input id="prix" class="input" type="number" inputmode="decimal" step="0.5" formControlName="prix" aria-describedby="prix-err" />
+          <span id="prix-err" class="field-error" *ngIf="invalide(c.prix)">
+            <ng-container *ngIf="c.prix.hasError('required')">Indiquez le prix.</ng-container>
+            <ng-container *ngIf="c.prix.hasError('min') || c.prix.hasError('max')">Entre {{ prixMin }} et {{ prixMax }} DT.</ng-container>
+          </span>
+        </div>
+        <div class="field">
+          <label for="poids">Poids de la portion (g)</label>
+          <input id="poids" class="input" type="number" inputmode="numeric" step="10" formControlName="poids" aria-describedby="poids-err" />
+          <span id="poids-err" class="field-error" *ngIf="invalide(c.poids)">Entre 20 et 2000 g.</span>
+        </div>
+        <div class="field">
+          <label for="ig">Index glycémique</label>
+          <select id="ig" class="input" formControlName="indexGlycemique">
+            <option *ngFor="let ig of igValeurs" [value]="ig">{{ igLabels[ig] }}</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. When it is served and for whom -->
+    <section class="panel" aria-labelledby="t-service">
+      <h2 id="t-service">Service et régimes</h2>
+
+      <fieldset class="field" formArrayName="creneaux" aria-describedby="creneaux-err">
+        <legend>Servi au</legend>
+        <div class="checks">
+          <label *ngFor="let cr of creneaux; let i = index" class="check">
+            <input type="checkbox" [formControlName]="i" /> {{ creneauLabels[cr] }}
+          </label>
+        </div>
+        <span id="creneaux-err" class="field-error" *ngIf="invalide(c.creneaux)">Cochez au moins un créneau.</span>
+      </fieldset>
+
+      <fieldset class="field" formArrayName="regimes" aria-describedby="regimes-err">
+        <legend>Adapté aux régimes</legend>
+        <div class="checks">
+          <label *ngFor="let r of regimes; let i = index" class="check">
+            <input type="checkbox" [formControlName]="i" /> {{ r.name }}
+          </label>
+        </div>
+        <span id="regimes-err" class="field-error" *ngIf="invalide(c.regimes)">Cochez au moins un régime.</span>
+      </fieldset>
+
+      <fieldset class="field" formArrayName="allergenes">
+        <legend>Allergènes présents</legend>
+        <span class="hint">Les clients qui excluent l'un de ces allergènes ne verront pas ce plat.</span>
+        <div class="checks">
+          <label *ngFor="let a of allergenes; let i = index" class="check">
+            <input type="checkbox" [formControlName]="i" /> {{ a }}
+          </label>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- 3. Ingredients and benefits: lists the admin can grow or shrink (FormArray) -->
+    <section class="panel" aria-labelledby="t-compo">
+      <h2 id="t-compo">Composition</h2>
+
+      <fieldset class="field" formArrayName="ingredients">
+        <legend>Ingrédients</legend>
+        <div *ngFor="let ligne of c.ingredients.controls; let i = index" [formGroupName]="i" class="ligne">
+          <div class="field">
+            <label [for]="'ing-nom-' + i">Ingrédient {{ i + 1 }}</label>
+            <input [id]="'ing-nom-' + i" class="input" formControlName="nom" maxlength="80" />
+            <span class="field-error" *ngIf="invalide(ligne.controls.nom)">Indiquez l'ingrédient.</span>
+          </div>
+          <div class="field quantite">
+            <label [for]="'ing-qte-' + i">Quantité</label>
+            <input [id]="'ing-qte-' + i" class="input" formControlName="quantite" placeholder="120 g" maxlength="30" />
+            <span class="field-error" *ngIf="invalide(ligne.controls.quantite)">Indiquez la quantité.</span>
+          </div>
+          <button type="button" class="btn btn-light retirer" (click)="retirerIngredient(i)"
+                  [disabled]="c.ingredients.length === 1" [attr.aria-label]="'Retirer l\'ingrédient ' + (i + 1)">✕</button>
+        </div>
+        <button type="button" class="btn btn-outline ajouter" (click)="ajouterIngredient()">+ Ajouter un ingrédient</button>
+      </fieldset>
+
+      <fieldset class="field" formArrayName="atouts">
+        <legend>Pourquoi ce plat (atouts nutritionnels)</legend>
+        <div *ngFor="let atout of c.atouts.controls; let i = index" class="ligne ligne-atout">
+          <div class="field">
+            <label [for]="'atout-' + i" class="sr-only">Atout {{ i + 1 }}</label>
+            <input [id]="'atout-' + i" class="input" [formControlName]="i" maxlength="120" placeholder="Riche en fibres, rassasie longtemps" />
+            <span class="field-error" *ngIf="invalide(atout)">Écrivez l'atout ou retirez la ligne.</span>
+          </div>
+          <button type="button" class="btn btn-light retirer" (click)="retirerAtout(i)"
+                  [disabled]="c.atouts.length === 1" [attr.aria-label]="'Retirer l\'atout ' + (i + 1)">✕</button>
+        </div>
+        <button type="button" class="btn btn-outline ajouter" (click)="ajouterAtout()">+ Ajouter un atout</button>
+      </fieldset>
+    </section>
+
+    <!-- 4. Nutrition, per portion -->
+    <section class="panel" aria-labelledby="t-nutri">
+      <h2 id="t-nutri">Valeurs nutritionnelles (par portion)</h2>
+
+      <fieldset class="field" formGroupName="macros">
+        <legend>Macronutriments</legend>
+        <div class="grid-nutri">
+          <div *ngFor="let m of champsMacros" class="field">
+            <label [for]="'macro-' + m.cle">{{ m.label }} ({{ m.unite }})</label>
+            <input [id]="'macro-' + m.cle" class="input" type="number" inputmode="decimal" min="0" step="0.1" [formControlName]="m.cle" />
+            <span class="field-error" *ngIf="invalide(c.macros.controls[m.cle])">Valeur requise, positive.</span>
+          </div>
+        </div>
+        <p class="field-error" *ngIf="c.macros.hasError('sucresSuperieursGlucides')" role="alert">
+          Les sucres font partie des glucides : ils ne peuvent pas être plus élevés.
+        </p>
+        <p class="field-error" *ngIf="c.macros.hasError('satureesSuperieuresLipides')" role="alert">
+          Les graisses saturées font partie des lipides : elles ne peuvent pas être plus élevées.
+        </p>
+      </fieldset>
+
+      <fieldset class="field" formGroupName="micros">
+        <legend>Micronutriments</legend>
+        <div class="grid-nutri">
+          <div *ngFor="let m of champsMicros" class="field">
+            <label [for]="'micro-' + m.cle">{{ m.label }} ({{ m.unite }})</label>
+            <input [id]="'micro-' + m.cle" class="input" type="number" inputmode="decimal" min="0" step="0.1" [formControlName]="m.cle" />
+            <span class="field-error" *ngIf="invalide(c.micros.controls[m.cle])">Valeur requise, positive.</span>
+          </div>
+        </div>
+      </fieldset>
+    </section>
+
+    <div class="submit">
+      <a routerLink="/admin/plats" class="btn btn-light">Annuler</a>
+      <button type="submit" class="btn btn-primary">{{ id === null ? 'Ajouter le plat' : 'Enregistrer les modifications' }}</button>
+    </div>
+  </form>
+</div>

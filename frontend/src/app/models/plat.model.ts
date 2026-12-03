@@ -56,6 +56,11 @@ export interface Plat {
   atouts: string[];
 }
 
+/** What the admin fills in: the id and the slug are set by PlatService (later by the API). */
+export type PlatSaisie = Omit<Plat, 'id' | 'slug'>;
+
+export const IG_VALEURS: IndexGlycemique[] = ['bas', 'moyen', 'eleve'];
+
 export const CRENEAUX: Creneau[] = ['petit-dejeuner', 'dejeuner', 'diner', 'collation'];
 
 export const CRENEAU_LABELS: Record<Creneau, string> = {

@@ -64,6 +64,12 @@ export class PlatDetailComponent {
     return plat ? this.platService.allergenesExclus(plat, this.profilService.allergenes()) : [];
   });
 
+  /** Foods the client said they don't like that this meal contains. */
+  readonly alimentsNonAimes = computed(() => {
+    const plat = this.plat();
+    return plat ? this.platService.alimentsNonAimes(plat, this.profilService.alimentsExclus()) : [];
+  });
+
   /** Carb portions matter for people with diabetes (insulin dosing, carb budget per meal). */
   readonly portionsGlucides = computed(() => {
     const plat = this.plat();
@@ -96,7 +102,8 @@ export class PlatDetailComponent {
 
   /**
    * The button is offered for meals the client may add, and to clients without a profile yet
-   * (it then takes them to "Mon espace"). Hidden for a meal of another diet or with an excluded allergen.
+   * (it then takes them to "Mon espace"). Hidden for a meal of another diet, with an excluded allergen
+   * or with a food the client doesn't like.
    */
   readonly ajoutable = computed(() => {
     const plat = this.plat();

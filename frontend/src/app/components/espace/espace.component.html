@@ -55,6 +55,16 @@
         </div>
       </fieldset>
 
+      <fieldset class="field aliments" aria-describedby="aliments-aide">
+        <legend>Ingrédients que vous n'aimez pas</legend>
+        <span id="aliments-aide" class="hint">Les plats qui en contiennent ne vous seront pas proposés.</span>
+        <app-aliments-picker
+          [groupes]="groupesAliments"
+          [selection]="form.controls.alimentsExclus.value"
+          (selectionChange)="choisirAliments($event)"
+        />
+      </fieldset>
+
       <button type="submit" class="btn btn-primary">Enregistrer mon profil</button>
       <p *ngIf="enregistre() && form.pristine" class="saved" role="status">✓ Profil enregistré.</p>
     </form>

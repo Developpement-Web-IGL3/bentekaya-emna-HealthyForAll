@@ -50,15 +50,16 @@ export class CatalogueComponent {
     return this.regimeService.getAll().filter((regime) => ids.has(regime.id));
   });
 
-  /** Allergens excluded in "Mon espace": those meals are never shown. */
+  /** Allergens and disliked foods set in "Mon espace": those meals are never shown. */
   readonly allergenes = this.profilService.allergenes;
+  readonly alimentsExclus = this.profilService.alimentsExclus;
 
   readonly platsDuRegime = computed(() => {
     const regime = this.regime();
-    return regime ? this.platService.adaptes(regime.id, this.allergenes()) : [];
+    return regime ? this.platService.adaptes(regime.id, this.allergenes(), this.alimentsExclus()) : [];
   });
 
-  /** How many meals of the diet are hidden because of the allergens, to say so on the page. */
+  /** How many meals of the diet are hidden by the client's exclusions, to say so on the page. */
   readonly nombreMasques = computed(() => {
     const regime = this.regime();
     return regime ? this.platService.parRegime(regime.id).length - this.platsDuRegime().length : 0;

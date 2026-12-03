@@ -38,6 +38,7 @@ export class ComposerComponent {
   readonly chargement = this.platService.chargement;
   readonly regime = this.regimeService.selected;
   readonly allergenes = this.profilService.allergenes;
+  readonly alimentsExclus = this.profilService.alimentsExclus;
   readonly creneaux = CRENEAUX;
   readonly creneauLabels = CRENEAU_LABELS;
   readonly jourActif = signal(0);

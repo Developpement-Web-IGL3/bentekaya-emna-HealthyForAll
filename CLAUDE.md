@@ -37,6 +37,19 @@ Diet rules and budget checks are core business logic: they live in services (and
 - Composer meal names link to the meal page with `?depuis=composer&jour=N&creneau=X`: the meal page then shows "Retour à ma semaine" (back to `/composer?jour=N`) and the day picker starts on that day.
 - `PlanSemaineService.lienSemaine` is where "Ma semaine" links go: `/composer`, or `/commandes/:id/modifier` while an order is being changed.
 
+### Disliked ingredients (decided 2026-12-03)
+
+- In `/espace`, under the allergens, "Ingrédients que vous n'aimez pas": the `aliments-picker` child component (`@Input` groups + selection, `@Output selectionChange`) shows ~100 basic foods grouped in 9 families (collapsible `<details>`), a search box (ignores case and accents) and the chosen foods as removable chips. Stored as ids in `Profil.alimentsExclus` (one `FormControl<string[]>`, not one control per checkbox). Old saved profiles without the field still load (merged over defaults).
+- The list lives in `AlimentService` (reference data, like the diets in `RegimeService`). Meal ingredients are free text ("Persil, coriandre, cumin, oignon"), so each food has keywords matched as whole words with an optional plural, plus `sauf` phrases removed first ("pomme" ignores "pommes de terre", "olive" ignores "huile d'olive", "chou" ignores "chou-fleur"). A check on 2026-12-03 found every one of the 177 ingredient names of `plats.json` in at least one food, and every food in at least one meal. **When a meal with a new kind of ingredient is added, add a food or a keyword to `AlimentService`.**
+- Effect: `PlatService.adaptes(regime, allergenes, alimentsExclus)` drops those meals, so they disappear from the catalogue (with a "N plats masqués selon vos exclusions" line), the composer and the meal page's add button; `PlanSemaineService.ajouter()` refuses them. The meal page shows a notice naming the disliked foods. Unlike allergens (health), a disliked food does **not** block saving an existing order that already contains it: it is a taste preference.
+
+### Admin meal management (decided 2026-12-03, plan task 5.4, front only)
+
+- `/admin/plats` lists every meal (search on name, cuisine or diet) with Voir / Modifier / Supprimer and "+ Ajouter un plat". `/admin/plats/nouveau` and `/admin/plats/:id/modifier` share `AdminPlatFormComponent` (admin URLs use the id; public URLs keep the slug). Reached from the footer link "Espace administrateur". **Not protected yet**: `adminGuard` comes with login (task 5.3).
+- `PlatService` owns the CRUD: `creer`, `modifier`, `supprimer`, `reinitialiser`, `nomDisponible`, `peutSupprimer`. Once the admin changes anything, the whole catalogue is saved in `localStorage` (`hfa.plats`) and read from there instead of `plats.json`; "Rétablir le catalogue d'origine" clears it. With the API, these methods become `POST/PUT/DELETE /api/plats`.
+- Rules: the slug is generated from the name at creation and **never changes** (it is the public URL); names are unique ignoring case, accents and œ/æ; a meal in a `validee` order can't be deleted; orders keep their `prixUnitaire`, so a price change only affects new orders.
+- Reactive form with nested `FormGroup`s (`macros`, `micros`), checkbox `FormArray`s (créneaux, régimes, allergènes) and growable `FormArray`s (ingrédients, atouts). Custom validators: `auMoinsUnValidator` (at least one box ticked), `nomUniqueValidator` (takes a function, so it stays service-free), `nutrimentsValidator` (group validator: sugars ≤ carbs, saturated ≤ fat). On an invalid submit, every error shows and focus moves to the first wrong field.
+
 ### Meal data rules
 
 - Pregnancy-safe rules applied to the data: eggs cooked through (no raw-egg mousses), pasteurised or aged hard cheese only, fish and seafood always cooked (poke uses cooked salmon), low-mercury fish, no liver.
@@ -47,9 +60,9 @@ Diet rules and budget checks are core business logic: they live in services (and
 - [x] Reusable components communicating with `@Input` / `@Output` (`regime-picker`, `plat-card`)
 - [x] Structural directives (`*ngIf`, `*ngFor`, see template rules) **and at least one custom pipe** (`PrixPipe`, `RegimeNomPipe`)
 - [x] Business logic and data access in services, via dependency injection (`PlatService`, `RegimeService`)
-- [x] Routing with navigation **and route parameters** (`/plats/:slug`, plus `?regime=` query param)
-- [x] Reactive forms with validation, **including a custom validator** (profile form in `espace`, `budgetValidator`)
-- [ ] `HttpClient` consuming our own REST API with **full CRUD**
+- [x] Routing with navigation **and route parameters** (`/plats/:slug`, `/commandes/:id`, `/admin/plats/:id/modifier`, plus `?regime=` query param)
+- [x] Reactive forms with validation, **including a custom validator** (profile form in `espace`, `budgetValidator`; admin meal form with `auMoinsUnValidator`, `nomUniqueValidator`, `nutrimentsValidator`)
+- [ ] `HttpClient` consuming our own REST API with **full CRUD** (CRUD for meals and orders exists in the services on localStorage; switch to HttpClient once the API exists)
 - [x] State management with services **and Signals** (diet, profile, catalogue, week plan and orders are all signals in services)
 - [ ] Unit tests for **at least one service and one component**
 - [ ] Bonus: guards (auth / roles) (started: `profilCompletGuard` protects the composer; auth/role guards come with login)
@@ -71,8 +84,8 @@ Diet rules and budget checks are core business logic: they live in services (and
 - [ ] README lists prerequisites, the launch command and access URLs
 
 ### GitHub
-- [ ] Repo inside the course organisation `Angluar-ICE4`, named `nom-prenom-projet-angular` (target: `ben-tekaya-emna-healthy-for-all`, to confirm). Teacher added as collaborator.
-- [ ] GitHub Project "Suivi du projet - Healthy for All" with columns 📌 Backlog, 📝 À faire, 🔄 En cours, 👀 En revue, ✅ Terminé
+- [x] Repo inside the course organisation: decided 2026-12-02, it is **`Developpement-Web-IGL3/bentekaya-emna-healthy-for-all`** (the `origin` remote), not `Angluar-ICE4`. Teacher added as collaborator: still to check.
+- [ ] GitHub Project "Suivi du projet - Healthy for All" with columns 📌 Backlog, 📝 À faire, 🔄 En cours, 👀 En revue, ✅ Terminé, owned by the `Developpement-Web-IGL3` org. The user creates it by hand from [docs/github/kanban-manuel.md](docs/github/kanban-manuel.md) (project setup, labels, milestones, the 38 Issue texts with their starting column). [docs/github/creer-kanban.ps1](docs/github/creer-kanban.ps1) automates the same thing with `gh` if ever wanted.
 - [ ] Every task is an Issue (assignee, description, due date, status)
 - [ ] One branch per feature, merged through Pull Requests
 - [ ] Regular commits with clear messages, spread over the semester (no big last-minute commit)
@@ -96,7 +109,7 @@ healthy-for-all/                 (repo root)
 
 - Angular files (`package.json`, `angular.json`, `src/`…) live in `frontend/`. Paths in the Angular sections below are relative to `frontend/`.
 - Repo-wide config stays at the root: `.gitignore`, `.editorconfig`, `.vscode/` (tasks run with `"path": "frontend"`), `CLAUDE.md`, `README.md`.
-- `.claude/launch.json` (preview servers) is committed, but its `dist-static` entry points to a machine-specific temp script; don't rely on it elsewhere.
+- `.claude/launch.json` (preview servers) is committed, but its `dist-static` entry points to a machine-specific temp script (a ~10-line Node static server with SPA fallback, recreated in the session scratchpad when missing); don't rely on it elsewhere.
 
 ## Backend (decided 2026-12-02: FastAPI)
 

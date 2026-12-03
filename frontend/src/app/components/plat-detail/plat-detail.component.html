@@ -43,6 +43,10 @@
         <p *ngIf="allergenesExclus().length" class="notice notice-warn" role="note">
           Attention : ce plat contient {{ allergenesExclus().join(', ') }}, que vous avez exclu{{ allergenesExclus().length > 1 ? 's' : '' }}.
         </p>
+        <p *ngIf="alimentsNonAimes().length" class="notice notice-warn" role="note">
+          Ce plat contient {{ alimentsNonAimes().join(', ').toLowerCase() }}, que vous n'aimez pas : il ne vous est pas proposé.
+          <a routerLink="/espace">Modifier mes préférences</a>
+        </p>
 
         <h2 class="small-title">Adapté aux régimes</h2>
         <ul class="regimes">

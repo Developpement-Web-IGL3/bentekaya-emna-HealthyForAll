@@ -11,13 +11,18 @@ import { CommandeService } from '../../services/commande.service';
 import { PlatService } from '../../services/plat.service';
 import { ProfilService } from '../../services/profil.service';
 import { RegimeService } from '../../services/regime.service';
+import { AlimentService } from '../../services/aliment.service';
+import { AlimentsPickerComponent } from '../aliments-picker/aliments-picker.component';
 import { PrixPipe } from '../../pipes/prix.pipe';
 import { RegimeNomPipe } from '../../pipes/regime-nom.pipe';
 
 /** Page /espace: the client's profile (diet, budget, allergens) and their orders. */
 @Component({
   selector: 'app-espace',
-  imports: [NgFor, NgIf, DatePipe, ReactiveFormsModule, RouterLink, PrixPipe, RegimeNomPipe],
+  imports: [
+    NgFor, NgIf, DatePipe, ReactiveFormsModule, RouterLink, PrixPipe, RegimeNomPipe,
+    AlimentsPickerComponent,
+  ],
   templateUrl: './espace.component.html',
   styleUrl: './espace.component.scss',
 })
@@ -35,6 +40,7 @@ export class EspaceComponent {
   readonly regimes = this.regimeService.getAll();
   readonly regimesDisponibles = this.platService.regimesDisponibles;
   readonly statutLabels = STATUT_LABELS;
+  readonly groupesAliments = inject(AlimentService).parCategorie();
 
   readonly profilComplet = this.profilService.complet;
   readonly commandes = this.commandeService.commandes;
@@ -49,6 +55,8 @@ export class EspaceComponent {
   /**
    * Reactive form, pre-filled with the saved profile.
    * allergenes is a FormArray of booleans, one per entry of ALLERGENES (checked = excluded).
+   * alimentsExclus is one control holding a list of ids, filled by the AlimentsPicker child:
+   * with ~100 foods, one FormControl per checkbox would be heavy for nothing.
    */
   readonly form = this.fb.group({
     regimeId: [this.regimeService.selected()?.id ?? '', Validators.required],
@@ -59,6 +67,7 @@ export class EspaceComponent {
     allergenes: this.fb.array(
       ALLERGENES.map((a) => this.fb.nonNullable.control(this.profilService.allergenes().includes(a))),
     ),
+    alimentsExclus: this.fb.nonNullable.control<string[]>(this.profilService.alimentsExclus()),
   });
 
   readonly nombreCommandesActives = computed(
@@ -83,9 +92,16 @@ export class EspaceComponent {
     this.profilService.enregistrer({
       budget: Number(valeur.budget),
       allergenes: ALLERGENES.filter((_, i) => valeur.allergenes[i]),
+      alimentsExclus: valeur.alimentsExclus,
     });
     this.form.markAsPristine();
     this.enregistre.set(true);
+  }
+
+  /** Output of the picker → form control. markAsDirty so the "Profil enregistré" message goes away. */
+  choisirAliments(ids: string[]): void {
+    this.form.controls.alimentsExclus.setValue(ids);
+    this.form.controls.alimentsExclus.markAsDirty();
   }
 
   modifiable(commande: Commande): boolean {

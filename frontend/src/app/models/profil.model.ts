@@ -4,6 +4,8 @@ export interface Profil {
   budget: number | null;
   /** Allergens to exclude: meals containing any of them are never shown or accepted. */
   allergenes: string[];
+  /** Ids of the foods the client doesn't like (see AlimentService): those meals are not offered. */
+  alimentsExclus: string[];
 }
 
 /** Fixed list the client picks from. Same spelling as the `allergenes` field of the meals. */

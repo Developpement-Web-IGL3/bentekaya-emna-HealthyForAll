@@ -3,7 +3,8 @@
   <h1 class="page-title">{{ enModification() ? 'Modifier ma commande n° ' + plan.commandeId() : 'Composer ma semaine' }}</h1>
   <p class="lead">
     Semaine du {{ plan.semaineDu() | date: 'd MMMM y' }} · régime {{ regime()?.name }}
-    <ng-container *ngIf="allergenes().length"> · sans {{ allergenes().join(', ') }}</ng-container>.
+    <ng-container *ngIf="allergenes().length"> · sans {{ allergenes().join(', ') }}</ng-container>
+    <ng-container *ngIf="alimentsExclus().length"> · {{ alimentsExclus().length }} ingrédient{{ alimentsExclus().length > 1 ? 's' : '' }} exclu{{ alimentsExclus().length > 1 ? 's' : '' }}</ng-container>.
     Ajoutez autant de plats que vous voulez, tant que le budget le permet.
     Cliquez sur un plat pour voir son détail, ou
     <a routerLink="/plats" class="lien-catalogue">parcourez le catalogue</a> et ajoutez-y vos plats.

@@ -5,6 +5,8 @@ import { PlatDetailComponent } from './components/plat-detail/plat-detail.compon
 import { EspaceComponent } from './components/espace/espace.component';
 import { ComposerComponent } from './components/composer/composer.component';
 import { CommandeDetailComponent } from './components/commande-detail/commande-detail.component';
+import { AdminPlatsComponent } from './components/admin-plats/admin-plats.component';
+import { AdminPlatFormComponent } from './components/admin-plat-form/admin-plat-form.component';
 import { profilCompletGuard } from './guards/profil-complet.guard';
 
 export const routes: Routes = [
@@ -26,6 +28,15 @@ export const routes: Routes = [
     component: ComposerComponent,
     canActivate: [profilCompletGuard],
     title: 'Modifier ma commande · Healthy for All',
+  },
+  // Admin: meal CRUD. Open to everyone until login exists; adminGuard will protect it (task 5.3).
+  { path: 'admin/plats', component: AdminPlatsComponent, title: 'Gestion des plats · Healthy for All' },
+  { path: 'admin/plats/nouveau', component: AdminPlatFormComponent, title: 'Ajouter un plat · Healthy for All' },
+  {
+    // Route parameter: the meal's id (admin URLs don't need to be readable, and the id never changes).
+    path: 'admin/plats/:id/modifier',
+    component: AdminPlatFormComponent,
+    title: 'Modifier un plat · Healthy for All',
   },
   { path: '**', redirectTo: '' },
 ];

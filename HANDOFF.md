@@ -1,6 +1,6 @@
 # Handoff · Healthy for All
 
-Snapshot of where the project stands, for picking it up in a new session. Last updated **2026-12-02**.
+Snapshot of where the project stands, for picking it up in a new session. Last updated **2026-12-03**.
 
 Read these first: [CLAUDE.md](CLAUDE.md) (rules and course requirements, binding) and [docs/plan-execution.md](docs/plan-execution.md) (the full task plan, in French).
 
@@ -14,7 +14,7 @@ The course requires: Angular app + our own REST API documented with Swagger UI +
 
 | | |
 |---|---|
-| Remote | `origin` = `github.com/emnabentekaya/healthy-for-all` (personal account, **not yet** the course organisation) |
+| Remote | `origin` = `github.com/Developpement-Web-IGL3/bentekaya-emna-healthy-for-all`, the course organisation (confirmed 2026-12-02; `Angluar-ICE4` is not used). `master` there is at `78693ca` and includes the restructure |
 | Current branch | `feature/catalogue-plats` (branched from `chore/structure-depot`), **uncommitted**: meal catalogue + CLAUDE.md/HANDOFF.md edits |
 | Commits | `588cbb7` initial commit → `f91e774` home-page → `0ace142` structure-repo |
 | `master` | Still at `f91e774`; `chore/structure-depot` is **not merged** and has **no Pull Request** yet |
@@ -29,6 +29,9 @@ The course requires: Angular app + our own REST API documented with Swagger UI +
 - **Client space and weekly order (front only, no login, localStorage)**: `/espace` (reactive profile form: diet, budget with custom `budgetValidator`, allergens checkboxes; list of orders with consult / modify / cancel / delete), `/composer` (day tabs, 4 slots per day via the `creneau-repas` child, unlimited meals per slot within budget, live `budget-resume`, daily kcal/carbs, blocking errors), `/commandes/:id` (order detail) and `/commandes/:id/modifier`. Services: `StockageService`, `ProfilService`, `CommandeService` (CRUD), `PlanSemaineService` (rules). `profilCompletGuard` on the composer. Allergen meals hidden in the catalogue. Full flow tested in the browser (guard redirect, validation errors, budget cap, 2 lunches same day, create, modify, allergen conflict, cancel, delete, reload, 375px).
 - **Add to week from anywhere**: "+ Ajouter à ma semaine" on catalogue cards and on the meal page opens a day-picker dialog (`ajout-semaine`), confirmation in a `toast`; floating "Ma semaine" pill in the catalogue. Composer meal names link to the meal page and back to the same day. Week in progress saved in localStorage. Tested in the browser (catalogue add, composer → meal → add → back, keyboard Enter/Esc, reload, 375px).
 - **Offer narrowed to 5 diets**: untreated diets and the "Accompagnement" category removed from the data and the homepage ("5 régimes", hero, steps, values and meta description reworded; "Textures sécurisées" value replaced by "Allergènes maîtrisés").
+- **Admin meal CRUD (plan task 5.4, front only, 2026-12-03)**: `/admin/plats` (list, search, delete, "Rétablir le catalogue d'origine"), `/admin/plats/nouveau` and `/admin/plats/:id/modifier` (one reactive form: info, slots, diets, allergens, ingredients and benefits as growable lists, macros and micros). `PlatService` gained `creer/modifier/supprimer/reinitialiser`, saving the catalogue in localStorage (`hfa.plats`) once changed. Three new custom validators. Footer link "Espace administrateur". Tested in the browser: empty submit errors + focus, duplicate name (incl. œ/oe), sugars > carbs, create, public page of the new meal, edit pre-fill and save, delete blocked by an order to deliver, delete, reset, 375px. Not protected by a guard yet.
+- **Disliked ingredients (2026-12-03)**: "Ingrédients que vous n'aimez pas" in the profile (`aliments-picker` child component, ~100 foods in 9 families, search, chips), `AlimentService` with keyword matching that covers all 177 ingredient names, applied in catalogue, composer, meal page and `PlanSemaineService.ajouter()`. Tested in the browser: search, tick, chips, save, 9 Grossesse meals hidden for coriandre + poivron (matches an independent count, no leak), meal page notice and hidden add button, composer, 375px.
+- **Kanban material**: `docs/github/kanban-manuel.md` (everything to create the GitHub Project by hand in `Developpement-Web-IGL3`) and `docs/github/creer-kanban.ps1` (same thing with `gh`). Not created on GitHub yet.
 - **Execution plan** written: architecture, data model, 13 API endpoints, mapping of every mandatory Angular principle, 35 tasks in 8 phases with branch names. Task 0.4 (restructure) is marked done.
 
 ## Decisions taken
@@ -57,7 +60,7 @@ The course requires: Angular app + our own REST API documented with Swagger UI +
 
 - **Windows Smart App Control** blocks Rollup's native binary (`rollup.win32-x64-msvc.node`), so `ng serve` and `ng test` fail on this machine. `ng build` works. Plan: run the dev server and tests in Docker (phase 2), or the user allows the file in Windows Security. **No unit test has run yet.**
 - **GitHub CLI (`gh`) is not installed.** Needed to create the 35 Issues automatically. The user must install it (`winget install --id GitHub.cli`), log in themselves (`gh auth login`) and add the project scope (`gh auth refresh -s project`).
-- **Repo is not in the course organisation `Angluar-ICE4` yet.** The user must send their GitHub username via Classroom and accept the invitation first. Create the Kanban only after the repo is in the organisation (a Project can't be moved between owners).
+- **Kanban script ready, not run yet:** [docs/github/creer-kanban.ps1](docs/github/creer-kanban.ps1) creates the Project in `Developpement-Web-IGL3`, labels, phase milestones and the 38 Issues with their starting column. Run it once `gh` is installed and logged in. Afterwards, set by hand: Board layout, workflows (added → Backlog, closed/merged → Terminé, auto-add), due dates.
 - **`.claude/launch.json` is committed** but its `dist-static` entry points to a temp script on this machine (`serve.js` in the session scratchpad). To preview without `ng serve`: build in `frontend/`, then serve `frontend/dist/healthy-for-all/browser` with any static server.
 - **ui-ux-pro-max skill is incompletely installed** (only `SKILL.md`, no search script or data), so its design-system search can't be used.
 - **Commit preference**: the user decides when to commit. Never commit or push without being asked.

@@ -38,8 +38,9 @@
           </p>
           <p *ngIf="nombreMasques()" class="count">
             {{ nombreMasques() }} plat{{ nombreMasques() > 1 ? 's' : '' }} masqué{{ nombreMasques() > 1 ? 's' : '' }}
-            car contenant : {{ allergenes().join(', ') }}.
-            <a routerLink="/espace" class="lien">Modifier mes allergènes</a>
+            selon vos exclusions
+            (<ng-container *ngIf="allergenes().length">allergènes : {{ allergenes().join(', ') }}</ng-container><ng-container *ngIf="allergenes().length && alimentsExclus().length"> ; </ng-container><ng-container *ngIf="alimentsExclus().length">{{ alimentsExclus().length }} ingrédient{{ alimentsExclus().length > 1 ? 's' : '' }} que vous n'aimez pas</ng-container>).
+            <a routerLink="/espace" class="lien">Modifier mes préférences</a>
           </p>
         </div>
 
