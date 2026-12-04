@@ -84,7 +84,7 @@
         <ul class="ingredients">
           <li *ngFor="let ingredient of p.ingredients">
             <span>{{ ingredient.nom }}</span>
-            <span class="qte">{{ ingredient.quantite }}</span>
+            <span class="qte">{{ ingredient.quantite ?? (ingredient.grammes | number) + ' g' }}</span>
           </li>
         </ul>
         <p *ngIf="p.allergenes.length" class="allergenes">

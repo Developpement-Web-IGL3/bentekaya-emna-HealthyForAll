@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
-import { NgFor, NgIf } from '@angular/common';
+import { DecimalPipe, NgFor, NgIf } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
@@ -8,24 +9,35 @@ import {
   IG_LABELS,
   IG_VALEURS,
   IndexGlycemique,
+  Ingredient,
   MICRO_LABELS,
   MICRO_UNITES,
   Macros,
   Micros,
   Plat,
   PlatSaisie,
+  ROLE_LABELS,
+  RoleIngredient,
 } from '../../models/plat.model';
+import { AlimentService } from '../../services/aliment.service';
 import { ALLERGENES } from '../../models/profil.model';
 import { PlatService } from '../../services/plat.service';
 import { RegimeService } from '../../services/regime.service';
 import { auMoinsUnValidator } from '../../validators/au-moins-un.validator';
 import { nomUniqueValidator } from '../../validators/nom-unique.validator';
-import { nutrimentsValidator } from '../../validators/nutriments.validator';
+import { SATURES_MAX, nutrimentsValidator } from '../../validators/nutriments.validator';
+import { rolesUniquesValidator } from '../../validators/roles-uniques.validator';
 
 type ChampNombre = FormControl<number | null>;
-type LigneIngredient = FormGroup<{ nom: FormControl<string>; quantite: FormControl<string> }>;
+type LigneIngredient = FormGroup<{
+  alimentId: FormControl<string>;
+  nom: FormControl<string>;
+  grammes: FormControl<number | null>;
+  quantite: FormControl<string>;
+  role: FormControl<RoleIngredient | ''>;
+}>;
 
-/** Field lists, so the template loops over them instead of repeating 15 number inputs. */
+/** Field lists, so the template loops over them instead of repeating 15 values. */
 const MACROS: { cle: keyof Macros; label: string; unite: string }[] = [
   { cle: 'calories', label: 'Énergie', unite: 'kcal' },
   { cle: 'proteines', label: 'Protéines', unite: 'g' },
@@ -50,7 +62,7 @@ export const PRIX_MAX = 100;
  */
 @Component({
   selector: 'app-admin-plat-form',
-  imports: [NgFor, NgIf, ReactiveFormsModule, RouterLink],
+  imports: [NgFor, NgIf, DecimalPipe, ReactiveFormsModule, RouterLink],
   templateUrl: './admin-plat-form.component.html',
   styleUrl: './admin-plat-form.component.scss',
 })
@@ -59,6 +71,7 @@ export class AdminPlatFormComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly platService = inject(PlatService);
+  private readonly alimentService = inject(AlimentService);
 
   readonly creneaux = CRENEAUX;
   readonly creneauLabels = CRENEAU_LABELS;
@@ -70,6 +83,10 @@ export class AdminPlatFormComponent {
   readonly champsMicros = MICROS;
   readonly prixMin = PRIX_MIN;
   readonly prixMax = PRIX_MAX;
+  readonly saturesMax = SATURES_MAX;
+  readonly roleLabels = ROLE_LABELS;
+  readonly roles = Object.keys(ROLE_LABELS) as RoleIngredient[];
+  readonly groupesAliments = this.alimentService.alimentsParCategorie;
   readonly cuisines = this.platService.cuisines;
   readonly chargement = this.platService.chargement;
 
@@ -94,16 +111,30 @@ export class AdminPlatFormComponent {
     creneaux: this.cases(CRENEAUX.length),
     regimes: this.cases(this.regimes.length),
     allergenes: this.fb.array(ALLERGENES.map(() => this.fb.control(false))),
-    ingredients: this.fb.array<LigneIngredient>([this.ligneIngredient()], Validators.required),
+    ingredients: this.fb.array<LigneIngredient>([this.ligneIngredient()], [
+      Validators.required,
+      rolesUniquesValidator(),
+      nutrimentsValidator((lignes) => this.calculer(lignes as Ingredient[])?.macros ?? null),
+    ]),
     atouts: this.fb.array<FormControl<string>>([this.atout()], Validators.required),
-    macros: this.fb.group(
-      Object.fromEntries(MACROS.map((m) => [m.cle, this.nombre(null, 0, m.cle === 'calories' ? 3000 : 500)])) as Record<keyof Macros, ChampNombre>,
-      { validators: nutrimentsValidator() },
-    ),
-    micros: this.fb.group(
-      Object.fromEntries(MICROS.map((m) => [m.cle, this.nombre(null, 0, 10000)])) as Record<keyof Micros, ChampNombre>,
-    ),
   });
+
+  /** The ingredient lines as a signal, so the nutrition preview follows every keystroke. */
+  private readonly lignes = toSignal(this.c.ingredients.valueChanges, { initialValue: this.c.ingredients.getRawValue() });
+
+  /**
+   * Live preview of the meal's nutrition, calculated by AlimentService from the lines
+   * (the same calculation PlatService runs when saving). null until every line has a food and grams.
+   */
+  readonly nutriments = computed(() => {
+    this.alimentService.aliments(); // recompute once the foods are loaded
+    return this.calculer(this.lignes() as Ingredient[]);
+  });
+
+  /** Sum of the ingredients' grams, as a hint for the portion weight. */
+  readonly sommeGrammes = computed(() =>
+    Math.round((this.lignes() ?? []).reduce((s, l) => s + (Number(l.grammes) || 0), 0)),
+  );
 
   constructor() {
     // Edit page: fill the form once the meal is available (the catalogue may still be loading).
@@ -123,6 +154,16 @@ export class AdminPlatFormComponent {
 
   ajouterIngredient(): void {
     this.c.ingredients.push(this.ligneIngredient());
+  }
+
+  /** When a food is picked, its name fills "Nom affiché" unless the admin already wrote their own. */
+  choisirAliment(index: number, precedent: string): void {
+    const ligne = this.c.ingredients.at(index);
+    const ancienNom = this.alimentService.alimentParId(precedent)?.nom ?? '';
+    const aliment = this.alimentService.alimentParId(ligne.controls.alimentId.value);
+    if (aliment && (!ligne.controls.nom.value.trim() || ligne.controls.nom.value === ancienNom)) {
+      ligne.controls.nom.setValue(aliment.nom);
+    }
   }
 
   retirerIngredient(index: number): void {
@@ -169,7 +210,7 @@ export class AdminPlatFormComponent {
 
   private remplir(plat: Plat): void {
     this.c.ingredients.clear();
-    plat.ingredients.forEach((i) => this.c.ingredients.push(this.ligneIngredient(i.nom, i.quantite)));
+    plat.ingredients.forEach((i) => this.c.ingredients.push(this.ligneIngredient(i)));
     this.c.atouts.clear();
     plat.atouts.forEach((a) => this.c.atouts.push(this.atout(a)));
     this.form.patchValue({
@@ -182,8 +223,6 @@ export class AdminPlatFormComponent {
       creneaux: CRENEAUX.map((c) => plat.creneaux.includes(c)),
       regimes: this.regimes.map((r) => plat.regimes.includes(r.id)),
       allergenes: ALLERGENES.map((a) => plat.allergenes.includes(a)),
-      macros: plat.macros,
-      micros: plat.micros,
     });
   }
 
@@ -200,11 +239,22 @@ export class AdminPlatFormComponent {
       creneaux: CRENEAUX.filter((_, i) => v.creneaux[i]),
       regimes: this.regimes.filter((_, i) => v.regimes[i]).map((r) => r.id),
       allergenes: ALLERGENES.filter((_, i) => v.allergenes[i]),
-      ingredients: v.ingredients,
+      ingredients: v.ingredients.map((l) => ({
+        alimentId: l.alimentId,
+        nom: l.nom,
+        grammes: Number(l.grammes),
+        quantite: l.quantite || undefined,
+        role: l.role || undefined,
+      })),
       atouts: v.atouts,
-      macros: v.macros as Macros,
-      micros: v.micros as Micros,
     };
+  }
+
+  private calculer(lignes: Pick<Ingredient, 'alimentId' | 'grammes'>[] | undefined) {
+    const completes = (lignes ?? []).filter((l) => l.alimentId && l.grammes !== null && Number(l.grammes) > 0);
+    return completes.length && completes.length === (lignes ?? []).length
+      ? this.alimentService.calculer(completes)
+      : null;
   }
 
   // ------------------------------------------------------------------ Control factories
@@ -220,10 +270,13 @@ export class AdminPlatFormComponent {
     );
   }
 
-  private ligneIngredient(nom = '', quantite = ''): LigneIngredient {
+  private ligneIngredient(i?: Ingredient): LigneIngredient {
     return this.fb.group({
-      nom: [nom, [Validators.required, Validators.maxLength(80)]],
-      quantite: [quantite, [Validators.required, Validators.maxLength(30)]],
+      alimentId: [i?.alimentId ?? '', Validators.required],
+      nom: [i?.nom ?? '', [Validators.required, Validators.maxLength(80)]],
+      grammes: new FormControl<number | null>(i?.grammes ?? null, [Validators.required, Validators.min(0.5), Validators.max(2000)]),
+      quantite: [i?.quantite ?? '', Validators.maxLength(30)],
+      role: this.fb.control<RoleIngredient | ''>(i?.role ?? ''),
     });
   }
 

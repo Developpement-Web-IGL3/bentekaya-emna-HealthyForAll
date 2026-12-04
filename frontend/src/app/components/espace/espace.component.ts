@@ -40,7 +40,7 @@ export class EspaceComponent {
   readonly regimes = this.regimeService.getAll();
   readonly regimesDisponibles = this.platService.regimesDisponibles;
   readonly statutLabels = STATUT_LABELS;
-  readonly groupesAliments = inject(AlimentService).parCategorie();
+  readonly groupesAliments = inject(AlimentService).famillesParCategorie();
 
   readonly profilComplet = this.profilService.complet;
   readonly commandes = this.commandeService.commandes;

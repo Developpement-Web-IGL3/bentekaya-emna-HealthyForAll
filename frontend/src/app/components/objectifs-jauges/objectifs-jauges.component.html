@@ -1,0 +1,15 @@
+<ul class="jauges">
+  <li *ngFor="let j of jauges; trackBy: trackByCle" [attr.data-etat]="j.etat">
+    <div class="texte">
+      <span class="label">{{ j.label }}</span>
+      <span class="valeurs">
+        <strong>{{ j.valeur | number: '1.0-0' }}</strong> / {{ j.cible | number }} {{ j.unite }}
+        <span class="etat">· {{ etatLabels[j.etat] }}</span>
+      </span>
+    </div>
+    <div class="barre" aria-hidden="true">
+      <span class="remplie" [style.width.%]="j.largeur"></span>
+      <span class="zone"></span>
+    </div>
+  </li>
+</ul>

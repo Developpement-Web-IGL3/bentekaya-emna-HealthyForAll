@@ -108,22 +108,54 @@
     <section class="panel" aria-labelledby="t-compo">
       <h2 id="t-compo">Composition</h2>
 
-      <fieldset class="field" formArrayName="ingredients">
+      <fieldset class="field" formArrayName="ingredients" aria-describedby="ing-aide">
         <legend>Ingrédients</legend>
-        <div *ngFor="let ligne of c.ingredients.controls; let i = index" [formGroupName]="i" class="ligne">
-          <div class="field">
-            <label [for]="'ing-nom-' + i">Ingrédient {{ i + 1 }}</label>
-            <input [id]="'ing-nom-' + i" class="input" formControlName="nom" maxlength="80" />
-            <span class="field-error" *ngIf="invalide(ligne.controls.nom)">Indiquez l'ingrédient.</span>
+        <p id="ing-aide" class="hint">
+          Choisissez chaque aliment et son poids en grammes (tel qu'il est pesé dans la recette : riz cuit, pâtes crues…).
+          Les valeurs nutritionnelles du plat sont calculées à partir de ces poids.
+          Indiquez la protéine et le glucide principaux : ce sont les deux portions que le nutritionniste peut ajuster.
+          Un aliment manque ? Ajoutez-le dans la <a routerLink="/admin/aliments/nouveau" class="lien">gestion des aliments</a>
+          (enregistrez d'abord ce plat : la saisie en cours serait perdue).
+        </p>
+        <div *ngFor="let ligne of c.ingredients.controls; let i = index" [formGroupName]="i" class="ligne-ingredient">
+          <div class="field aliment">
+            <label [for]="'ing-aliment-' + i">Aliment {{ i + 1 }}</label>
+            <select #choix [id]="'ing-aliment-' + i" class="input" formControlName="alimentId"
+                    (focus)="choix.dataset['precedent'] = choix.value" (change)="choisirAliment(i, choix.dataset['precedent'] ?? '')">
+              <option value="" disabled>Choisir…</option>
+              <optgroup *ngFor="let g of groupesAliments()" [label]="g.label">
+                <option *ngFor="let al of g.aliments" [value]="al.id">{{ al.nom }}</option>
+              </optgroup>
+            </select>
+            <span class="field-error" *ngIf="invalide(ligne.controls.alimentId)">Choisissez l'aliment.</span>
+          </div>
+          <div class="field grammes">
+            <label [for]="'ing-g-' + i">Poids (g)</label>
+            <input [id]="'ing-g-' + i" class="input" type="number" inputmode="decimal" min="0.5" step="0.5" formControlName="grammes" />
+            <span class="field-error" *ngIf="invalide(ligne.controls.grammes)">Entre 0,5 et 2000 g.</span>
+          </div>
+          <div class="field nom">
+            <label [for]="'ing-nom-' + i">Nom affiché</label>
+            <input [id]="'ing-nom-' + i" class="input" formControlName="nom" maxlength="80" placeholder="Saumon cuit à cœur" />
+            <span class="field-error" *ngIf="invalide(ligne.controls.nom)">Indiquez le nom affiché.</span>
           </div>
           <div class="field quantite">
-            <label [for]="'ing-qte-' + i">Quantité</label>
-            <input [id]="'ing-qte-' + i" class="input" formControlName="quantite" placeholder="120 g" maxlength="30" />
-            <span class="field-error" *ngIf="invalide(ligne.controls.quantite)">Indiquez la quantité.</span>
+            <label [for]="'ing-qte-' + i">Mesure (facultatif)</label>
+            <input [id]="'ing-qte-' + i" class="input" formControlName="quantite" placeholder="1 c. à café" maxlength="30" />
+          </div>
+          <div class="field role">
+            <label [for]="'ing-role-' + i">Rôle</label>
+            <select [id]="'ing-role-' + i" class="input" formControlName="role">
+              <option value="">—</option>
+              <option *ngFor="let r of roles" [value]="r">{{ roleLabels[r] }}</option>
+            </select>
           </div>
           <button type="button" class="btn btn-light retirer" (click)="retirerIngredient(i)"
                   [disabled]="c.ingredients.length === 1" [attr.aria-label]="'Retirer l\'ingrédient ' + (i + 1)">✕</button>
         </div>
+        <p class="field-error" *ngIf="c.ingredients.hasError('roleEnDouble')" role="alert">
+          Un plat a au plus une protéine principale et un glucide principal.
+        </p>
         <button type="button" class="btn btn-outline ajouter" (click)="ajouterIngredient()">+ Ajouter un ingrédient</button>
       </fieldset>
 
@@ -142,37 +174,32 @@
       </fieldset>
     </section>
 
-    <!-- 4. Nutrition, per portion -->
+    <!-- 4. Nutrition, per portion: calculated, not typed -->
     <section class="panel" aria-labelledby="t-nutri">
       <h2 id="t-nutri">Valeurs nutritionnelles (par portion)</h2>
-
-      <fieldset class="field" formGroupName="macros">
-        <legend>Macronutriments</legend>
-        <div class="grid-nutri">
-          <div *ngFor="let m of champsMacros" class="field">
-            <label [for]="'macro-' + m.cle">{{ m.label }} ({{ m.unite }})</label>
-            <input [id]="'macro-' + m.cle" class="input" type="number" inputmode="decimal" min="0" step="0.1" [formControlName]="m.cle" />
-            <span class="field-error" *ngIf="invalide(c.macros.controls[m.cle])">Valeur requise, positive.</span>
+      <p class="hint">
+        Calculées automatiquement : poids de chaque ingrédient × valeurs pour 100 g de l'aliment.
+        Somme des ingrédients : {{ sommeGrammes() | number }} g.
+      </p>
+      <p *ngIf="!nutriments()" class="vide-nutri">Choisissez un aliment et un poids pour chaque ingrédient pour voir le calcul.</p>
+      <div *ngIf="nutriments() as n" aria-live="polite">
+        <dl class="grid-nutri">
+          <div *ngFor="let m of champsMacros" class="valeur" [class.alerte]="m.cle === 'graissesSaturees' && n.macros.graissesSaturees > saturesMax">
+            <dt>{{ m.label }}</dt>
+            <dd>{{ n.macros[m.cle] | number: '1.0-1' }} {{ m.unite }}</dd>
           </div>
-        </div>
-        <p class="field-error" *ngIf="c.macros.hasError('sucresSuperieursGlucides')" role="alert">
-          Les sucres font partie des glucides : ils ne peuvent pas être plus élevés.
-        </p>
-        <p class="field-error" *ngIf="c.macros.hasError('satureesSuperieuresLipides')" role="alert">
-          Les graisses saturées font partie des lipides : elles ne peuvent pas être plus élevées.
-        </p>
-      </fieldset>
-
-      <fieldset class="field" formGroupName="micros">
-        <legend>Micronutriments</legend>
-        <div class="grid-nutri">
-          <div *ngFor="let m of champsMicros" class="field">
-            <label [for]="'micro-' + m.cle">{{ m.label }} ({{ m.unite }})</label>
-            <input [id]="'micro-' + m.cle" class="input" type="number" inputmode="decimal" min="0" step="0.1" [formControlName]="m.cle" />
-            <span class="field-error" *ngIf="invalide(c.micros.controls[m.cle])">Valeur requise, positive.</span>
+        </dl>
+        <dl class="grid-nutri micros">
+          <div *ngFor="let m of champsMicros" class="valeur">
+            <dt>{{ m.label }}</dt>
+            <dd>{{ n.micros[m.cle] | number: '1.0-1' }} {{ m.unite }}</dd>
           </div>
-        </div>
-      </fieldset>
+        </dl>
+      </div>
+      <p class="field-error" *ngIf="c.ingredients.hasError('satureesTropElevees')" role="alert">
+        {{ c.ingredients.getError('satureesTropElevees').valeur | number: '1.0-1' }} g de graisses saturées :
+        nous ne servons que des plats pauvres en graisses saturées, {{ saturesMax }} g au maximum par portion.
+      </p>
     </section>
 
     <div class="submit">

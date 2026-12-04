@@ -3,10 +3,26 @@ export type Creneau = 'petit-dejeuner' | 'dejeuner' | 'diner' | 'collation';
 
 export type IndexGlycemique = 'bas' | 'moyen' | 'eleve';
 
+/** Ingredients whose amount the nutritionist may change for one patient (one of each per meal at most). */
+export type RoleIngredient = 'proteine' | 'glucide';
+
+export const ROLE_LABELS: Record<RoleIngredient, string> = {
+  proteine: 'Protéine principale',
+  glucide: 'Glucide principal',
+};
+
+/** One line of a recipe: a food of AlimentService and its weight. */
 export interface Ingredient {
+  /** Id of the food (see AlimentService): its values per 100 g give the meal's nutrition. */
+  alimentId: string;
+  /** Name shown to clients; can be more precise than the food ("Saumon cuit à cœur"). */
   nom: string;
-  /** Free text so we can write "120 g", "1 c. à soupe", "1 pincée". */
-  quantite: string;
+  /** Weight in grams, used for the calculation. */
+  grammes: number;
+  /** Household measure shown instead of the grams when they say little: "2 (100 g)", "1 c. à café", "au goût". */
+  quantite?: string;
+  /** Main protein or main carb: its amount can be adjusted per patient. */
+  role?: RoleIngredient;
 }
 
 /** Macronutrients for one portion. Energy in kcal, everything else in grams. */
@@ -30,6 +46,20 @@ export interface Micros {
   folates: number;
   vitamineC: number;
   vitamineD: number;
+}
+
+/**
+ * The main protein (chicken, fish, eggs, legumes…) or the main carb (bread, rice, quinoa…) of a meal,
+ * as PortionService sees it: not stored, built from the ingredient that has the role and its food.
+ * The meal's macros are given for `grammes`; for another amount, PortionService adds or removes
+ * the difference using `pour100g`.
+ */
+export interface ComposantAjustable {
+  /** Name of the ingredient, as shown in the meal. */
+  ingredient: string;
+  /** Amount in the standard portion, in grams. */
+  grammes: number;
+  pour100g: Macros;
 }
 
 export interface Plat {
@@ -56,8 +86,14 @@ export interface Plat {
   atouts: string[];
 }
 
-/** What the admin fills in: the id and the slug are set by PlatService (later by the API). */
-export type PlatSaisie = Omit<Plat, 'id' | 'slug'>;
+/**
+ * What the admin fills in. The id and the slug are set by PlatService (later by the API), and so
+ * are the macros and micros: they are calculated from the ingredients, never typed.
+ */
+export type PlatSaisie = Omit<Plat, 'id' | 'slug' | 'macros' | 'micros'>;
+
+export const MACROS_CLES: (keyof Macros)[] = ['calories', 'proteines', 'glucides', 'sucres', 'fibres', 'lipides', 'graissesSaturees'];
+export const MICROS_CLES: (keyof Micros)[] = ['sodium', 'potassium', 'calcium', 'fer', 'magnesium', 'folates', 'vitamineC', 'vitamineD'];
 
 export const IG_VALEURS: IndexGlycemique[] = ['bas', 'moyen', 'eleve'];
 

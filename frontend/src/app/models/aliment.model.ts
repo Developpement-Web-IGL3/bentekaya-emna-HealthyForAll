@@ -1,4 +1,6 @@
-/** Family a basic food belongs to, to group the list in "Mon espace". */
+import { Macros, Micros } from './plat.model';
+
+/** Family a food belongs to, to group the lists. */
 export type CategorieAliment =
   | 'legumes'
   | 'fruits'
@@ -11,19 +13,41 @@ export type CategorieAliment =
   | 'autres';
 
 /**
- * A basic food the client can say they don't like ("Coriandre", "Poivron"…).
- * The meals' ingredients are free text ("Persil, coriandre, cumin, oignon",
- * "Salade méchouia (poivrons, tomates, ail grillés)"), so a food is found in a meal by keywords.
+ * What a person can say they don't like ("Coriandre", "Pain", "Poivron"): broad on purpose.
+ * "Pain" covers barley bread, wholemeal bread and pita. Ids are stored in the profile
+ * (`Profil.alimentsExclus`, `Patient.alimentsExclus`).
+ */
+export interface FamilleAliment {
+  id: string;
+  nom: string;
+  categorie: CategorieAliment;
+}
+
+/** Energy and nutrients of 100 g of a food: same fields as a meal's macros and micros. */
+export interface Nutriments {
+  macros: Macros;
+  micros: Micros;
+}
+
+/**
+ * A food with its nutrition values, the building block of a meal ("Pain d'orge", "Blanc de poulet cuit").
+ * A meal's macros and micros are the sum of its ingredients: grams × values per 100 g.
+ * Values are for the food as weighed in the recipe (cooked meat, cooked rice, raw pasta…).
  */
 export interface Aliment {
   id: string;
   nom: string;
   categorie: CategorieAliment;
-  /** Lower case, no accents, singular: "pois chiche" also finds "Pois chiches (cuits)". */
-  motsCles: string[];
-  /** Phrases removed before searching, e.g. "pomme de terre" for the fruit "pomme". */
-  sauf?: string[];
+  /**
+   * Families it belongs to, for the dislikes. Usually one; prepared foods have several
+   * ("Houmous maison" → pois chiches, sésame, ail, citron), salt has none.
+   */
+  familles: string[];
+  pour100g: Nutriments;
 }
+
+/** What the admin fills in: the id is made from the name by AlimentService and never changes. */
+export type AlimentSaisie = Omit<Aliment, 'id'>;
 
 export const CATEGORIES_ALIMENTS: { id: CategorieAliment; label: string }[] = [
   { id: 'legumes', label: 'Légumes' },

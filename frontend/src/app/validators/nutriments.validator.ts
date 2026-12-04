@@ -1,32 +1,24 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { Macros } from '../models/plat.model';
+
+/** Maximum saturated fat in one portion, in grams (house rule: no fried food, no fatty stews). */
+export const SATURES_MAX = 5;
 
 /**
- * Group validator for the macros of a meal: catches typing mistakes that would give wrong
- * information to a diabetic client.
- *   - sugars are part of the carbohydrates, so sucres ≤ glucides
- *   - saturated fat is part of the fat, so graissesSaturees ≤ lipides
- * It is set on the FormGroup (not on one field) because it compares two fields.
+ * Validator for the ingredient list of a meal: the macros it gives must respect the house rule
+ * of at most SATURES_MAX g of saturated fat per portion.
+ * The macros are calculated by AlimentService, which knows the foods: the validator receives the
+ * calculation as a function (like nomUniqueValidator), so it stays independent of any service.
+ * Set on the FormArray because the result depends on every line.
  *
- * Errors: { sucresSuperieursGlucides: true } and/or { satureesSuperieuresLipides: true }
+ * Error: { satureesTropElevees: { valeur, max } }. Nothing to check while the calculation is
+ * impossible (a line without food or grams): the line's own errors say what is missing.
  */
-export function nutrimentsValidator(): ValidatorFn {
-  return (groupe: AbstractControl): ValidationErrors | null => {
-    const v = groupe.value as Record<string, number | null>;
-    const erreurs: ValidationErrors = {};
-    if (estNombre(v['sucres']) && estNombre(v['glucides']) && v['sucres'] > v['glucides']) {
-      erreurs['sucresSuperieursGlucides'] = true;
-    }
-    if (
-      estNombre(v['graissesSaturees']) &&
-      estNombre(v['lipides']) &&
-      v['graissesSaturees'] > v['lipides']
-    ) {
-      erreurs['satureesSuperieuresLipides'] = true;
-    }
-    return Object.keys(erreurs).length ? erreurs : null;
+export function nutrimentsValidator(calculer: (valeur: unknown) => Macros | null): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const macros = calculer(control.value);
+    return macros && macros.graissesSaturees > SATURES_MAX
+      ? { satureesTropElevees: { valeur: macros.graissesSaturees, max: SATURES_MAX } }
+      : null;
   };
-}
-
-function estNombre(valeur: number | null | undefined): valeur is number {
-  return typeof valeur === 'number' && Number.isFinite(valeur);
 }
