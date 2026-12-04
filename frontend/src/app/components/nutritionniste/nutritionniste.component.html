@@ -1,0 +1,50 @@
+<div class="container page">
+  <span class="eyebrow">Espace nutritionniste</span>
+  <div class="head">
+    <div>
+      <h1 class="page-title">Mes patients</h1>
+      <p class="lead">
+        {{ total() }} patient{{ total() > 1 ? 's' : '' }} suivi{{ total() > 1 ? 's' : '' }}.
+        Pour chacun : ses besoins en énergie et en macros, puis ses semaines de repas, portions comprises.
+      </p>
+    </div>
+    <a routerLink="/nutritionniste/patients/nouveau" class="btn btn-accent">+ Nouveau patient</a>
+  </div>
+
+  <p *ngIf="supprime() || confirmation" class="notice notice-ok" role="status">{{ supprime() ?? confirmation }}</p>
+
+  <div *ngIf="total()" class="field search">
+    <label for="recherche">Rechercher</label>
+    <input id="recherche" class="input" type="search" placeholder="Nom ou régime" [value]="recherche()" (input)="chercher($event)" />
+  </div>
+
+  <p *ngIf="!total()" class="vide">
+    Aucun patient pour l'instant. Commencez par <a routerLink="/nutritionniste/patients/nouveau">créer une fiche patient</a>.
+  </p>
+  <p *ngIf="total() && !patients().length" class="vide">Aucun patient ne correspond à « {{ recherche() }} ».</p>
+
+  <ul *ngIf="patients().length" class="liste">
+    <li *ngFor="let p of patients(); trackBy: trackById" class="patient">
+      <div class="infos">
+        <a [routerLink]="['/nutritionniste/patients', p.id]" class="nom">{{ p.prenom }} {{ p.nom }}</a>
+        <p class="meta">
+          {{ p.age }} ans · {{ p.taille }} cm · {{ p.poids | number: '1.0-1' }} kg · IMC {{ imc(p) | number: '1.1-1' }}
+        </p>
+        <p class="meta">
+          <ng-container *ngFor="let r of p.regimes; let dernier = last">{{ r | regimeNom }}{{ dernier ? '' : ', ' }}</ng-container>
+          <ng-container *ngIf="p.allergenes.length"> · sans {{ p.allergenes.join(', ') }}</ng-container>
+        </p>
+      </div>
+      <div class="cible">
+        <strong>{{ p.objectifs.calories | number }} kcal</strong>
+        <span>P {{ p.objectifs.proteines }} · G {{ p.objectifs.glucides }} · L {{ p.objectifs.lipides }} g</span>
+        <span>{{ nombreProgrammes(p) }} programme{{ nombreProgrammes(p) > 1 ? 's' : '' }}</span>
+      </div>
+      <div class="actions">
+        <a [routerLink]="['/nutritionniste/patients', p.id]" class="btn btn-primary" [attr.aria-label]="'Ouvrir la fiche de ' + p.prenom + ' ' + p.nom">Ouvrir</a>
+        <a [routerLink]="['/nutritionniste/patients', p.id, 'modifier']" class="btn btn-outline" [attr.aria-label]="'Modifier ' + p.prenom + ' ' + p.nom">Modifier</a>
+        <button type="button" class="btn btn-light" (click)="supprimer(p)" [attr.aria-label]="'Supprimer ' + p.prenom + ' ' + p.nom">Supprimer</button>
+      </div>
+    </li>
+  </ul>
+</div>

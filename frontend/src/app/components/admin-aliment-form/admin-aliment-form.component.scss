@@ -1,0 +1,57 @@
+form {
+  display: grid;
+  gap: 20px;
+  max-width: 900px;
+  margin-top: 16px;
+}
+
+fieldset {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.grid-2,
+.grid-nutri {
+  display: grid;
+  gap: 0 16px;
+}
+
+.grid-2 {
+  grid-template-columns: 1fr 1fr;
+
+  .input {
+    width: 100%;
+  }
+}
+
+.grid-nutri {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  margin-top: 6px;
+
+  .field {
+    margin-bottom: 12px;
+  }
+
+  label {
+    font-weight: 500;
+  }
+}
+
+.submit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+
+  .btn-light {
+    border-color: var(--border);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,6 +1,8 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Aliment, AlimentSaisie } from '../models/aliment.model';
 import { CRENEAUX, Creneau, Plat, PlatSaisie } from '../models/plat.model';
+import { SATURES_MAX } from '../validators/nutriments.validator';
 import { AlimentService, normaliser } from './aliment.service';
 import { CommandeService } from './commande.service';
 import { StockageService } from './stockage.service';
@@ -39,7 +41,8 @@ export class PlatService {
   private readonly _modifie = signal(false);
 
   readonly plats = this._plats.asReadonly();
-  readonly chargement = this._chargement.asReadonly();
+  /** True until both the meals and the foods are loaded: dislikes and portions need the foods. */
+  readonly chargement = computed(() => this._chargement() || this.alimentService.chargement());
   readonly erreur = this._erreur.asReadonly();
   /** True when the admin changed the catalogue (it no longer matches the JSON file). */
   readonly modifie = this._modifie.asReadonly();
@@ -56,7 +59,12 @@ export class PlatService {
 
   constructor() {
     const enregistres = this.stockage.lire<Plat[] | null>(this.cle, null);
-    if (enregistres) {
+    // A catalogue saved before 2026-12-04 has free-text ingredients (no alimentId): it can't be
+    // calculated any more, so it is dropped and the original catalogue is loaded instead.
+    if (enregistres && !enregistres.every((p) => p.ingredients.every((i) => typeof i.alimentId === 'string'))) {
+      this.stockage.effacer(this.cle);
+      this.chargerFichier();
+    } else if (enregistres) {
       this._plats.set(enregistres);
       this._modifie.set(true);
       this._chargement.set(false);
@@ -90,7 +98,7 @@ export class PlatService {
 
   /** Names of the foods the client doesn't like that this meal contains. */
   alimentsNonAimes(plat: Plat, alimentsExclus: string[]): string[] {
-    return this.alimentService.presentsDans(plat, alimentsExclus).map((al) => al.nom);
+    return this.alimentService.famillesDans(plat, alimentsExclus).map((fa) => fa.nom);
   }
 
   /**
@@ -101,7 +109,21 @@ export class PlatService {
     return this.parRegime(regimeId).filter(
       (plat) =>
         !this.allergenesExclus(plat, exclus).length &&
-        !this.alimentService.presentsDans(plat, alimentsExclus).length,
+        !this.alimentService.famillesDans(plat, alimentsExclus).length,
+    );
+  }
+
+  /**
+   * Same as adaptes() for a patient who may follow several diets (e.g. diabetes type 2 and
+   * menopause): the meal must suit every one of them.
+   */
+  adaptesA(regimes: string[], exclus: string[], alimentsExclus: string[] = []): Plat[] {
+    return this._plats().filter(
+      (plat) =>
+        regimes.length > 0 &&
+        regimes.every((r) => this.estCompatible(plat, r)) &&
+        !this.allergenesExclus(plat, exclus).length &&
+        !this.alimentService.famillesDans(plat, alimentsExclus).length,
     );
   }
 
@@ -130,6 +152,7 @@ export class PlatService {
     this.verifierNom(saisie.nom, null);
     const plat: Plat = {
       ...this.copier(saisie),
+      ...this.nutriments(saisie),
       id: Math.max(0, ...this._plats().map((p) => p.id)) + 1,
       slug: this.slugUnique(saisie.nom),
     };
@@ -145,7 +168,7 @@ export class PlatService {
   modifier(id: number, saisie: PlatSaisie): Plat {
     const actuel = this.exiger(id);
     this.verifierNom(saisie.nom, id);
-    const plat: Plat = { ...this.copier(saisie), id, slug: actuel.slug };
+    const plat: Plat = { ...this.copier(saisie), ...this.nutriments(saisie), id, slug: actuel.slug };
     this.enregistrer(this._plats().map((p) => (p.id === id ? plat : p)));
     return plat;
   }
@@ -165,6 +188,52 @@ export class PlatService {
     this.enregistrer(this._plats().filter((p) => p.id !== id));
   }
 
+  // ------------------------------------------------------------------ Admin: foods
+
+  /** Meals whose recipe uses this food. */
+  platsAvecAliment(alimentId: string): Plat[] {
+    return this._plats().filter((p) => p.ingredients.some((i) => i.alimentId === alimentId));
+  }
+
+  /**
+   * Creates (id null) or changes a food. The meals store their calculated nutrition, so a change
+   * of values is applied to every meal that uses the food. Refused if it would bring one of them
+   * above SATURES_MAX g of saturated fat. Returns the food and how many meals were recalculated.
+   */
+  enregistrerAliment(id: string | null, saisie: AlimentSaisie): { aliment: Aliment; platsRecalcules: number } {
+    if (id === null) {
+      return { aliment: this.alimentService.creer(saisie), platsRecalcules: 0 };
+    }
+    const concernes = this.platsAvecAliment(id);
+    const essai: Aliment = { ...saisie, id };
+    const tropGras = concernes.filter(
+      (p) => (this.alimentService.calculer(p.ingredients, essai)?.macros.graissesSaturees ?? 0) > SATURES_MAX,
+    );
+    if (tropGras.length) {
+      throw new Error(
+        `Avec ces valeurs, ${tropGras.map((p) => `« ${p.nom} »`).join(', ')} dépasserai${tropGras.length > 1 ? 'ent' : 't'} ${SATURES_MAX} g de graisses saturées.`,
+      );
+    }
+    const aliment = this.alimentService.modifier(id, saisie);
+    if (concernes.length) {
+      this.enregistrer(
+        this._plats().map((p) => (concernes.includes(p) ? { ...p, ...this.alimentService.calculer(p.ingredients)! } : p)),
+      );
+    }
+    return { aliment, platsRecalcules: concernes.length };
+  }
+
+  /** Business rule: a food still used in a recipe can't be deleted (the meal could no longer be calculated). */
+  supprimerAliment(alimentId: string): void {
+    const plats = this.platsAvecAliment(alimentId);
+    if (plats.length) {
+      throw new Error(
+        `Utilisé par ${plats.length} plat${plats.length > 1 ? 's' : ''} (${plats.slice(0, 3).map((p) => p.nom).join(', ')}${plats.length > 3 ? '…' : ''}) : retirez-le d'abord des recettes.`,
+      );
+    }
+    this.alimentService.supprimer(alimentId);
+  }
+
   /** Drops the admin's changes and goes back to the original catalogue (demo helper). */
   reinitialiser(): void {
     this.stockage.effacer(this.cle);
@@ -179,7 +248,13 @@ export class PlatService {
     this._erreur.set(null);
     this.http.get<Plat[]>(this.url).subscribe({
       next: (plats) => {
-        this._plats.set(plats);
+        // plats.json was calculated with the original foods: if the admin changed foods since
+        // (kept in localStorage), recalculate with the current values.
+        this._plats.set(
+          this.alimentService.modifie()
+            ? plats.map((p) => ({ ...p, ...(this.alimentService.calculer(p.ingredients) ?? {}) }))
+            : plats,
+        );
         this._chargement.set(false);
       },
       error: () => {
@@ -221,8 +296,37 @@ export class PlatService {
     return slug;
   }
 
+  /**
+   * Business rule: a meal's nutrition is never typed, it is calculated from its ingredients
+   * (grams × the food's values per 100 g). The form shows the same calculation as a preview;
+   * the service checks again because it owns the rules.
+   */
+  private nutriments(saisie: PlatSaisie): Pick<Plat, 'macros' | 'micros'> {
+    const resultat = this.alimentService.calculer(saisie.ingredients);
+    if (!resultat) {
+      throw new Error('Valeurs nutritionnelles impossibles à calculer : un ingrédient est inconnu ou les aliments ne sont pas chargés.');
+    }
+    if (resultat.macros.graissesSaturees > SATURES_MAX) {
+      throw new Error(`Trop de graisses saturées : ${resultat.macros.graissesSaturees} g pour ${SATURES_MAX} g au maximum.`);
+    }
+    for (const role of ['proteine', 'glucide'] as const) {
+      if (saisie.ingredients.filter((i) => i.role === role).length > 1) {
+        throw new Error('Un plat a au plus une protéine principale et un glucide principal.');
+      }
+    }
+    return resultat;
+  }
+
   /** Deep copy so the stored meal never shares arrays with the form value. */
   private copier(saisie: PlatSaisie): PlatSaisie {
+    // Optional fields are left out when empty, so the stored meal keeps the shape of plats.json.
+    const ingredients = saisie.ingredients.map((i) => ({
+      alimentId: i.alimentId,
+      nom: i.nom.trim(),
+      grammes: Number(i.grammes),
+      ...(i.quantite?.trim() ? { quantite: i.quantite.trim() } : {}),
+      ...(i.role ? { role: i.role } : {}),
+    }));
     return {
       ...saisie,
       nom: saisie.nom.trim(),
@@ -231,10 +335,8 @@ export class PlatService {
       creneaux: [...saisie.creneaux],
       regimes: [...saisie.regimes],
       allergenes: [...saisie.allergenes],
-      ingredients: saisie.ingredients.map((i) => ({ nom: i.nom.trim(), quantite: i.quantite.trim() })),
+      ingredients,
       atouts: saisie.atouts.map((a) => a.trim()),
-      macros: { ...saisie.macros },
-      micros: { ...saisie.micros },
     };
   }
 }

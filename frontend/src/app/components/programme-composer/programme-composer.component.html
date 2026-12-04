@@ -1,0 +1,141 @@
+<div class="container page" *ngIf="patient() as p">
+  <a [routerLink]="['/nutritionniste/patients', p.id]" class="back">← Fiche de {{ p.prenom }} {{ p.nom }}</a>
+  <span class="eyebrow">Espace nutritionniste</span>
+  <h1 class="page-title">{{ enModification() ? 'Programme' : 'Nouveau programme' }} pour {{ p.prenom }} {{ p.nom }}</h1>
+  <p class="lead">
+    Objectifs : {{ p.objectifs.calories | number }} kcal · {{ p.objectifs.proteines }} g de protéines ·
+    {{ p.objectifs.glucides }} g de glucides · {{ p.objectifs.lipides }} g de lipides par jour.
+    Seuls les plats adaptés à ses régimes, sans ses allergènes ni les aliments qu'il ou elle n'aime pas, sont proposés.
+  </p>
+
+  <div class="field semaine">
+    <label for="semaine">Semaine</label>
+    <select id="semaine" class="input" (change)="choisirSemaine($event)">
+      <option *ngFor="let s of semaines()" [value]="s" [selected]="s === plan.semaineDu()" [disabled]="!semaineLibre(s)">
+        Du lundi {{ date(s) | date: 'd MMMM y' }}{{ semaineLibre(s) ? '' : ' (programme existant)' }}
+      </option>
+    </select>
+  </div>
+
+  <p *ngIf="chargement()" class="hint">Chargement des plats…</p>
+
+  <div *ngIf="!chargement()" class="layout">
+    <div>
+      <div class="jours" role="group" aria-label="Jour de la semaine">
+        <button
+          *ngFor="let jour of jours()"
+          type="button"
+          class="jour"
+          [class.is-active]="jour.index === jourActif()"
+          [attr.aria-pressed]="jour.index === jourActif()"
+          [attr.data-statut]="plan.statutsJours()[jour.index]"
+          (click)="choisirJour(jour.index)"
+        >
+          <span class="jour-nom">{{ jour.nom.slice(0, 3) }}</span>
+          <span class="jour-date">{{ jour.date | date: 'd/MM' }}</span>
+          <span class="pastille" aria-hidden="true"></span>
+          <span class="sr-only">, {{ statutLabels[plan.statutsJours()[jour.index]] }}</span>
+        </button>
+      </div>
+
+      <section class="panel jour-panel" aria-labelledby="jour-titre">
+        <div class="jour-head">
+          <h2 id="jour-titre">{{ jours()[jourActif()].nom }} {{ jours()[jourActif()].date | date: 'd MMMM' }}</h2>
+          <div class="outils" *ngIf="platsDuJour()">
+            <button type="button" class="btn btn-primary" (click)="ajusterJour()">Ajuster les portions du jour</button>
+            <button type="button" class="btn btn-light" (click)="portionsStandard()">Portions standard</button>
+          </div>
+        </div>
+
+        <app-objectifs-jauges [objectifs]="p.objectifs" [apports]="apportsDuJour()" />
+
+        <p *ngIf="message() as m" class="notice message" [class.notice-ok]="m.type === 'ok'" [class.notice-warn]="m.type === 'warn'" role="status">
+          {{ m.texte }}
+        </p>
+
+        <div *ngFor="let creneau of creneaux" class="creneau">
+          <h3>{{ creneauLabels[creneau] }}</h3>
+
+          <ul *ngIf="lignesDuJour()[creneau].length" class="lignes">
+            <li *ngFor="let l of lignesDuJour()[creneau]; trackBy: trackByLigne" class="ligne">
+              <div class="ligne-head">
+                <a [routerLink]="['/plats', l.plat.slug]" class="nom">{{ l.plat.nom }}</a>
+                <button type="button" class="retirer" (click)="retirer(l)" [attr.aria-label]="'Retirer ' + l.plat.nom">Retirer</button>
+              </div>
+              <p class="apports">
+                {{ l.apports.calories | number: '1.0-0' }} kcal · P {{ l.apports.proteines | number: '1.0-0' }} g ·
+                G {{ l.apports.glucides | number: '1.0-0' }} g · L {{ l.apports.lipides | number: '1.0-0' }} g
+              </p>
+              <ng-container *ngFor="let role of roles">
+                <ng-container *ngIf="composant(l.plat, role) as cp">
+                  <app-portion-stepper
+                    *ngIf="l.ligne[role] !== null"
+                    [type]="role === 'proteine' ? 'Protéine' : 'Glucide'"
+                    [ingredient]="cp.ingredient"
+                    [grammes]="l.ligne[role]!"
+                    [reference]="cp.grammes"
+                    [min]="bornes(cp).min"
+                    [max]="bornes(cp).max"
+                    [pas]="bornes(cp).pas"
+                    (grammesChange)="changerPortion(l, role, $event)"
+                  />
+                </ng-container>
+              </ng-container>
+              <p *ngIf="!composant(l.plat, 'proteine') && !composant(l.plat, 'glucide')" class="hint">Portion fixe.</p>
+            </li>
+          </ul>
+
+          <div class="ajout">
+            <label [for]="'choix-' + creneau" class="sr-only">Plat à ajouter {{ creneauMoment[creneau] }}</label>
+            <select [id]="'choix-' + creneau" class="input" (change)="choisirPlat(creneau, $event)">
+              <option value="" [selected]="!choix()[creneau]">
+                {{ candidats()[creneau].length ? 'Choisir un plat…' : 'Aucun plat compatible' }}
+              </option>
+              <option *ngFor="let plat of candidats()[creneau]; trackBy: trackById" [value]="plat.id" [selected]="choix()[creneau] === plat.id">
+                {{ plat.nom }} ({{ plat.macros.calories }} kcal)
+              </option>
+            </select>
+            <button type="button" class="btn btn-outline" [disabled]="!choix()[creneau]" (click)="ajouter(creneau)">Ajouter</button>
+          </div>
+        </div>
+
+        <div class="copie" *ngIf="platsDuJour()">
+          <label for="copie">Copier cette journée vers</label>
+          <select id="copie" class="input" (change)="choisirCopie($event)">
+            <option value="tous" [selected]="copieVers() === 'tous'">Tous les autres jours</option>
+            <ng-container *ngFor="let jour of jours()">
+              <option *ngIf="jour.index !== jourActif()" [value]="jour.index" [selected]="copieVers() === '' + jour.index">{{ jour.nom }}</option>
+            </ng-container>
+          </select>
+          <button type="button" class="btn btn-light" (click)="copier()">Copier</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="panel resume" aria-labelledby="resume-titre">
+      <h2 id="resume-titre">La semaine</h2>
+      <ul class="semaine-liste">
+        <li *ngFor="let jour of jours()" [attr.data-statut]="plan.statutsJours()[jour.index]">
+          <button type="button" (click)="choisirJour(jour.index)">
+            <span>{{ jour.nom }}</span>
+            <span class="kcal">{{ plan.apportsParJour()[jour.index].calories | number: '1.0-0' }} kcal</span>
+            <span class="statut-texte">{{ statutLabels[plan.statutsJours()[jour.index]] }}</span>
+          </button>
+        </li>
+      </ul>
+      <p class="hint">{{ plan.joursDansLaCible() }}/7 jours dans les objectifs (±10 %).</p>
+
+      <ul *ngIf="plan.erreurs().length && plan.lignes().length" class="erreurs" role="alert">
+        <li *ngFor="let e of plan.erreurs()">{{ e }}</li>
+      </ul>
+      <ul *ngIf="plan.avertissements().length" class="avertissements">
+        <li *ngFor="let a of plan.avertissements()">{{ a }}</li>
+      </ul>
+
+      <button type="button" class="btn btn-accent btn-block" [disabled]="!plan.valide()" (click)="enregistrer()">
+        {{ enModification() ? 'Enregistrer les modifications' : 'Enregistrer le programme' }}
+      </button>
+      <button type="button" class="btn btn-light btn-block abandonner" (click)="abandonner()">Abandonner</button>
+    </aside>
+  </div>
+</div>

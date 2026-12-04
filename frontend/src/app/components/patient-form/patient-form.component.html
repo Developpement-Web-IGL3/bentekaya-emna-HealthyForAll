@@ -1,0 +1,147 @@
+<div class="container page">
+  <a [routerLink]="id === null ? '/nutritionniste' : ['/nutritionniste/patients', id]" class="back">
+    ← {{ id === null ? 'Mes patients' : 'Fiche du patient' }}
+  </a>
+  <span class="eyebrow">Espace nutritionniste</span>
+  <h1 class="page-title">{{ patient ? 'Modifier ' + patient.prenom + ' ' + patient.nom : 'Nouveau patient' }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="enregistrer()" novalidate class="grille">
+    <fieldset class="panel bloc">
+      <legend><h2>Identité</h2></legend>
+      <div class="ligne">
+        <div class="field">
+          <label for="prenom">Prénom</label>
+          <input id="prenom" class="input" formControlName="prenom" autocomplete="off" aria-describedby="prenom-erreur" />
+          <span *ngIf="invalide(c.prenom)" id="prenom-erreur" class="field-error">Indiquez le prénom.</span>
+        </div>
+        <div class="field">
+          <label for="nom">Nom</label>
+          <input id="nom" class="input" formControlName="nom" autocomplete="off" aria-describedby="nom-erreur" />
+          <span *ngIf="invalide(c.nom)" id="nom-erreur" class="field-error">Indiquez le nom.</span>
+        </div>
+      </div>
+      <div class="ligne">
+        <div class="field">
+          <label for="sexe">Sexe</label>
+          <select id="sexe" class="input" formControlName="sexe">
+            <option *ngFor="let s of sexes" [value]="s">{{ sexeLabels[s] }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="age">Âge (ans)</label>
+          <input id="age" class="input" type="number" inputmode="numeric" formControlName="age" aria-describedby="age-erreur" />
+          <span *ngIf="invalide(c.age)" id="age-erreur" class="field-error">Indiquez un âge entre 16 et 110 ans.</span>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="panel bloc">
+      <legend><h2>Mesures</h2></legend>
+      <div class="ligne">
+        <div class="field">
+          <label for="taille">Taille (cm)</label>
+          <input id="taille" class="input" type="number" inputmode="numeric" formControlName="taille" aria-describedby="taille-erreur" />
+          <span *ngIf="invalide(c.taille)" id="taille-erreur" class="field-error">Indiquez une taille entre 120 et 230 cm.</span>
+        </div>
+        <div class="field">
+          <label for="poids">Poids (kg)</label>
+          <input id="poids" class="input" type="number" inputmode="decimal" step="0.1" formControlName="poids" aria-describedby="poids-erreur" />
+          <span *ngIf="invalide(c.poids)" id="poids-erreur" class="field-error">Indiquez un poids entre 30 et 300 kg.</span>
+        </div>
+      </div>
+      <p class="imc" *ngIf="imc() !== null" aria-live="polite">
+        IMC <strong>{{ imc() | number: '1.1-1' }}</strong> · {{ categorieLabels[categorieImc()!] }}
+      </p>
+      <div class="field">
+        <label for="activite">Activité physique</label>
+        <select id="activite" class="input" formControlName="activite">
+          <option *ngFor="let n of niveaux" [value]="n">{{ activiteLabels[n] }}</option>
+        </select>
+      </div>
+    </fieldset>
+
+    <fieldset class="panel bloc">
+      <legend><h2>Pathologies et situation</h2></legend>
+      <div class="field" formArrayName="regimes" role="group" aria-labelledby="regimes-titre" aria-describedby="regimes-aide regimes-erreur">
+        <span id="regimes-titre" class="label">Régimes à suivre</span>
+        <span id="regimes-aide" class="hint">Les plats proposés conviendront à tous les régimes cochés.</span>
+        <div class="checks">
+          <label *ngFor="let r of regimes; let i = index" class="check">
+            <input type="checkbox" [formControlName]="i" /> {{ r.name }}
+          </label>
+        </div>
+        <span *ngIf="invalide(c.regimes)" id="regimes-erreur" class="field-error">Cochez au moins un régime.</span>
+      </div>
+      <div class="field">
+        <label for="notes">Autres pathologies, traitements, remarques</label>
+        <textarea id="notes" class="input" rows="3" formControlName="notes" placeholder="Ex. : hypothyroïdie, metformine 2×/jour, mange peu le soir"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset class="panel bloc">
+      <legend><h2>Allergies et goûts</h2></legend>
+      <div class="field" formArrayName="allergenes" role="group" aria-labelledby="allergenes-titre">
+        <span id="allergenes-titre" class="label">Allergènes à exclure</span>
+        <div class="checks">
+          <label *ngFor="let a of allergenes; let i = index" class="check">
+            <input type="checkbox" [formControlName]="i" /> {{ a }}
+          </label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">Ingrédients que le patient n'aime pas</span>
+        <app-aliments-picker
+          [groupes]="groupesAliments"
+          [selection]="c.alimentsExclus.value"
+          (selectionChange)="choisirAliments($event)"
+        />
+      </div>
+    </fieldset>
+
+    <fieldset class="panel bloc objectifs" formGroupName="objectifs">
+      <legend><h2>Objectifs journaliers</h2></legend>
+      <p class="hint">
+        Proposition calculée avec l'équation de Mifflin-St Jeor et le niveau d'activité, puis adaptée au régime.
+        Vous gardez la main sur chaque valeur.
+      </p>
+      <button type="button" class="btn btn-outline" (click)="proposer()">Proposer selon le profil</button>
+      <p *ngIf="messageProposition()" class="hint proposition" role="status">{{ messageProposition() }}</p>
+
+      <div class="macros">
+        <div class="field">
+          <label for="calories">Énergie (kcal)</label>
+          <input id="calories" class="input" type="number" inputmode="numeric" formControlName="calories" aria-describedby="calories-erreur" />
+          <span *ngIf="invalide(o.calories)" id="calories-erreur" class="field-error">Entre 1000 et 4500 kcal par jour.</span>
+        </div>
+        <div class="field">
+          <label for="proteines">Protéines (g)</label>
+          <input id="proteines" class="input" type="number" inputmode="numeric" formControlName="proteines" aria-describedby="proteines-aide proteines-erreur" />
+          <span id="proteines-aide" class="hint">{{ repartition().proteines }} % de l'énergie</span>
+          <span *ngIf="invalide(o.proteines)" id="proteines-erreur" class="field-error">Entre 30 et 300 g.</span>
+        </div>
+        <div class="field">
+          <label for="glucides">Glucides (g)</label>
+          <input id="glucides" class="input" type="number" inputmode="numeric" formControlName="glucides" aria-describedby="glucides-aide glucides-erreur" />
+          <span id="glucides-aide" class="hint">{{ repartition().glucides }} % de l'énergie</span>
+          <span *ngIf="invalide(o.glucides)" id="glucides-erreur" class="field-error">Entre 50 et 600 g.</span>
+        </div>
+        <div class="field">
+          <label for="lipides">Lipides (g)</label>
+          <input id="lipides" class="input" type="number" inputmode="numeric" formControlName="lipides" aria-describedby="lipides-aide lipides-erreur" />
+          <span id="lipides-aide" class="hint">{{ repartition().lipides }} % de l'énergie</span>
+          <span *ngIf="invalide(o.lipides)" id="lipides-erreur" class="field-error">Entre 20 et 250 g.</span>
+        </div>
+      </div>
+      <p *ngIf="c.objectifs.hasError('objectifsIncoherents') && c.objectifs.touched" class="field-error" role="alert">
+        Les macros donnent {{ c.objectifs.getError('objectifsIncoherents').calculees | number }} kcal
+        (4 kcal/g de protéines et de glucides, 9 kcal/g de lipides) : l'écart avec l'énergie dépasse 10 %.
+      </p>
+    </fieldset>
+
+    <div class="actions">
+      <p *ngIf="erreurEnregistrement()" class="field-error" role="alert">{{ erreurEnregistrement() }}</p>
+      <button type="submit" class="btn btn-accent">{{ patient ? 'Enregistrer les modifications' : 'Créer le patient' }}</button>
+      <a [routerLink]="id === null ? '/nutritionniste' : ['/nutritionniste/patients', id]" class="btn btn-light">Annuler</a>
+    </div>
+  </form>
+</div>

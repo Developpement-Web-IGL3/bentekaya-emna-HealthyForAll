@@ -81,6 +81,66 @@ textarea.input {
   }
 }
 
+.ligne-ingredient {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 110px minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.4fr) 44px;
+  align-items: start;
+  gap: 0 12px;
+  padding-bottom: 4px;
+
+  .field {
+    min-width: 0;
+    margin-bottom: 12px;
+  }
+
+  .input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  label {
+    font-weight: 500;
+  }
+
+  & + & {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+}
+
+.grid-nutri .valeur {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--green-50);
+
+  dt {
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &.alerte {
+    background: #fdeee8;
+    color: #9a3412;
+  }
+}
+
+dl.grid-nutri {
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.vide-nutri {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
 .ligne-atout {
   grid-template-columns: minmax(0, 1fr) 44px;
 }
@@ -122,9 +182,27 @@ textarea.input {
 
   .ligne {
     grid-template-columns: minmax(0, 1fr) 44px;
+  }
+}
 
-    .quantite {
-      grid-row: 2;
+@media (max-width: 860px) {
+  .ligne-ingredient {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+
+    .aliment,
+    .nom {
+      grid-column: 1 / 3;
+    }
+
+    .retirer {
+      grid-column: 3;
+      grid-row: 1;
     }
   }
+}
+
+.lien {
+  font-weight: 600;
+  color: var(--green-900);
+  text-decoration: underline;
 }

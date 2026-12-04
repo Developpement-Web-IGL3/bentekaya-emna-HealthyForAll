@@ -1,0 +1,56 @@
+<div class="container page">
+  <a routerLink="/admin/plats" class="back">← Gestion des plats</a>
+  <span class="eyebrow">Administration</span>
+  <div class="head">
+    <div>
+      <h1 class="page-title">Gestion des aliments</h1>
+      <p class="lead">
+        {{ total() }} aliments. Les valeurs pour 100 g servent à calculer chaque plat :
+        modifier un aliment recalcule les plats qui l'utilisent.
+      </p>
+    </div>
+    <a routerLink="/admin/aliments/nouveau" class="btn btn-accent">+ Ajouter un aliment</a>
+  </div>
+
+  <p *ngIf="confirmation && !message()" class="notice notice-ok" role="status">{{ confirmation }}</p>
+  <p *ngIf="message() as m" class="notice" [class.notice-ok]="m.type === 'ok'" [class.notice-warn]="m.type === 'warn'" role="status">
+    {{ m.texte }}
+  </p>
+
+  <div class="toolbar">
+    <div class="field search">
+      <label for="recherche">Rechercher</label>
+      <input id="recherche" class="input" type="search" placeholder="Nom de l'aliment" [value]="recherche()" (input)="chercher($event)" />
+    </div>
+    <div class="field">
+      <label for="categorie">Catégorie</label>
+      <select id="categorie" class="input" (change)="filtrer($event)">
+        <option value="">Toutes</option>
+        <option *ngFor="let c of categories" [value]="c.id">{{ c.label }}</option>
+      </select>
+    </div>
+  </div>
+
+  <p *ngIf="chargement()" class="hint">Chargement des aliments…</p>
+  <p *ngIf="!chargement() && !aliments().length" class="vide">Aucun aliment ne correspond.</p>
+
+  <ul *ngIf="!chargement() && aliments().length" class="liste">
+    <li *ngFor="let al of aliments(); trackBy: trackById" class="aliment">
+      <div class="infos">
+        <strong class="nom">{{ al.nom }}</strong>
+        <p class="meta">
+          {{ categorieLabels[al.categorie] }} ·
+          {{ nombrePlats(al) ? 'dans ' + nombrePlats(al) + ' plat' + (nombrePlats(al) > 1 ? 's' : '') : 'utilisé par aucun plat' }}
+        </p>
+      </div>
+      <p class="valeurs" [attr.aria-label]="'Pour 100 g : ' + al.pour100g.macros.calories + ' kilocalories'">
+        <strong>{{ al.pour100g.macros.calories | number }} kcal</strong>
+        <span>P {{ al.pour100g.macros.proteines | number: '1.0-1' }} · G {{ al.pour100g.macros.glucides | number: '1.0-1' }} · L {{ al.pour100g.macros.lipides | number: '1.0-1' }} g</span>
+      </p>
+      <div class="actions">
+        <a [routerLink]="['/admin/aliments', al.id, 'modifier']" class="btn btn-outline" [attr.aria-label]="'Modifier ' + al.nom">Modifier</a>
+        <button type="button" class="btn btn-light" (click)="supprimer(al)" [attr.aria-label]="'Supprimer ' + al.nom">Supprimer</button>
+      </div>
+    </li>
+  </ul>
+</div>

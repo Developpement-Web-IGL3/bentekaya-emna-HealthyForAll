@@ -1,0 +1,98 @@
+<div class="container page">
+  <a routerLink="/admin/aliments" class="back">← Gestion des aliments</a>
+  <span class="eyebrow">Administration</span>
+  <h1 class="page-title">{{ id === null ? 'Ajouter un aliment' : 'Modifier un aliment' }}</h1>
+
+  <p *ngIf="id !== null && chargement()" class="hint">Chargement de l'aliment…</p>
+  <p *ngIf="id !== null && !chargement() && !aliment()" class="notice notice-warn" role="alert">
+    Cet aliment n'existe pas ou a été supprimé.
+  </p>
+
+  <form *ngIf="id === null || aliment()" [formGroup]="form" (ngSubmit)="enregistrer()" novalidate>
+    <p *ngIf="form.invalid && form.touched" class="notice notice-warn" role="alert">
+      Certains champs sont à corriger : les erreurs sont indiquées sous chaque champ.
+    </p>
+    <p *ngIf="erreurEnregistrement()" class="notice notice-warn" role="alert">{{ erreurEnregistrement() }}</p>
+    <p *ngIf="plats().length" class="notice notice-ok">
+      Utilisé par {{ plats().length }} plat{{ plats().length > 1 ? 's' : '' }} : leurs valeurs nutritionnelles seront recalculées à l'enregistrement.
+    </p>
+
+    <section class="panel" aria-labelledby="t-infos">
+      <h2 id="t-infos">Aliment</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="nom">Nom</label>
+          <input id="nom" class="input" formControlName="nom" maxlength="60" placeholder="Lentilles corail cuites" aria-describedby="nom-aide nom-err" />
+          <span id="nom-aide" class="hint">Précisez l'état dans lequel il est pesé : cuit, cru, sec…</span>
+          <span id="nom-err" class="field-error" *ngIf="invalide(c.nom)">
+            <ng-container *ngIf="c.nom.hasError('required')">Indiquez le nom de l'aliment.</ng-container>
+            <ng-container *ngIf="c.nom.hasError('nomPris')">Un aliment porte déjà ce nom.</ng-container>
+            <ng-container *ngIf="c.nom.hasError('maxlength')">60 caractères au maximum.</ng-container>
+          </span>
+        </div>
+        <div class="field">
+          <label for="categorie">Catégorie</label>
+          <select id="categorie" class="input" formControlName="categorie" aria-describedby="categorie-err">
+            <option value="" disabled>Choisir…</option>
+            <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.label }}</option>
+          </select>
+          <span id="categorie-err" class="field-error" *ngIf="invalide(c.categorie)">Choisissez la catégorie.</span>
+        </div>
+      </div>
+
+      <fieldset class="field" aria-describedby="familles-aide">
+        <legend>Familles « je n'aime pas »</legend>
+        <span id="familles-aide" class="hint">
+          Un client ou un patient qui exclut une de ces familles ne se verra pas proposer les plats qui contiennent cet aliment.
+          Un aliment préparé peut en avoir plusieurs (houmous : pois chiches, sésame, ail, citron).
+        </span>
+        <app-aliments-picker
+          [groupes]="groupesFamilles"
+          [selection]="c.familles.value"
+          (selectionChange)="choisirFamilles($event)"
+        />
+      </fieldset>
+    </section>
+
+    <section class="panel" aria-labelledby="t-valeurs">
+      <h2 id="t-valeurs">Valeurs pour 100 g</h2>
+      <p class="hint">Source conseillée : la table Ciqual de l'ANSES (ciqual.anses.fr).</p>
+
+      <fieldset class="field" formGroupName="macros">
+        <legend>Énergie et macronutriments</legend>
+        <div class="grid-nutri">
+          <div *ngFor="let m of champsMacros" class="field">
+            <label [for]="'macro-' + m.cle">{{ m.label }} ({{ m.unite }})</label>
+            <input [id]="'macro-' + m.cle" class="input" type="number" inputmode="decimal" min="0" step="0.1" [formControlName]="m.cle" />
+            <span class="field-error" *ngIf="invalide(c.macros.controls[m.cle])">Entre 0 et {{ m.max }}.</span>
+          </div>
+        </div>
+        <p class="field-error" *ngIf="c.macros.hasError('sucresSuperieursGlucides')" role="alert">
+          Les sucres font partie des glucides : ils ne peuvent pas être plus élevés.
+        </p>
+        <p class="field-error" *ngIf="c.macros.hasError('satureesSuperieuresLipides')" role="alert">
+          Les graisses saturées font partie des lipides : elles ne peuvent pas être plus élevées.
+        </p>
+        <p class="field-error" *ngIf="c.macros.hasError('plusDe100g')" role="alert">
+          Protéines, glucides, fibres et lipides font {{ c.macros.getError('plusDe100g').total }} g pour 100 g d'aliment : vérifiez les valeurs.
+        </p>
+      </fieldset>
+
+      <fieldset class="field" formGroupName="micros">
+        <legend>Micronutriments</legend>
+        <div class="grid-nutri">
+          <div *ngFor="let m of champsMicros" class="field">
+            <label [for]="'micro-' + m.cle">{{ m.label }} ({{ m.unite }})</label>
+            <input [id]="'micro-' + m.cle" class="input" type="number" inputmode="decimal" min="0" step="0.1" [formControlName]="m.cle" />
+            <span class="field-error" *ngIf="invalide(c.micros.controls[m.cle])">Valeur requise, positive.</span>
+          </div>
+        </div>
+      </fieldset>
+    </section>
+
+    <div class="submit">
+      <a routerLink="/admin/aliments" class="btn btn-light">Annuler</a>
+      <button type="submit" class="btn btn-primary">{{ id === null ? "Ajouter l'aliment" : 'Enregistrer les modifications' }}</button>
+    </div>
+  </form>
+</div>

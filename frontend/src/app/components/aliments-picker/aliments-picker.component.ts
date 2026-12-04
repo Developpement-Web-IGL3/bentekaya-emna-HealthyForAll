@@ -1,12 +1,12 @@
 import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
-import { Aliment, CategorieAliment } from '../../models/aliment.model';
+import { CategorieAliment, FamilleAliment } from '../../models/aliment.model';
 import { normaliser } from '../../services/aliment.service';
 
 export interface GroupeAliments {
   id: CategorieAliment;
   label: string;
-  aliments: Aliment[];
+  aliments: FamilleAliment[];
 }
 
 /**
@@ -30,7 +30,7 @@ export class AlimentsPickerComponent {
   readonly recherche = signal('');
 
   /** The chosen foods, in list order, for the chips at the top. */
-  get choisis(): Aliment[] {
+  get choisis(): FamilleAliment[] {
     return this.groupes.flatMap((g) => g.aliments).filter((al) => this.selection.includes(al.id));
   }
 

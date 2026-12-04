@@ -11,13 +11,13 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
     "indexGlycemique": "moyen",
     "ingredients": [
-      { "nom": "Bsissa d'orge (orge grillée, pois chiches, fenugrec, anis)", "quantite": "40 g" },
-      { "nom": "Lait demi-écrémé pasteurisé", "quantite": "200 ml" },
-      { "nom": "Amandes concassées", "quantite": "10 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" }
+      { "alimentId": "bsissa", "nom": "Bsissa d'orge (orge grillée, pois chiches, fenugrec, anis)", "grammes": 40, "role": "glucide" },
+      { "alimentId": "lait-demi-ecreme", "nom": "Lait demi-écrémé pasteurisé", "grammes": 200, "quantite": "200 ml" },
+      { "alimentId": "amande", "nom": "Amandes concassées", "grammes": 10 },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 5, "quantite": "1 c. à café" }
     ],
-    "macros": { "calories": 335, "proteines": 15, "glucides": 42, "sucres": 11, "fibres": 6, "lipides": 12, "graissesSaturees": 3 },
-    "micros": { "sodium": 120, "potassium": 520, "calcium": 320, "fer": 2.8, "magnesium": 85, "folates": 60, "vitamineC": 2, "vitamineD": 0.2 },
+    "macros": { "calories": 346, "proteines": 13.9, "glucides": 35.4, "sucres": 10.8, "fibres": 6.1, "lipides": 15.6, "graissesSaturees": 3.4 },
+    "micros": { "sodium": 92, "potassium": 573, "calcium": 287, "fer": 2, "magnesium": 93, "folates": 54, "vitamineC": 2, "vitamineD": 0.1 },
     "allergenes": ["gluten", "lait", "fruits à coque"],
     "atouts": [
       "Glucides complexes de l'orge, sans sucre ajouté",
@@ -37,14 +37,14 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Œufs", "quantite": "2" },
-      { "nom": "Épinards frais", "quantite": "80 g" },
-      { "nom": "Oignon", "quantite": "20 g" },
-      { "nom": "Pain d'orge", "quantite": "40 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" }
+      { "alimentId": "oeuf", "nom": "Œufs", "grammes": 100, "quantite": "2 (100 g)", "role": "proteine" },
+      { "alimentId": "epinard", "nom": "Épinards frais", "grammes": 80 },
+      { "alimentId": "oignon", "nom": "Oignon", "grammes": 20 },
+      { "alimentId": "pain-orge", "nom": "Pain d'orge", "grammes": 40, "role": "glucide" },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 5, "quantite": "1 c. à café" }
     ],
-    "macros": { "calories": 295, "proteines": 18, "glucides": 22, "sucres": 3, "fibres": 5, "lipides": 15, "graissesSaturees": 4 },
-    "micros": { "sodium": 380, "potassium": 560, "calcium": 140, "fer": 3.6, "magnesium": 75, "folates": 160, "vitamineC": 12, "vitamineD": 2 },
+    "macros": { "calories": 314, "proteines": 18.3, "glucides": 22.5, "sucres": 2.4, "fibres": 4.9, "lipides": 15.8, "graissesSaturees": 4 },
+    "micros": { "sodium": 384, "potassium": 694, "calcium": 152, "fer": 4.8, "magnesium": 101, "folates": 218, "vitamineC": 24, "vitamineD": 2 },
     "allergenes": ["œufs", "gluten"],
     "atouts": [
       "Œufs cuits à cœur, sans risque pendant la grossesse",
@@ -64,14 +64,14 @@
     "regimes": ["grossesse", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Yaourt grec nature pasteurisé", "quantite": "150 g" },
-      { "nom": "Flocons d'avoine", "quantite": "30 g" },
-      { "nom": "Graines de lin moulues", "quantite": "10 g" },
-      { "nom": "Fruits rouges", "quantite": "80 g" },
-      { "nom": "Cannelle", "quantite": "1 pincée" }
+      { "alimentId": "yaourt-grec", "nom": "Yaourt grec nature pasteurisé", "grammes": 150, "role": "proteine" },
+      { "alimentId": "avoine", "nom": "Flocons d'avoine", "grammes": 30, "role": "glucide" },
+      { "alimentId": "lin", "nom": "Graines de lin moulues", "grammes": 10 },
+      { "alimentId": "fruits-rouges", "nom": "Fruits rouges", "grammes": 80 },
+      { "alimentId": "cannelle", "nom": "Cannelle", "grammes": 1, "quantite": "1 pincée" }
     ],
-    "macros": { "calories": 280, "proteines": 18, "glucides": 32, "sucres": 10, "fibres": 7, "lipides": 9, "graissesSaturees": 3 },
-    "micros": { "sodium": 70, "potassium": 420, "calcium": 230, "fer": 1.9, "magnesium": 90, "folates": 35, "vitamineC": 20, "vitamineD": 0.1 },
+    "macros": { "calories": 312, "proteines": 21.3, "glucides": 30.5, "sucres": 10.7, "fibres": 9.8, "lipides": 9.6, "graissesSaturees": 2.7 },
+    "micros": { "sodium": 59, "potassium": 541, "calcium": 237, "fer": 2.7, "magnesium": 113, "folates": 49, "vitamineC": 28, "vitamineD": 0 },
     "allergenes": ["lait", "gluten"],
     "atouts": [
       "Lignanes du lin, des phyto-œstrogènes doux pour la ménopause",
@@ -91,14 +91,14 @@
     "regimes": ["grossesse", "post-partum"],
     "indexGlycemique": "moyen",
     "ingredients": [
-      { "nom": "Flocons d'avoine", "quantite": "50 g" },
-      { "nom": "Lait demi-écrémé pasteurisé", "quantite": "200 ml" },
-      { "nom": "Dattes deglet nour", "quantite": "3 (24 g)" },
-      { "nom": "Amandes effilées", "quantite": "15 g" },
-      { "nom": "Eau de fleur d'oranger", "quantite": "1 c. à café" }
+      { "alimentId": "avoine", "nom": "Flocons d'avoine", "grammes": 50, "role": "glucide" },
+      { "alimentId": "lait-demi-ecreme", "nom": "Lait demi-écrémé pasteurisé", "grammes": 200, "quantite": "200 ml" },
+      { "alimentId": "datte", "nom": "Dattes deglet nour", "grammes": 24, "quantite": "3 (24 g)" },
+      { "alimentId": "amande", "nom": "Amandes effilées", "grammes": 15 },
+      { "alimentId": "fleur-oranger", "nom": "Eau de fleur d'oranger", "grammes": 5, "quantite": "1 c. à café" }
     ],
-    "macros": { "calories": 460, "proteines": 16, "glucides": 66, "sucres": 30, "fibres": 7, "lipides": 15, "graissesSaturees": 3 },
-    "micros": { "sodium": 110, "potassium": 690, "calcium": 330, "fer": 2.9, "magnesium": 130, "folates": 40, "vitamineC": 1, "vitamineD": 0.2 },
+    "macros": { "calories": 432, "proteines": 16.8, "glucides": 55.9, "sucres": 25.9, "fibres": 8.8, "lipides": 14.3, "graissesSaturees": 3.2 },
+    "micros": { "sodium": 90, "potassium": 747, "calcium": 317, "fer": 2.9, "magnesium": 143, "folates": 37, "vitamineC": 2, "vitamineD": 0.1 },
     "allergenes": ["lait", "gluten", "fruits à coque"],
     "atouts": [
       "Énergie durable pour l'allaitement et la récupération",
@@ -118,15 +118,14 @@
     "regimes": ["grossesse", "diabete-type-1", "menopause"],
     "indexGlycemique": "moyen",
     "ingredients": [
-      { "nom": "Pain complet", "quantite": "60 g" },
-      { "nom": "Ricotta pasteurisée", "quantite": "60 g" },
-      { "nom": "Tomate", "quantite": "80 g" },
-      { "nom": "Concombre", "quantite": "40 g" },
-      { "nom": "Zaatar (thym, sésame, sumac)", "quantite": "1 c. à café" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" }
+      { "alimentId": "pain-complet", "nom": "Pain complet", "grammes": 60, "role": "glucide" },
+      { "alimentId": "ricotta", "nom": "Ricotta pasteurisée", "grammes": 60, "role": "proteine" },
+      { "alimentId": "tomate", "nom": "Tomate", "grammes": 80 },
+      { "alimentId": "concombre", "nom": "Concombre", "grammes": 40 },
+      { "alimentId": "zaatar", "nom": "Zaatar (thym, sésame, sumac)", "grammes": 3, "quantite": "1 c. à café" }
     ],
-    "macros": { "calories": 270, "proteines": 13, "glucides": 30, "sucres": 5, "fibres": 5, "lipides": 11, "graissesSaturees": 4 },
-    "micros": { "sodium": 390, "potassium": 380, "calcium": 190, "fer": 1.8, "magnesium": 60, "folates": 45, "vitamineC": 14, "vitamineD": 0.1 },
+    "macros": { "calories": 269, "proteines": 14.5, "glucides": 30.8, "sucres": 6, "fibres": 6.1, "lipides": 9.3, "graissesSaturees": 4.7 },
+    "micros": { "sodium": 340, "potassium": 485, "calcium": 230, "fer": 3, "magnesium": 72, "folates": 50, "vitamineC": 13, "vitamineD": 0.1 },
     "allergenes": ["gluten", "lait", "sésame"],
     "atouts": [
       "Ricotta pasteurisée : du calcium sans risque de listériose",
@@ -146,16 +145,17 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Poivrons", "quantite": "100 g" },
-      { "nom": "Tomates", "quantite": "120 g" },
-      { "nom": "Oignon", "quantite": "30 g" },
-      { "nom": "Œufs", "quantite": "2" },
-      { "nom": "Pain d'orge", "quantite": "30 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
-      { "nom": "Ail, carvi", "quantite": "1 pincée" }
+      { "alimentId": "poivron", "nom": "Poivrons", "grammes": 100 },
+      { "alimentId": "tomate", "nom": "Tomates", "grammes": 120 },
+      { "alimentId": "oignon", "nom": "Oignon", "grammes": 30 },
+      { "alimentId": "oeuf", "nom": "Œufs", "grammes": 100, "quantite": "2 (100 g)", "role": "proteine" },
+      { "alimentId": "pain-orge", "nom": "Pain d'orge", "grammes": 30, "role": "glucide" },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 10, "quantite": "2 c. à café" },
+      { "alimentId": "ail", "nom": "Ail", "grammes": 2, "quantite": "au goût" },
+      { "alimentId": "carvi", "nom": "Carvi", "grammes": 1, "quantite": "1 pincée" }
     ],
-    "macros": { "calories": 285, "proteines": 15, "glucides": 20, "sucres": 9, "fibres": 5, "lipides": 16, "graissesSaturees": 4 },
-    "micros": { "sodium": 420, "potassium": 720, "calcium": 90, "fer": 2.8, "magnesium": 55, "folates": 110, "vitamineC": 120, "vitamineD": 2 },
+    "macros": { "calories": 372, "proteines": 17.7, "glucides": 26.6, "sucres": 9.6, "fibres": 6.2, "lipides": 21, "graissesSaturees": 4.6 },
+    "micros": { "sodium": 287, "potassium": 759, "calcium": 102, "fer": 3.5, "magnesium": 61, "folates": 126, "vitamineC": 148, "vitamineD": 2 },
     "allergenes": ["œufs", "gluten"],
     "atouts": [
       "Vitamine C des poivrons, qui aide à absorber le fer",
@@ -175,14 +175,14 @@
     "regimes": ["diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Lait de soja enrichi en calcium et vitamine D", "quantite": "200 ml" },
-      { "nom": "Graines de chia", "quantite": "25 g" },
-      { "nom": "Pomme", "quantite": "80 g" },
-      { "nom": "Noix", "quantite": "10 g" },
-      { "nom": "Cannelle", "quantite": "1 pincée" }
+      { "alimentId": "lait-soja", "nom": "Lait de soja enrichi en calcium et vitamine D", "grammes": 200, "quantite": "200 ml" },
+      { "alimentId": "chia", "nom": "Graines de chia", "grammes": 25 },
+      { "alimentId": "pomme", "nom": "Pomme", "grammes": 80 },
+      { "alimentId": "noix", "nom": "Noix", "grammes": 10 },
+      { "alimentId": "cannelle", "nom": "Cannelle", "grammes": 1, "quantite": "1 pincée" }
     ],
-    "macros": { "calories": 265, "proteines": 11, "glucides": 22, "sucres": 10, "fibres": 11, "lipides": 15, "graissesSaturees": 1.5 },
-    "micros": { "sodium": 95, "potassium": 430, "calcium": 360, "fer": 2.6, "magnesium": 120, "folates": 45, "vitamineC": 4, "vitamineD": 1.5 },
+    "macros": { "calories": 309, "proteines": 12.6, "glucides": 17.7, "sucres": 11.6, "fibres": 12.6, "lipides": 18, "graissesSaturees": 2 },
+    "micros": { "sodium": 95, "potassium": 476, "calcium": 422, "fer": 3.2, "magnesium": 134, "folates": 45, "vitamineC": 5, "vitamineD": 1.5 },
     "allergenes": ["soja", "fruits à coque"],
     "atouts": [
       "Isoflavones du soja, étudiées pour les bouffées de chaleur",
@@ -202,15 +202,19 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
     "indexGlycemique": "moyen",
     "ingredients": [
-      { "nom": "Couscous d'orge (cuit)", "quantite": "150 g" },
-      { "nom": "Blanc de poulet", "quantite": "110 g" },
-      { "nom": "Carottes, courgettes, navet", "quantite": "150 g" },
-      { "nom": "Pois chiches", "quantite": "30 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
-      { "nom": "Harissa douce, curcuma, tabel", "quantite": "1 c. à café" }
+      { "alimentId": "couscous-orge", "nom": "Couscous d'orge cuit", "grammes": 150, "role": "glucide" },
+      { "alimentId": "blanc-poulet", "nom": "Blanc de poulet", "grammes": 110, "role": "proteine" },
+      { "alimentId": "carotte", "nom": "Carottes", "grammes": 50 },
+      { "alimentId": "courgette", "nom": "Courgettes", "grammes": 50 },
+      { "alimentId": "navet", "nom": "Navet", "grammes": 50 },
+      { "alimentId": "pois-chiche", "nom": "Pois chiches", "grammes": 30 },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 10, "quantite": "2 c. à café" },
+      { "alimentId": "harissa", "nom": "Harissa douce", "grammes": 3, "quantite": "½ c. à café" },
+      { "alimentId": "curcuma", "nom": "Curcuma", "grammes": 1, "quantite": "1 pincée" },
+      { "alimentId": "tabel", "nom": "Tabel", "grammes": 1, "quantite": "1 pincée" }
     ],
-    "macros": { "calories": 475, "proteines": 34, "glucides": 55, "sucres": 7, "fibres": 10, "lipides": 13, "graissesSaturees": 2.5 },
-    "micros": { "sodium": 520, "potassium": 820, "calcium": 80, "fer": 3.2, "magnesium": 95, "folates": 70, "vitamineC": 18, "vitamineD": 0.2 },
+    "macros": { "calories": 538, "proteines": 43.8, "glucides": 51.4, "sucres": 7.5, "fibres": 11.1, "lipides": 16.1, "graissesSaturees": 2.8 },
+    "micros": { "sodium": 200, "potassium": 917, "calcium": 96, "fer": 4.5, "magnesium": 111, "folates": 108, "vitamineC": 25, "vitamineD": 0.1 },
     "allergenes": ["gluten"],
     "atouts": [
       "Orge : fibres bêta-glucanes et IG plus bas que le blé",
@@ -230,15 +234,17 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Haricots blancs (cuits)", "quantite": "180 g" },
-      { "nom": "Bœuf maigre", "quantite": "90 g" },
-      { "nom": "Sauce tomate maison", "quantite": "80 g" },
-      { "nom": "Pain d'orge", "quantite": "30 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" },
-      { "nom": "Ail, cumin, laurier", "quantite": "1 pincée" }
+      { "alimentId": "haricot-blanc", "nom": "Haricots blancs cuits", "grammes": 180, "role": "glucide" },
+      { "alimentId": "boeuf-maigre", "nom": "Bœuf maigre", "grammes": 90, "role": "proteine" },
+      { "alimentId": "sauce-tomate", "nom": "Sauce tomate maison", "grammes": 80 },
+      { "alimentId": "pain-orge", "nom": "Pain d'orge", "grammes": 30 },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 5, "quantite": "1 c. à café" },
+      { "alimentId": "ail", "nom": "Ail", "grammes": 2, "quantite": "au goût" },
+      { "alimentId": "cumin", "nom": "Cumin", "grammes": 1, "quantite": "1 pincée" },
+      { "alimentId": "laurier", "nom": "Laurier", "grammes": 1, "quantite": "1 feuille" }
     ],
-    "macros": { "calories": 430, "proteines": 33, "glucides": 48, "sucres": 6, "fibres": 14, "lipides": 12, "graissesSaturees": 3.5 },
-    "micros": { "sodium": 560, "potassium": 1050, "calcium": 130, "fer": 6, "magnesium": 120, "folates": 140, "vitamineC": 10, "vitamineD": 0.1 },
+    "macros": { "calories": 568, "proteines": 45.7, "glucides": 66, "sucres": 4.8, "fibres": 15, "lipides": 14.3, "graissesSaturees": 3.7 },
+    "micros": { "sodium": 442, "potassium": 1662, "calcium": 216, "fer": 11.5, "magnesium": 172, "folates": 174, "vitamineC": 9, "vitamineD": 0.1 },
     "allergenes": ["gluten"],
     "atouts": [
       "6 mg de fer, idéal pour reconstituer les réserves",
@@ -258,46 +264,20 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Filet de daurade", "quantite": "150 g" },
-      { "nom": "Salade méchouia (poivrons, tomates, ail grillés)", "quantite": "150 g" },
-      { "nom": "Boulgour (cuit)", "quantite": "120 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
-      { "nom": "Citron, persil", "quantite": "au goût" }
+      { "alimentId": "daurade", "nom": "Filet de daurade", "grammes": 150, "role": "proteine" },
+      { "alimentId": "mechouia", "nom": "Salade méchouia (poivrons, tomates, ail grillés)", "grammes": 150 },
+      { "alimentId": "boulgour", "nom": "Boulgour cuit", "grammes": 120, "role": "glucide" },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 10, "quantite": "2 c. à café" },
+      { "alimentId": "citron", "nom": "Citron (jus)", "grammes": 10, "quantite": "au goût" },
+      { "alimentId": "persil", "nom": "Persil", "grammes": 3, "quantite": "au goût" }
     ],
-    "macros": { "calories": 420, "proteines": 36, "glucides": 38, "sucres": 7, "fibres": 8, "lipides": 14, "graissesSaturees": 2.5 },
-    "micros": { "sodium": 450, "potassium": 900, "calcium": 90, "fer": 2.4, "magnesium": 110, "folates": 65, "vitamineC": 95, "vitamineD": 4.5 },
+    "macros": { "calories": 469, "proteines": 41.8, "glucides": 32.2, "sucres": 6.4, "fibres": 8.5, "lipides": 20.8, "graissesSaturees": 3.4 },
+    "micros": { "sodium": 578, "potassium": 1084, "calcium": 80, "fer": 3, "magnesium": 114, "folates": 96, "vitamineC": 98, "vitamineD": 7.5 },
     "allergenes": ["poisson", "gluten"],
     "atouts": [
       "Poisson maigre peu chargé en mercure, sûr pendant la grossesse",
       "Oméga-3 et vitamine D",
       "Boulgour à IG bas"
-    ]
-  },
-  {
-    "id": 11,
-    "slug": "mloukhia-boeuf",
-    "nom": "Mloukhia au bœuf (version allégée)",
-    "cuisine": "Tunisienne",
-    "description": "Le ragoût tunisien de corète longuement mijoté avec du bœuf maigre et du laurier, en version allégée en huile, avec du pain d'orge.",
-    "prix": 14.5,
-    "poids": 380,
-    "creneaux": ["dejeuner"],
-    "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
-    "indexGlycemique": "bas",
-    "ingredients": [
-      { "nom": "Poudre de corète (mloukhia)", "quantite": "15 g" },
-      { "nom": "Bœuf maigre", "quantite": "100 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à soupe" },
-      { "nom": "Pain d'orge", "quantite": "40 g" },
-      { "nom": "Ail, laurier", "quantite": "au goût" }
-    ],
-    "macros": { "calories": 385, "proteines": 30, "glucides": 26, "sucres": 2, "fibres": 9, "lipides": 18, "graissesSaturees": 4.5 },
-    "micros": { "sodium": 480, "potassium": 780, "calcium": 210, "fer": 5.5, "magnesium": 95, "folates": 90, "vitamineC": 8, "vitamineD": 0.1 },
-    "allergenes": ["gluten"],
-    "atouts": [
-      "Corète riche en fer, calcium et fibres",
-      "Trois fois moins d'huile que la recette traditionnelle",
-      "Peu de glucides"
     ]
   },
   {
@@ -312,15 +292,15 @@
     "regimes": ["grossesse", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Lentilles vertes (cuites)", "quantite": "150 g" },
-      { "nom": "Saumon cuit au four", "quantite": "100 g" },
-      { "nom": "Jeunes pousses d'épinards", "quantite": "50 g" },
-      { "nom": "Oignon rouge", "quantite": "20 g" },
-      { "nom": "Vinaigrette citron et huile d'olive", "quantite": "1 c. à soupe" },
-      { "nom": "Persil", "quantite": "au goût" }
+      { "alimentId": "lentille", "nom": "Lentilles vertes cuites", "grammes": 150, "role": "glucide" },
+      { "alimentId": "saumon", "nom": "Saumon cuit au four", "grammes": 100, "role": "proteine" },
+      { "alimentId": "epinard", "nom": "Jeunes pousses d'épinards", "grammes": 50 },
+      { "alimentId": "oignon", "nom": "Oignon rouge", "grammes": 20 },
+      { "alimentId": "vinaigrette", "nom": "Vinaigrette citron et huile d'olive", "grammes": 10, "quantite": "1 c. à soupe" },
+      { "alimentId": "persil", "nom": "Persil", "grammes": 3, "quantite": "au goût" }
     ],
-    "macros": { "calories": 435, "proteines": 36, "glucides": 32, "sucres": 3, "fibres": 11, "lipides": 18, "graissesSaturees": 3 },
-    "micros": { "sodium": 330, "potassium": 1020, "calcium": 70, "fer": 5.2, "magnesium": 105, "folates": 280, "vitamineC": 20, "vitamineD": 9 },
+    "macros": { "calories": 461, "proteines": 37.3, "glucides": 32.6, "sucres": 3.9, "fibres": 13.4, "lipides": 19.8, "graissesSaturees": 3.7 },
+    "micros": { "sodium": 145, "potassium": 1261, "calcium": 102, "fer": 6.9, "magnesium": 127, "folates": 402, "vitamineC": 23, "vitamineD": 11 },
     "allergenes": ["poisson"],
     "atouts": [
       "Saumon bien cuit : oméga-3 DHA pour le cerveau du bébé",
@@ -333,26 +313,26 @@
     "slug": "tajine-poulet-epinards",
     "nom": "Tajine tunisien au poulet et épinards",
     "cuisine": "Tunisienne",
-    "description": "Le tajine tunisien, gratin d'œufs cuit au four, garni de poulet, d'épinards et de fromage pasteurisé, avec une salade verte.",
+    "description": "Le tajine tunisien, gratin d'œufs cuit au four, garni de poulet, d'épinards et de persil, avec une salade verte.",
     "prix": 13,
-    "poids": 340,
+    "poids": 320,
     "creneaux": ["dejeuner"],
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Œufs", "quantite": "2" },
-      { "nom": "Blanc de poulet", "quantite": "80 g" },
-      { "nom": "Épinards", "quantite": "100 g" },
-      { "nom": "Fromage râpé pasteurisé", "quantite": "20 g" },
-      { "nom": "Pain complet", "quantite": "30 g" },
-      { "nom": "Salade verte, persil", "quantite": "50 g" }
+      { "alimentId": "oeuf", "nom": "Œufs", "grammes": 100, "quantite": "2 (100 g)" },
+      { "alimentId": "blanc-poulet", "nom": "Blanc de poulet", "grammes": 80, "role": "proteine" },
+      { "alimentId": "epinard", "nom": "Épinards", "grammes": 100 },
+      { "alimentId": "pain-complet", "nom": "Pain complet", "grammes": 30, "role": "glucide" },
+      { "alimentId": "salade-verte", "nom": "Salade verte", "grammes": 40 },
+      { "alimentId": "persil", "nom": "Persil", "grammes": 10 }
     ],
-    "macros": { "calories": 400, "proteines": 37, "glucides": 18, "sucres": 3, "fibres": 5, "lipides": 20, "graissesSaturees": 7 },
-    "micros": { "sodium": 540, "potassium": 760, "calcium": 280, "fer": 4, "magnesium": 95, "folates": 190, "vitamineC": 25, "vitamineD": 2.2 },
-    "allergenes": ["œufs", "lait", "gluten"],
+    "macros": { "calories": 382, "proteines": 45.1, "glucides": 15.8, "sucres": 2.7, "fibres": 5.2, "lipides": 14, "graissesSaturees": 4.2 },
+    "micros": { "sodium": 430, "potassium": 1109, "calcium": 227, "fer": 7, "magnesium": 147, "folates": 288, "vitamineC": 45, "vitamineD": 2.1 },
+    "allergenes": ["œufs", "gluten"],
     "atouts": [
       "Riche en protéines pour la récupération",
-      "Calcium du fromage pasteurisé",
+      "Folates et fer des épinards",
       "Seulement 18 g de glucides"
     ]
   },
@@ -368,15 +348,15 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Quinoa (cuit)", "quantite": "130 g" },
-      { "nom": "Pois chiches rôtis au cumin", "quantite": "80 g" },
-      { "nom": "Betterave cuite", "quantite": "80 g" },
-      { "nom": "Feta pasteurisée", "quantite": "30 g" },
-      { "nom": "Roquette", "quantite": "30 g" },
-      { "nom": "Sauce citron-tahini", "quantite": "1 c. à soupe" }
+      { "alimentId": "quinoa", "nom": "Quinoa cuit", "grammes": 130, "role": "glucide" },
+      { "alimentId": "pois-chiche-roti", "nom": "Pois chiches rôtis au cumin", "grammes": 80, "role": "proteine" },
+      { "alimentId": "betterave", "nom": "Betterave cuite", "grammes": 80 },
+      { "alimentId": "feta", "nom": "Feta pasteurisée", "grammes": 20 },
+      { "alimentId": "roquette", "nom": "Roquette", "grammes": 30 },
+      { "alimentId": "sauce-tahini", "nom": "Sauce tahini-citron", "grammes": 10, "quantite": "1 c. à soupe" }
     ],
-    "macros": { "calories": 440, "proteines": 20, "glucides": 52, "sucres": 9, "fibres": 11, "lipides": 17, "graissesSaturees": 5 },
-    "micros": { "sodium": 560, "potassium": 820, "calcium": 210, "fer": 4.2, "magnesium": 140, "folates": 210, "vitamineC": 15, "vitamineD": 0.2 },
+    "macros": { "calories": 436, "proteines": 19.5, "glucides": 58.1, "sucres": 12.9, "fibres": 12.7, "lipides": 13.8, "graissesSaturees": 4.1 },
+    "micros": { "sodium": 409, "potassium": 861, "calcium": 249, "fer": 6.2, "magnesium": 167, "folates": 281, "vitamineC": 10, "vitamineD": 0.1 },
     "allergenes": ["lait", "sésame"],
     "atouts": [
       "Option végétarienne complète",
@@ -396,15 +376,18 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Frik (blé vert concassé)", "quantite": "40 g" },
-      { "nom": "Blanc de poulet", "quantite": "80 g" },
-      { "nom": "Tomate, céleri, oignon", "quantite": "120 g" },
-      { "nom": "Pois chiches", "quantite": "20 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" },
-      { "nom": "Coriandre, menthe séchée", "quantite": "au goût" }
+      { "alimentId": "frik", "nom": "Frik (blé vert concassé)", "grammes": 40, "role": "glucide" },
+      { "alimentId": "blanc-poulet", "nom": "Blanc de poulet", "grammes": 80, "role": "proteine" },
+      { "alimentId": "tomate", "nom": "Tomate", "grammes": 50 },
+      { "alimentId": "celeri", "nom": "Céleri", "grammes": 30 },
+      { "alimentId": "oignon", "nom": "Oignon", "grammes": 40 },
+      { "alimentId": "pois-chiche", "nom": "Pois chiches", "grammes": 20 },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 5, "quantite": "1 c. à café" },
+      { "alimentId": "coriandre", "nom": "Coriandre", "grammes": 3, "quantite": "au goût" },
+      { "alimentId": "menthe", "nom": "Menthe séchée", "grammes": 1, "quantite": "au goût" }
     ],
-    "macros": { "calories": 320, "proteines": 24, "glucides": 36, "sucres": 4, "fibres": 8, "lipides": 9, "graissesSaturees": 2 },
-    "micros": { "sodium": 590, "potassium": 560, "calcium": 50, "fer": 2.6, "magnesium": 80, "folates": 45, "vitamineC": 8, "vitamineD": 0.1 },
+    "macros": { "calories": 376, "proteines": 32.8, "glucides": 35.8, "sucres": 4.8, "fibres": 7.8, "lipides": 9.6, "graissesSaturees": 1.7 },
+    "micros": { "sodium": 94, "potassium": 699, "calcium": 66, "fer": 3.2, "magnesium": 99, "folates": 83, "vitamineC": 12, "vitamineD": 0.1 },
     "allergenes": ["gluten", "céleri"],
     "atouts": [
       "Soupe chaude et réconfortante, hydratante pendant l'allaitement",
@@ -424,14 +407,17 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1"],
     "indexGlycemique": "moyen",
     "ingredients": [
-      { "nom": "Filet de loup (bar)", "quantite": "140 g" },
-      { "nom": "Pommes de terre vapeur", "quantite": "150 g" },
-      { "nom": "Courgettes, tomates, fenouil", "quantite": "130 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
-      { "nom": "Citron, thym", "quantite": "au goût" }
+      { "alimentId": "loup", "nom": "Filet de loup (bar)", "grammes": 140, "role": "proteine" },
+      { "alimentId": "pomme-de-terre", "nom": "Pommes de terre vapeur", "grammes": 150, "role": "glucide" },
+      { "alimentId": "courgette", "nom": "Courgettes", "grammes": 50 },
+      { "alimentId": "tomate", "nom": "Tomates", "grammes": 50 },
+      { "alimentId": "fenouil", "nom": "Fenouil", "grammes": 30 },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 10, "quantite": "2 c. à café" },
+      { "alimentId": "citron", "nom": "Citron (jus)", "grammes": 10, "quantite": "au goût" },
+      { "alimentId": "thym", "nom": "Thym", "grammes": 1, "quantite": "au goût" }
     ],
-    "macros": { "calories": 350, "proteines": 32, "glucides": 33, "sucres": 5, "fibres": 6, "lipides": 10, "graissesSaturees": 2 },
-    "micros": { "sodium": 300, "potassium": 1100, "calcium": 60, "fer": 1.6, "magnesium": 85, "folates": 50, "vitamineC": 35, "vitamineD": 5 },
+    "macros": { "calories": 426, "proteines": 38, "glucides": 35.1, "sucres": 4.9, "fibres": 5.1, "lipides": 14.8, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 154, "potassium": 1424, "calcium": 76, "fer": 2.9, "magnesium": 113, "folates": 56, "vitamineC": 44, "vitamineD": 11.2 },
     "allergenes": ["poisson"],
     "atouts": [
       "Poisson cuit au four, pauvre en mercure",
@@ -451,14 +437,17 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Pois chiches (cuits)", "quantite": "180 g" },
-      { "nom": "Pain complet rassis", "quantite": "40 g" },
-      { "nom": "Œuf poché cuit à cœur", "quantite": "1" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" },
-      { "nom": "Cumin, ail, harissa douce, citron", "quantite": "au goût" }
+      { "alimentId": "pois-chiche", "nom": "Pois chiches cuits", "grammes": 180, "role": "proteine" },
+      { "alimentId": "pain-complet", "nom": "Pain complet rassis", "grammes": 40, "role": "glucide" },
+      { "alimentId": "oeuf", "nom": "Œuf poché cuit à cœur", "grammes": 50, "quantite": "1 (50 g)" },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 5, "quantite": "1 c. à café" },
+      { "alimentId": "cumin", "nom": "Cumin", "grammes": 1, "quantite": "au goût" },
+      { "alimentId": "ail", "nom": "Ail", "grammes": 2, "quantite": "au goût" },
+      { "alimentId": "harissa", "nom": "Harissa douce", "grammes": 5, "quantite": "au goût" },
+      { "alimentId": "citron", "nom": "Citron (jus)", "grammes": 10, "quantite": "au goût" }
     ],
-    "macros": { "calories": 440, "proteines": 23, "glucides": 58, "sucres": 4, "fibres": 14, "lipides": 13, "graissesSaturees": 2.5 },
-    "micros": { "sodium": 620, "potassium": 600, "calcium": 120, "fer": 4.8, "magnesium": 95, "folates": 230, "vitamineC": 6, "vitamineD": 1 },
+    "macros": { "calories": 522, "proteines": 28, "glucides": 68.3, "sucres": 11.4, "fibres": 16.9, "lipides": 16.2, "graissesSaturees": 3.1 },
+    "micros": { "sodium": 325, "potassium": 744, "calcium": 175, "fer": 8, "magnesium": 129, "folates": 354, "vitamineC": 9, "vitamineD": 1 },
     "allergenes": ["œufs", "gluten"],
     "atouts": [
       "Le classique tunisien, allégé en sel et en huile",
@@ -478,14 +467,17 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Filet de dinde", "quantite": "130 g" },
-      { "nom": "Poivrons, oignon, courgette", "quantite": "150 g" },
-      { "nom": "Quinoa (cuit)", "quantite": "120 g" },
-      { "nom": "Sauce yaourt pasteurisé et menthe", "quantite": "40 g" },
-      { "nom": "Huile d'olive, paprika", "quantite": "1 c. à café" }
+      { "alimentId": "filet-dinde", "nom": "Filet de dinde", "grammes": 130, "role": "proteine" },
+      { "alimentId": "poivron", "nom": "Poivrons", "grammes": 60 },
+      { "alimentId": "oignon", "nom": "Oignon", "grammes": 40 },
+      { "alimentId": "courgette", "nom": "Courgette", "grammes": 50 },
+      { "alimentId": "quinoa", "nom": "Quinoa cuit", "grammes": 120, "role": "glucide" },
+      { "alimentId": "sauce-yaourt-menthe", "nom": "Sauce yaourt pasteurisé et menthe", "grammes": 40 },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 5, "quantite": "1 c. à café" },
+      { "alimentId": "paprika", "nom": "Paprika", "grammes": 1, "quantite": "1 pincée" }
     ],
-    "macros": { "calories": 385, "proteines": 38, "glucides": 34, "sucres": 8, "fibres": 6, "lipides": 11, "graissesSaturees": 2.5 },
-    "micros": { "sodium": 380, "potassium": 850, "calcium": 110, "fer": 3, "magnesium": 120, "folates": 80, "vitamineC": 90, "vitamineD": 0.4 },
+    "macros": { "calories": 431, "proteines": 46.2, "glucides": 34.8, "sucres": 7.8, "fibres": 5.9, "lipides": 10.9, "graissesSaturees": 2.3 },
+    "micros": { "sodium": 115, "potassium": 999, "calcium": 105, "fer": 4.2, "magnesium": 143, "folates": 110, "vitamineC": 89, "vitamineD": 0.1 },
     "allergenes": ["lait"],
     "atouts": [
       "Protéines maigres",
@@ -505,15 +497,16 @@
     "regimes": ["diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Tofu ferme", "quantite": "150 g" },
-      { "nom": "Brocolis", "quantite": "120 g" },
-      { "nom": "Riz complet (cuit)", "quantite": "100 g" },
-      { "nom": "Graines de sésame", "quantite": "5 g" },
-      { "nom": "Sauce soja réduite en sel", "quantite": "1 c. à café" },
-      { "nom": "Gingembre, ail", "quantite": "au goût" }
+      { "alimentId": "tofu", "nom": "Tofu ferme", "grammes": 150, "role": "proteine" },
+      { "alimentId": "brocoli", "nom": "Brocolis", "grammes": 120 },
+      { "alimentId": "riz-complet", "nom": "Riz complet cuit", "grammes": 100, "role": "glucide" },
+      { "alimentId": "sesame", "nom": "Graines de sésame", "grammes": 5 },
+      { "alimentId": "sauce-soja", "nom": "Sauce soja réduite en sel", "grammes": 5, "quantite": "1 c. à café" },
+      { "alimentId": "gingembre", "nom": "Gingembre frais", "grammes": 3, "quantite": "au goût" },
+      { "alimentId": "ail", "nom": "Ail", "grammes": 2, "quantite": "au goût" }
     ],
-    "macros": { "calories": 365, "proteines": 26, "glucides": 32, "sucres": 4, "fibres": 7, "lipides": 15, "graissesSaturees": 2.5 },
-    "micros": { "sodium": 450, "potassium": 620, "calcium": 420, "fer": 4.5, "magnesium": 120, "folates": 110, "vitamineC": 85, "vitamineD": 0 },
+    "macros": { "calories": 416, "proteines": 30.9, "glucides": 37.4, "sucres": 3.3, "fibres": 8.9, "lipides": 17.1, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 231, "potassium": 875, "calcium": 638, "fer": 6.3, "magnesium": 173, "folates": 129, "vitamineC": 108, "vitamineD": 0 },
     "allergenes": ["soja", "sésame"],
     "atouts": [
       "Isoflavones et calcium du tofu",
@@ -533,14 +526,16 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Lentilles corail (crues)", "quantite": "60 g" },
-      { "nom": "Carotte, oignon", "quantite": "120 g" },
-      { "nom": "Yaourt nature pasteurisé", "quantite": "50 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" },
-      { "nom": "Cumin, citron", "quantite": "au goût" }
+      { "alimentId": "lentille-corail", "nom": "Lentilles corail crues", "grammes": 60, "role": "glucide" },
+      { "alimentId": "carotte", "nom": "Carotte", "grammes": 70 },
+      { "alimentId": "oignon", "nom": "Oignon", "grammes": 50 },
+      { "alimentId": "yaourt-nature", "nom": "Yaourt nature pasteurisé", "grammes": 50 },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 5, "quantite": "1 c. à café" },
+      { "alimentId": "cumin", "nom": "Cumin", "grammes": 1, "quantite": "au goût" },
+      { "alimentId": "citron", "nom": "Citron (jus)", "grammes": 10, "quantite": "au goût" }
     ],
-    "macros": { "calories": 310, "proteines": 20, "glucides": 40, "sucres": 7, "fibres": 9, "lipides": 8, "graissesSaturees": 2 },
-    "micros": { "sodium": 360, "potassium": 720, "calcium": 110, "fer": 4.2, "magnesium": 70, "folates": 190, "vitamineC": 8, "vitamineD": 0.1 },
+    "macros": { "calories": 339, "proteines": 17.6, "glucides": 42.6, "sucres": 9.2, "fibres": 9.5, "lipides": 8, "graissesSaturees": 1.9 },
+    "micros": { "sodium": 79, "potassium": 811, "calcium": 135, "fer": 5.3, "magnesium": 84, "folates": 148, "vitamineC": 13, "vitamineD": 0.1 },
     "allergenes": ["lait"],
     "atouts": [
       "Fer et folates des lentilles",
@@ -560,14 +555,16 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Sardines fraîches", "quantite": "130 g" },
-      { "nom": "Fenouil et orange", "quantite": "120 g" },
-      { "nom": "Pain d'orge", "quantite": "40 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "1 c. à café" },
-      { "nom": "Citron, persil", "quantite": "au goût" }
+      { "alimentId": "sardine", "nom": "Sardines fraîches grillées", "grammes": 130, "role": "proteine" },
+      { "alimentId": "fenouil", "nom": "Fenouil", "grammes": 80 },
+      { "alimentId": "orange", "nom": "Orange", "grammes": 40 },
+      { "alimentId": "pain-orge", "nom": "Pain d'orge", "grammes": 40, "role": "glucide" },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 5, "quantite": "1 c. à café" },
+      { "alimentId": "citron", "nom": "Citron (jus)", "grammes": 10, "quantite": "au goût" },
+      { "alimentId": "persil", "nom": "Persil", "grammes": 3, "quantite": "au goût" }
     ],
-    "macros": { "calories": 385, "proteines": 30, "glucides": 28, "sucres": 8, "fibres": 6, "lipides": 17, "graissesSaturees": 4 },
-    "micros": { "sodium": 420, "potassium": 780, "calcium": 330, "fer": 3.4, "magnesium": 70, "folates": 50, "vitamineC": 40, "vitamineD": 7 },
+    "macros": { "calories": 461, "proteines": 37.2, "glucides": 27.2, "sucres": 7.8, "fibres": 6.4, "lipides": 21.2, "graissesSaturees": 4.8 },
+    "micros": { "sodium": 613, "potassium": 1031, "calcium": 566, "fer": 5.4, "magnesium": 94, "folates": 65, "vitamineC": 39, "vitamineD": 6.2 },
     "allergenes": ["poisson", "gluten"],
     "atouts": [
       "Sardines : calcium, vitamine D et oméga-3",
@@ -587,11 +584,11 @@
     "regimes": ["grossesse", "post-partum"],
     "indexGlycemique": "moyen",
     "ingredients": [
-      { "nom": "Amandes", "quantite": "20 g" },
-      { "nom": "Dattes deglet nour", "quantite": "3 (24 g)" }
+      { "alimentId": "amande", "nom": "Amandes", "grammes": 20 },
+      { "alimentId": "datte", "nom": "Dattes deglet nour", "grammes": 24, "quantite": "3 (24 g)" }
     ],
-    "macros": { "calories": 200, "proteines": 5, "glucides": 22, "sucres": 17, "fibres": 4, "lipides": 10.5, "graissesSaturees": 1 },
-    "micros": { "sodium": 3, "potassium": 320, "calcium": 65, "fer": 1, "magnesium": 65, "folates": 15, "vitamineC": 0, "vitamineD": 0 },
+    "macros": { "calories": 183, "proteines": 4.8, "glucides": 17.3, "sucres": 16, "fibres": 4.4, "lipides": 10.1, "graissesSaturees": 0.8 },
+    "micros": { "sodium": 1, "potassium": 304, "calcium": 63, "fer": 1, "magnesium": 64, "folates": 13, "vitamineC": 0, "vitamineD": 0 },
     "allergenes": ["fruits à coque"],
     "atouts": [
       "Énergie rapide pour les tétées de nuit",
@@ -611,12 +608,12 @@
     "regimes": ["grossesse", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Yaourt nature pasteurisé", "quantite": "125 g" },
-      { "nom": "Graines de sésame torréfiées", "quantite": "8 g" },
-      { "nom": "Cannelle", "quantite": "1 pincée" }
+      { "alimentId": "yaourt-nature", "nom": "Yaourt nature pasteurisé", "grammes": 125 },
+      { "alimentId": "sesame", "nom": "Graines de sésame torréfiées", "grammes": 8 },
+      { "alimentId": "cannelle", "nom": "Cannelle", "grammes": 1, "quantite": "1 pincée" }
     ],
-    "macros": { "calories": 130, "proteines": 7, "glucides": 8, "sucres": 7, "fibres": 1, "lipides": 8, "graissesSaturees": 2.5 },
-    "micros": { "sodium": 60, "potassium": 250, "calcium": 250, "fer": 1.3, "magnesium": 45, "folates": 15, "vitamineC": 1, "vitamineD": 0.1 },
+    "macros": { "calories": 125, "proteines": 5.8, "glucides": 7.6, "sucres": 5.9, "fibres": 1.5, "lipides": 8.1, "graissesSaturees": 3.2 },
+    "micros": { "sodium": 58, "potassium": 236, "calcium": 239, "fer": 1.4, "magnesium": 44, "folates": 17, "vitamineC": 1, "vitamineD": 0.1 },
     "allergenes": ["lait", "sésame"],
     "atouts": [
       "250 mg de calcium",
@@ -636,11 +633,13 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Houmous maison (pois chiches, tahini, citron)", "quantite": "70 g" },
-      { "nom": "Carotte, concombre, poivron", "quantite": "120 g" }
+      { "alimentId": "houmous", "nom": "Houmous maison (pois chiches, tahini, citron)", "grammes": 70 },
+      { "alimentId": "carotte", "nom": "Carotte", "grammes": 40 },
+      { "alimentId": "concombre", "nom": "Concombre", "grammes": 40 },
+      { "alimentId": "poivron", "nom": "Poivron", "grammes": 40 }
     ],
-    "macros": { "calories": 170, "proteines": 6, "glucides": 16, "sucres": 6, "fibres": 6, "lipides": 9, "graissesSaturees": 1.2 },
-    "micros": { "sodium": 260, "potassium": 400, "calcium": 50, "fer": 1.6, "magnesium": 45, "folates": 70, "vitamineC": 60, "vitamineD": 0 },
+    "macros": { "calories": 149, "proteines": 6.6, "glucides": 15.8, "sucres": 4.5, "fibres": 6.2, "lipides": 7, "graissesSaturees": 1 },
+    "micros": { "sodium": 296, "potassium": 431, "calcium": 49, "fer": 2.1, "magnesium": 65, "folates": 87, "vitamineC": 55, "vitamineD": 0 },
     "allergenes": ["sésame"],
     "atouts": [
       "Protéines et fibres des pois chiches",
@@ -660,11 +659,11 @@
     "regimes": ["grossesse", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Pomme", "quantite": "150 g" },
-      { "nom": "Purée d'amande complète", "quantite": "15 g" }
+      { "alimentId": "pomme", "nom": "Pomme", "grammes": 150 },
+      { "alimentId": "puree-amande", "nom": "Purée d'amande complète", "grammes": 15 }
     ],
-    "macros": { "calories": 180, "proteines": 4, "glucides": 23, "sucres": 16, "fibres": 5.5, "lipides": 8, "graissesSaturees": 0.7 },
-    "micros": { "sodium": 2, "potassium": 260, "calcium": 50, "fer": 0.7, "magnesium": 45, "folates": 10, "vitamineC": 7, "vitamineD": 0 },
+    "macros": { "calories": 170, "proteines": 3.6, "glucides": 18.8, "sucres": 16.3, "fibres": 5.1, "lipides": 8.7, "graissesSaturees": 0.6 },
+    "micros": { "sodium": 3, "potassium": 273, "calcium": 61, "fer": 0.7, "magnesium": 49, "folates": 12, "vitamineC": 8, "vitamineD": 0 },
     "allergenes": ["fruits à coque"],
     "atouts": [
       "Les lipides de l'amande ralentissent l'absorption du sucre de la pomme",
@@ -684,11 +683,11 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
     "indexGlycemique": "moyen",
     "ingredients": [
-      { "nom": "Lben pasteurisé", "quantite": "250 ml" },
-      { "nom": "Galette d'orge (kesra)", "quantite": "40 g" }
+      { "alimentId": "lben", "nom": "Lben pasteurisé", "grammes": 250, "quantite": "250 ml" },
+      { "alimentId": "kesra", "nom": "Galette d'orge (kesra)", "grammes": 40 }
     ],
-    "macros": { "calories": 220, "proteines": 10, "glucides": 31, "sucres": 12, "fibres": 4, "lipides": 6, "graissesSaturees": 2.5 },
-    "micros": { "sodium": 340, "potassium": 450, "calcium": 300, "fer": 1.2, "magnesium": 50, "folates": 25, "vitamineC": 2, "vitamineD": 0.1 },
+    "macros": { "calories": 208, "proteines": 11.5, "glucides": 32.1, "sucres": 12.1, "fibres": 3.2, "lipides": 3.9, "graissesSaturees": 1.7 },
+    "micros": { "sodium": 285, "potassium": 463, "calcium": 300, "fer": 0.9, "magnesium": 52, "folates": 23, "vitamineC": 3, "vitamineD": 0 },
     "allergenes": ["lait", "gluten"],
     "atouts": [
       "Lben pasteurisé : calcium et ferments",
@@ -708,11 +707,12 @@
     "regimes": ["diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Pois chiches grillés", "quantite": "40 g" },
-      { "nom": "Cumin, paprika", "quantite": "1 pincée" }
+      { "alimentId": "pois-chiche-grille", "nom": "Pois chiches grillés", "grammes": 40 },
+      { "alimentId": "cumin", "nom": "Cumin", "grammes": 1, "quantite": "1 pincée" },
+      { "alimentId": "paprika", "nom": "Paprika", "grammes": 1, "quantite": "1 pincée" }
     ],
-    "macros": { "calories": 140, "proteines": 8, "glucides": 20, "sucres": 2, "fibres": 7, "lipides": 3, "graissesSaturees": 0.3 },
-    "micros": { "sodium": 150, "potassium": 300, "calcium": 40, "fer": 2, "magnesium": 50, "folates": 110, "vitamineC": 1, "vitamineD": 0 },
+    "macros": { "calories": 155, "proteines": 8.3, "glucides": 23, "sucres": 4.1, "fibres": 6.5, "lipides": 2.8, "graissesSaturees": 0.3 },
+    "micros": { "sodium": 10, "potassium": 361, "calcium": 52, "fer": 2.9, "magnesium": 53, "folates": 121, "vitamineC": 0, "vitamineD": 0 },
     "allergenes": [],
     "atouts": [
       "Croquant sans friture",
@@ -732,13 +732,13 @@
     "regimes": ["grossesse", "post-partum"],
     "indexGlycemique": "moyen",
     "ingredients": [
-      { "nom": "Lait demi-écrémé pasteurisé", "quantite": "250 ml" },
-      { "nom": "Banane", "quantite": "100 g" },
-      { "nom": "Flocons d'avoine", "quantite": "20 g" },
-      { "nom": "Graines de lin moulues", "quantite": "5 g" }
+      { "alimentId": "lait-demi-ecreme", "nom": "Lait demi-écrémé pasteurisé", "grammes": 250, "quantite": "250 ml" },
+      { "alimentId": "banane", "nom": "Banane", "grammes": 100 },
+      { "alimentId": "avoine", "nom": "Flocons d'avoine", "grammes": 20 },
+      { "alimentId": "lin", "nom": "Graines de lin moulues", "grammes": 5 }
     ],
-    "macros": { "calories": 325, "proteines": 13, "glucides": 50, "sucres": 30, "fibres": 5, "lipides": 8, "graissesSaturees": 3 },
-    "micros": { "sodium": 120, "potassium": 820, "calcium": 330, "fer": 1.4, "magnesium": 85, "folates": 45, "vitamineC": 9, "vitamineD": 0.2 },
+    "macros": { "calories": 305, "proteines": 12.9, "glucides": 43.9, "sucres": 24.3, "fibres": 5.9, "lipides": 7.8, "graissesSaturees": 3 },
+    "micros": { "sodium": 113, "potassium": 846, "calcium": 329, "fer": 1.4, "magnesium": 102, "folates": 43, "vitamineC": 12, "vitamineD": 0.1 },
     "allergenes": ["lait", "gluten"],
     "atouts": [
       "Calories et hydratation pour soutenir la lactation",
@@ -758,15 +758,15 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Flocons d'avoine", "quantite": "45 g" },
-      { "nom": "Lait demi-écrémé pasteurisé", "quantite": "150 ml" },
-      { "nom": "Yaourt nature pasteurisé", "quantite": "60 g" },
-      { "nom": "Pomme râpée", "quantite": "60 g" },
-      { "nom": "Graines de chia", "quantite": "5 g" },
-      { "nom": "Cannelle", "quantite": "1 pincée" }
+      { "alimentId": "avoine", "nom": "Flocons d'avoine", "grammes": 45, "role": "glucide" },
+      { "alimentId": "lait-demi-ecreme", "nom": "Lait demi-écrémé pasteurisé", "grammes": 150, "quantite": "150 ml" },
+      { "alimentId": "yaourt-nature", "nom": "Yaourt nature pasteurisé", "grammes": 60 },
+      { "alimentId": "pomme", "nom": "Pomme râpée", "grammes": 60 },
+      { "alimentId": "chia", "nom": "Graines de chia", "grammes": 5 },
+      { "alimentId": "cannelle", "nom": "Cannelle", "grammes": 1, "quantite": "1 pincée" }
     ],
-    "macros": { "calories": 325, "proteines": 14, "glucides": 45, "sucres": 12, "fibres": 7, "lipides": 10, "graissesSaturees": 2.5 },
-    "micros": { "sodium": 90, "potassium": 420, "calcium": 260, "fer": 2.4, "magnesium": 95, "folates": 30, "vitamineC": 3, "vitamineD": 0.2 },
+    "macros": { "calories": 330, "proteines": 14, "glucides": 44.7, "sucres": 16.7, "fibres": 8.2, "lipides": 9.2, "graissesSaturees": 3.5 },
+    "micros": { "sodium": 96, "potassium": 569, "calcium": 322, "fer": 2.5, "magnesium": 107, "folates": 30, "vitamineC": 5, "vitamineD": 0.1 },
     "allergenes": ["lait", "gluten"],
     "atouts": [
       "Avoine trempée : digestion douce et glycémie stable",
@@ -786,15 +786,16 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Pain de seigle complet", "quantite": "50 g" },
-      { "nom": "Avocat", "quantite": "60 g" },
-      { "nom": "Œuf dur", "quantite": "1" },
-      { "nom": "Tomates cerises", "quantite": "50 g" },
-      { "nom": "Graines de courge", "quantite": "5 g" },
-      { "nom": "Citron, piment d'Espelette", "quantite": "au goût" }
+      { "alimentId": "pain-seigle", "nom": "Pain de seigle complet", "grammes": 50, "role": "glucide" },
+      { "alimentId": "avocat", "nom": "Avocat", "grammes": 60 },
+      { "alimentId": "oeuf", "nom": "Œuf dur", "grammes": 50, "quantite": "1 (50 g)", "role": "proteine" },
+      { "alimentId": "tomate", "nom": "Tomates cerises", "grammes": 50 },
+      { "alimentId": "courge", "nom": "Graines de courge", "grammes": 5 },
+      { "alimentId": "citron", "nom": "Citron (jus)", "grammes": 5, "quantite": "au goût" },
+      { "alimentId": "piment", "nom": "Piment d'Espelette", "grammes": 1, "quantite": "au goût" }
     ],
-    "macros": { "calories": 310, "proteines": 14, "glucides": 26, "sucres": 3, "fibres": 8, "lipides": 17, "graissesSaturees": 3.5 },
-    "micros": { "sodium": 380, "potassium": 620, "calcium": 70, "fer": 2.3, "magnesium": 75, "folates": 110, "vitamineC": 10, "vitamineD": 1.1 },
+    "macros": { "calories": 328, "proteines": 13.9, "glucides": 26.8, "sucres": 4.2, "fibres": 9.3, "lipides": 17.9, "graissesSaturees": 3.6 },
+    "micros": { "sodium": 328, "potassium": 657, "calcium": 60, "fer": 3.3, "magnesium": 91, "folates": 109, "vitamineC": 15, "vitamineD": 1 },
     "allergenes": ["gluten", "œufs"],
     "atouts": [
       "Bonnes graisses de l'avocat",
@@ -814,14 +815,15 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Flocons d'avoine mixés", "quantite": "40 g" },
-      { "nom": "Œuf", "quantite": "1" },
-      { "nom": "Fromage blanc pasteurisé", "quantite": "100 g" },
-      { "nom": "Fruits rouges", "quantite": "60 g" },
-      { "nom": "Levure, vanille", "quantite": "1 pincée" }
+      { "alimentId": "avoine", "nom": "Flocons d'avoine mixés", "grammes": 40, "role": "glucide" },
+      { "alimentId": "oeuf", "nom": "Œuf", "grammes": 50, "quantite": "1 (50 g)" },
+      { "alimentId": "fromage-blanc", "nom": "Fromage blanc pasteurisé", "grammes": 100, "role": "proteine" },
+      { "alimentId": "fruits-rouges", "nom": "Fruits rouges", "grammes": 60 },
+      { "alimentId": "levure", "nom": "Levure chimique", "grammes": 2, "quantite": "1 pincée" },
+      { "alimentId": "vanille", "nom": "Vanille", "grammes": 1, "quantite": "1 pincée" }
     ],
-    "macros": { "calories": 295, "proteines": 22, "glucides": 34, "sucres": 9, "fibres": 5, "lipides": 8, "graissesSaturees": 3 },
-    "micros": { "sodium": 210, "potassium": 380, "calcium": 180, "fer": 2, "magnesium": 70, "folates": 45, "vitamineC": 15, "vitamineD": 1 },
+    "macros": { "calories": 325, "proteines": 20, "glucides": 33.1, "sucres": 8.3, "fibres": 6.7, "lipides": 10.8, "graissesSaturees": 3.9 },
+    "micros": { "sodium": 323, "potassium": 447, "calcium": 292, "fer": 3.4, "magnesium": 83, "folates": 61, "vitamineC": 21, "vitamineD": 1.1 },
     "allergenes": ["gluten", "œufs", "lait"],
     "atouts": [
       "22 g de protéines dès le matin",
@@ -841,14 +843,17 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Fèves cuites", "quantite": "150 g" },
-      { "nom": "Pain pita complet", "quantite": "40 g" },
-      { "nom": "Tomate, persil", "quantite": "60 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
-      { "nom": "Cumin, ail, citron", "quantite": "au goût" }
+      { "alimentId": "feve", "nom": "Fèves cuites", "grammes": 150, "role": "proteine" },
+      { "alimentId": "pita-complet", "nom": "Pain pita complet", "grammes": 40, "role": "glucide" },
+      { "alimentId": "tomate", "nom": "Tomate", "grammes": 50 },
+      { "alimentId": "persil", "nom": "Persil", "grammes": 10 },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 10, "quantite": "2 c. à café" },
+      { "alimentId": "cumin", "nom": "Cumin", "grammes": 1, "quantite": "au goût" },
+      { "alimentId": "ail", "nom": "Ail", "grammes": 2, "quantite": "au goût" },
+      { "alimentId": "citron", "nom": "Citron (jus)", "grammes": 10, "quantite": "au goût" }
     ],
-    "macros": { "calories": 350, "proteines": 19, "glucides": 46, "sucres": 4, "fibres": 13, "lipides": 10, "graissesSaturees": 1.5 },
-    "micros": { "sodium": 450, "potassium": 640, "calcium": 80, "fer": 3.5, "magnesium": 90, "folates": 160, "vitamineC": 15, "vitamineD": 0 },
+    "macros": { "calories": 381, "proteines": 16.4, "glucides": 55.2, "sucres": 4.8, "fibres": 12.2, "lipides": 12.1, "graissesSaturees": 1.7 },
+    "micros": { "sodium": 230, "potassium": 680, "calcium": 92, "fer": 5, "magnesium": 107, "folates": 195, "vitamineC": 25, "vitamineD": 0 },
     "allergenes": ["gluten"],
     "atouts": [
       "13 g de fibres pour tenir jusqu'à midi",
@@ -868,12 +873,12 @@
     "regimes": ["grossesse", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Skyr nature pasteurisé", "quantite": "150 g" },
-      { "nom": "Granola maison sans sucre (avoine, noix, graines)", "quantite": "35 g" },
-      { "nom": "Kiwi", "quantite": "75 g" }
+      { "alimentId": "skyr", "nom": "Skyr nature pasteurisé", "grammes": 150, "role": "proteine" },
+      { "alimentId": "granola", "nom": "Granola maison sans sucre (avoine, noix, graines)", "grammes": 35, "role": "glucide" },
+      { "alimentId": "kiwi", "nom": "Kiwi", "grammes": 75 }
     ],
-    "macros": { "calories": 300, "proteines": 20, "glucides": 30, "sucres": 10, "fibres": 5, "lipides": 11, "graissesSaturees": 2 },
-    "micros": { "sodium": 70, "potassium": 450, "calcium": 220, "fer": 1.8, "magnesium": 80, "folates": 40, "vitamineC": 50, "vitamineD": 0 },
+    "macros": { "calories": 298, "proteines": 21.9, "glucides": 29.3, "sucres": 13.8, "fibres": 5.4, "lipides": 8.7, "graissesSaturees": 1 },
+    "micros": { "sodium": 66, "potassium": 617, "calcium": 197, "fer": 1.5, "magnesium": 82, "folates": 48, "vitamineC": 70, "vitamineD": 0 },
     "allergenes": ["lait", "gluten", "fruits à coque"],
     "atouts": [
       "Skyr très riche en protéines",
@@ -893,14 +898,17 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Blanc de poulet mariné (yaourt, ail, paprika, citron)", "quantite": "140 g" },
-      { "nom": "Taboulé (persil, menthe, tomate, boulgour)", "quantite": "180 g" },
-      { "nom": "Sauce toum légère au yaourt", "quantite": "40 g" },
-      { "nom": "Légumes croquants (concombre, radis)", "quantite": "60 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" }
+      { "alimentId": "blanc-poulet", "nom": "Blanc de poulet mariné (yaourt, ail, paprika, citron)", "grammes": 140, "role": "proteine" },
+      { "alimentId": "yaourt-nature", "nom": "Marinade : yaourt", "grammes": 15 },
+      { "alimentId": "paprika", "nom": "Marinade : paprika", "grammes": 1 },
+      { "alimentId": "taboule", "nom": "Taboulé (persil, menthe, tomate, boulgour)", "grammes": 180, "role": "glucide" },
+      { "alimentId": "sauce-toum", "nom": "Sauce toum légère au yaourt", "grammes": 40 },
+      { "alimentId": "concombre", "nom": "Concombre", "grammes": 40 },
+      { "alimentId": "radis", "nom": "Radis", "grammes": 20 },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 10, "quantite": "2 c. à café" }
     ],
-    "macros": { "calories": 455, "proteines": 42, "glucides": 40, "sucres": 5, "fibres": 8, "lipides": 14, "graissesSaturees": 3 },
-    "micros": { "sodium": 620, "potassium": 760, "calcium": 120, "fer": 3.5, "magnesium": 90, "folates": 90, "vitamineC": 40, "vitamineD": 0.3 },
+    "macros": { "calories": 589, "proteines": 51.5, "glucides": 35.5, "sucres": 7.1, "fibres": 7.3, "lipides": 25.6, "graissesSaturees": 4.8 },
+    "micros": { "sodium": 690, "potassium": 1032, "calcium": 151, "fer": 4.6, "magnesium": 110, "folates": 90, "vitamineC": 50, "vitamineD": 0.2 },
     "allergenes": ["lait", "gluten"],
     "atouts": [
       "42 g de protéines maigres",
@@ -920,15 +928,16 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Blanc de poulet grillé", "quantite": "130 g" },
-      { "nom": "Quinoa (cuit)", "quantite": "100 g" },
-      { "nom": "Avocat", "quantite": "50 g" },
-      { "nom": "Edamame cuits", "quantite": "40 g" },
-      { "nom": "Chou rouge, carotte", "quantite": "80 g" },
-      { "nom": "Sauce citron-tahini", "quantite": "1 c. à soupe" }
+      { "alimentId": "blanc-poulet", "nom": "Blanc de poulet grillé", "grammes": 130, "role": "proteine" },
+      { "alimentId": "quinoa", "nom": "Quinoa cuit", "grammes": 100, "role": "glucide" },
+      { "alimentId": "avocat", "nom": "Avocat", "grammes": 50 },
+      { "alimentId": "edamame", "nom": "Edamame cuits", "grammes": 40 },
+      { "alimentId": "chou", "nom": "Chou rouge", "grammes": 50 },
+      { "alimentId": "carotte", "nom": "Carotte", "grammes": 30 },
+      { "alimentId": "sauce-tahini", "nom": "Sauce tahini-citron", "grammes": 10, "quantite": "1 c. à soupe" }
     ],
-    "macros": { "calories": 500, "proteines": 44, "glucides": 38, "sucres": 5, "fibres": 11, "lipides": 19, "graissesSaturees": 3 },
-    "micros": { "sodium": 420, "potassium": 980, "calcium": 110, "fer": 4, "magnesium": 140, "folates": 180, "vitamineC": 35, "vitamineD": 0.2 },
+    "macros": { "calories": 530, "proteines": 52.7, "glucides": 31.6, "sucres": 5.5, "fibres": 10.9, "lipides": 19.8, "graissesSaturees": 3.3 },
+    "micros": { "sodium": 173, "potassium": 1169, "calcium": 128, "fer": 5.1, "magnesium": 160, "folates": 234, "vitamineC": 39, "vitamineD": 0.1 },
     "allergenes": ["soja", "sésame"],
     "atouts": [
       "44 g de protéines pour la récupération",
@@ -948,14 +957,17 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Falafels au four (pois chiches, herbes, cumin)", "quantite": "5 (120 g)" },
-      { "nom": "Houmous", "quantite": "50 g" },
-      { "nom": "Crudités (tomate, concombre, radis, sumac)", "quantite": "120 g" },
-      { "nom": "Pain pita complet", "quantite": "40 g" },
-      { "nom": "Sauce yaourt pasteurisé et menthe", "quantite": "40 g" }
+      { "alimentId": "falafel-four", "nom": "Falafels au four (pois chiches, herbes, cumin)", "grammes": 120, "quantite": "5 (120 g)", "role": "proteine" },
+      { "alimentId": "houmous", "nom": "Houmous", "grammes": 50 },
+      { "alimentId": "tomate", "nom": "Tomate", "grammes": 40 },
+      { "alimentId": "concombre", "nom": "Concombre", "grammes": 40 },
+      { "alimentId": "radis", "nom": "Radis", "grammes": 40 },
+      { "alimentId": "sumac", "nom": "Sumac", "grammes": 1, "quantite": "1 pincée" },
+      { "alimentId": "pita-complet", "nom": "Pain pita complet", "grammes": 40, "role": "glucide" },
+      { "alimentId": "sauce-yaourt-menthe", "nom": "Sauce yaourt pasteurisé et menthe", "grammes": 40 }
     ],
-    "macros": { "calories": 470, "proteines": 22, "glucides": 55, "sucres": 6, "fibres": 14, "lipides": 18, "graissesSaturees": 3 },
-    "micros": { "sodium": 640, "potassium": 720, "calcium": 160, "fer": 5, "magnesium": 110, "folates": 220, "vitamineC": 30, "vitamineD": 0.1 },
+    "macros": { "calories": 476, "proteines": 19.8, "glucides": 64.2, "sucres": 6.4, "fibres": 14.8, "lipides": 15.7, "graissesSaturees": 2.8 },
+    "micros": { "sodium": 801, "potassium": 979, "calcium": 156, "fer": 5.9, "magnesium": 155, "folates": 198, "vitamineC": 16, "vitamineD": 0 },
     "allergenes": ["gluten", "sésame", "lait"],
     "atouts": [
       "Falafels cuits au four : deux fois moins de graisses",
@@ -970,20 +982,23 @@
     "cuisine": "Grecque",
     "description": "Brochettes de poulet à l'origan, tzatziki, salade grecque (tomate, concombre, olives, feta pasteurisée) et un peu de pita.",
     "prix": 16,
-    "poids": 430,
+    "poids": 415,
     "creneaux": ["dejeuner"],
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Blanc de poulet à l'origan", "quantite": "130 g" },
-      { "nom": "Tzatziki (yaourt, concombre, ail)", "quantite": "60 g" },
-      { "nom": "Tomate, concombre, oignon rouge", "quantite": "150 g" },
-      { "nom": "Feta pasteurisée", "quantite": "30 g" },
-      { "nom": "Olives noires", "quantite": "15 g" },
-      { "nom": "Pain pita complet", "quantite": "30 g" }
+      { "alimentId": "blanc-poulet", "nom": "Blanc de poulet à l'origan", "grammes": 130, "role": "proteine" },
+      { "alimentId": "origan", "nom": "Origan", "grammes": 1, "quantite": "1 pincée" },
+      { "alimentId": "tzatziki", "nom": "Tzatziki (yaourt, concombre, ail)", "grammes": 40 },
+      { "alimentId": "tomate", "nom": "Tomate", "grammes": 60 },
+      { "alimentId": "concombre", "nom": "Concombre", "grammes": 50 },
+      { "alimentId": "oignon", "nom": "Oignon rouge", "grammes": 40 },
+      { "alimentId": "feta", "nom": "Feta pasteurisée", "grammes": 15 },
+      { "alimentId": "olive-noire", "nom": "Olives noires", "grammes": 15 },
+      { "alimentId": "pita-complet", "nom": "Pain pita complet", "grammes": 30, "role": "glucide" }
     ],
-    "macros": { "calories": 435, "proteines": 40, "glucides": 28, "sucres": 7, "fibres": 6, "lipides": 18, "graissesSaturees": 6 },
-    "micros": { "sodium": 680, "potassium": 700, "calcium": 230, "fer": 2.5, "magnesium": 70, "folates": 80, "vitamineC": 35, "vitamineD": 0.4 },
+    "macros": { "calories": 416, "proteines": 48.5, "glucides": 25.7, "sucres": 6.4, "fibres": 5, "lipides": 12.1, "graissesSaturees": 4.9 },
+    "micros": { "sodium": 656, "potassium": 753, "calcium": 198, "fer": 3.6, "magnesium": 86, "folates": 47, "vitamineC": 14, "vitamineD": 0.2 },
     "allergenes": ["lait", "gluten"],
     "atouts": [
       "Feta pasteurisée, autorisée pendant la grossesse",
@@ -1003,16 +1018,18 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
     "indexGlycemique": "moyen",
     "ingredients": [
-      { "nom": "Saumon cuit à cœur", "quantite": "110 g" },
-      { "nom": "Riz complet (cuit)", "quantite": "110 g" },
-      { "nom": "Edamame cuits", "quantite": "40 g" },
-      { "nom": "Concombre, chou", "quantite": "70 g" },
-      { "nom": "Mangue", "quantite": "40 g" },
-      { "nom": "Algues wakamé, sésame", "quantite": "10 g" },
-      { "nom": "Sauce soja réduite en sel", "quantite": "1 c. à café" }
+      { "alimentId": "saumon", "nom": "Saumon cuit à cœur", "grammes": 110, "role": "proteine" },
+      { "alimentId": "riz-complet", "nom": "Riz complet cuit", "grammes": 110, "role": "glucide" },
+      { "alimentId": "edamame", "nom": "Edamame cuits", "grammes": 40 },
+      { "alimentId": "concombre", "nom": "Concombre", "grammes": 40 },
+      { "alimentId": "chou", "nom": "Chou rouge ou blanc", "grammes": 30 },
+      { "alimentId": "mangue", "nom": "Mangue", "grammes": 40 },
+      { "alimentId": "algue-wakame", "nom": "Algues wakamé", "grammes": 8 },
+      { "alimentId": "sesame", "nom": "Graines de sésame", "grammes": 2 },
+      { "alimentId": "sauce-soja", "nom": "Sauce soja réduite en sel", "grammes": 5, "quantite": "1 c. à café" }
     ],
-    "macros": { "calories": 495, "proteines": 33, "glucides": 50, "sucres": 8, "fibres": 7, "lipides": 18, "graissesSaturees": 3.5 },
-    "micros": { "sodium": 560, "potassium": 780, "calcium": 80, "fer": 2.6, "magnesium": 110, "folates": 120, "vitamineC": 25, "vitamineD": 9 },
+    "macros": { "calories": 467, "proteines": 33.9, "glucides": 40.8, "sucres": 8.5, "fibres": 5.7, "lipides": 18.1, "graissesSaturees": 3.4 },
+    "micros": { "sodium": 317, "potassium": 909, "calcium": 102, "fer": 2.9, "magnesium": 133, "folates": 200, "vitamineC": 35, "vitamineD": 12.1 },
     "allergenes": ["poisson", "soja", "sésame"],
     "atouts": [
       "Saumon cuit, jamais cru : sûr pendant la grossesse",
@@ -1032,14 +1049,15 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
     "indexGlycemique": "moyen",
     "ingredients": [
-      { "nom": "Lentilles beluga (cuites)", "quantite": "120 g" },
-      { "nom": "Patate douce rôtie", "quantite": "100 g" },
-      { "nom": "Épinards, chou kale", "quantite": "80 g" },
-      { "nom": "Graines de courge", "quantite": "10 g" },
-      { "nom": "Sauce tahini-citron", "quantite": "1 c. à soupe" }
+      { "alimentId": "lentille", "nom": "Lentilles beluga cuites", "grammes": 120, "role": "proteine" },
+      { "alimentId": "patate-douce", "nom": "Patate douce rôtie", "grammes": 100, "role": "glucide" },
+      { "alimentId": "epinard", "nom": "Épinards", "grammes": 40 },
+      { "alimentId": "chou-kale", "nom": "Chou kale", "grammes": 40 },
+      { "alimentId": "courge", "nom": "Graines de courge", "grammes": 10 },
+      { "alimentId": "sauce-tahini", "nom": "Sauce tahini-citron", "grammes": 10, "quantite": "1 c. à soupe" }
     ],
-    "macros": { "calories": 440, "proteines": 20, "glucides": 58, "sucres": 10, "fibres": 15, "lipides": 14, "graissesSaturees": 2 },
-    "micros": { "sodium": 380, "potassium": 1100, "calcium": 140, "fer": 6, "magnesium": 150, "folates": 250, "vitamineC": 30, "vitamineD": 0 },
+    "macros": { "calories": 354, "proteines": 19.9, "glucides": 49.4, "sucres": 9.6, "fibres": 16.3, "lipides": 9.7, "graissesSaturees": 1.6 },
+    "micros": { "sodium": 116, "potassium": 1448, "calcium": 193, "fer": 7.8, "magnesium": 187, "folates": 370, "vitamineC": 82, "vitamineD": 0 },
     "allergenes": ["sésame"],
     "atouts": [
       "6 mg de fer végétal, avec de la vitamine C pour l'absorber",
@@ -1059,14 +1077,15 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Penne complètes (crues)", "quantite": "70 g" },
-      { "nom": "Blanc de poulet grillé", "quantite": "100 g" },
-      { "nom": "Pesto au basilic", "quantite": "15 g" },
-      { "nom": "Tomates cerises, roquette", "quantite": "100 g" },
-      { "nom": "Parmesan (affiné, sûr pendant la grossesse)", "quantite": "10 g" }
+      { "alimentId": "pates-completes", "nom": "Penne complètes (crues)", "grammes": 70, "role": "glucide" },
+      { "alimentId": "blanc-poulet", "nom": "Blanc de poulet grillé", "grammes": 100, "role": "proteine" },
+      { "alimentId": "pesto", "nom": "Pesto au basilic", "grammes": 15 },
+      { "alimentId": "tomate", "nom": "Tomates cerises", "grammes": 60 },
+      { "alimentId": "roquette", "nom": "Roquette", "grammes": 40 },
+      { "alimentId": "parmesan", "nom": "Parmesan (affiné, sûr pendant la grossesse)", "grammes": 10 }
     ],
-    "macros": { "calories": 525, "proteines": 40, "glucides": 55, "sucres": 4, "fibres": 8, "lipides": 16, "graissesSaturees": 4 },
-    "micros": { "sodium": 480, "potassium": 600, "calcium": 180, "fer": 3, "magnesium": 110, "folates": 60, "vitamineC": 20, "vitamineD": 0.2 },
+    "macros": { "calories": 536, "proteines": 46, "glucides": 47.9, "sucres": 4.6, "fibres": 7.9, "lipides": 15.1, "graissesSaturees": 4.1 },
+    "micros": { "sodium": 367, "potassium": 728, "calcium": 261, "fer": 4.5, "magnesium": 166, "folates": 78, "vitamineC": 15, "vitamineD": 0.2 },
     "allergenes": ["gluten", "lait", "fruits à coque"],
     "atouts": [
       "Pâtes complètes al dente : IG bas",
@@ -1086,14 +1105,18 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Dinde hachée", "quantite": "100 g" },
-      { "nom": "Haricots rouges (cuits)", "quantite": "120 g" },
-      { "nom": "Tomates concassées, poivrons, oignon", "quantite": "160 g" },
-      { "nom": "Yaourt nature pasteurisé", "quantite": "30 g" },
-      { "nom": "Cumin, paprika fumé, coriandre", "quantite": "au goût" }
+      { "alimentId": "dinde-hachee", "nom": "Dinde hachée cuite", "grammes": 100, "role": "proteine" },
+      { "alimentId": "haricot-rouge", "nom": "Haricots rouges cuits", "grammes": 120, "role": "glucide" },
+      { "alimentId": "tomate", "nom": "Tomates concassées", "grammes": 100 },
+      { "alimentId": "poivron", "nom": "Poivrons", "grammes": 40 },
+      { "alimentId": "oignon", "nom": "Oignon", "grammes": 20 },
+      { "alimentId": "yaourt-nature", "nom": "Yaourt nature pasteurisé", "grammes": 30 },
+      { "alimentId": "cumin", "nom": "Cumin", "grammes": 1, "quantite": "au goût" },
+      { "alimentId": "paprika", "nom": "Paprika fumé", "grammes": 1, "quantite": "au goût" },
+      { "alimentId": "coriandre", "nom": "Coriandre", "grammes": 2, "quantite": "au goût" }
     ],
-    "macros": { "calories": 375, "proteines": 36, "glucides": 35, "sucres": 8, "fibres": 12, "lipides": 10, "graissesSaturees": 3 },
-    "micros": { "sodium": 520, "potassium": 950, "calcium": 110, "fer": 4.5, "magnesium": 90, "folates": 110, "vitamineC": 60, "vitamineD": 0.2 },
+    "macros": { "calories": 364, "proteines": 40.4, "glucides": 36.1, "sucres": 7, "fibres": 10.4, "lipides": 6.8, "graissesSaturees": 2.1 },
+    "micros": { "sodium": 97, "potassium": 1222, "calcium": 115, "fer": 6.2, "magnesium": 107, "folates": 204, "vitamineC": 69, "vitamineD": 0.2 },
     "allergenes": ["lait"],
     "atouts": [
       "Protéines maigres et légumineuses",
@@ -1106,23 +1129,25 @@
     "slug": "curry-pois-chiches-epinards-riz",
     "nom": "Curry de pois chiches aux épinards et riz basmati",
     "cuisine": "Indienne",
-    "description": "Pois chiches et épinards mijotés dans une sauce tomate au curcuma et au lait de coco léger, riz basmati complet.",
+    "description": "Pois chiches et épinards mijotés dans une sauce tomate au curcuma, adoucie au yaourt, riz basmati complet.",
     "prix": 11.5,
     "poids": 430,
     "creneaux": ["diner"],
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "menopause"],
     "indexGlycemique": "moyen",
     "ingredients": [
-      { "nom": "Pois chiches (cuits)", "quantite": "150 g" },
-      { "nom": "Épinards", "quantite": "80 g" },
-      { "nom": "Sauce tomate", "quantite": "80 g" },
-      { "nom": "Lait de coco léger", "quantite": "50 ml" },
-      { "nom": "Riz basmati complet (cuit)", "quantite": "80 g" },
-      { "nom": "Curcuma, garam masala, gingembre", "quantite": "au goût" }
+      { "alimentId": "pois-chiche", "nom": "Pois chiches cuits", "grammes": 150, "role": "proteine" },
+      { "alimentId": "epinard", "nom": "Épinards", "grammes": 80 },
+      { "alimentId": "sauce-tomate", "nom": "Sauce tomate maison", "grammes": 80 },
+      { "alimentId": "yaourt-nature", "nom": "Yaourt nature pasteurisé", "grammes": 50 },
+      { "alimentId": "riz-complet", "nom": "Riz basmati complet cuit", "grammes": 80, "role": "glucide" },
+      { "alimentId": "curcuma", "nom": "Curcuma", "grammes": 1, "quantite": "au goût" },
+      { "alimentId": "garam-masala", "nom": "Garam masala", "grammes": 1, "quantite": "au goût" },
+      { "alimentId": "gingembre", "nom": "Gingembre frais", "grammes": 2, "quantite": "au goût" }
     ],
-    "macros": { "calories": 405, "proteines": 17, "glucides": 55, "sucres": 6, "fibres": 13, "lipides": 13, "graissesSaturees": 6 },
-    "micros": { "sodium": 480, "potassium": 820, "calcium": 160, "fer": 5.5, "magnesium": 110, "folates": 240, "vitamineC": 20, "vitamineD": 0 },
-    "allergenes": [],
+    "macros": { "calories": 438, "proteines": 21.1, "glucides": 71.3, "sucres": 13.7, "fibres": 16.2, "lipides": 8.1, "graissesSaturees": 1.9 },
+    "micros": { "sodium": 341, "potassium": 1336, "calcium": 238, "fer": 8.6, "magnesium": 192, "folates": 430, "vitamineC": 33, "vitamineD": 0.1 },
+    "allergenes": ["lait"],
     "atouts": [
       "Végétarien, riche en fer et folates",
       "Basmati complet : l'IG le plus bas des riz",
@@ -1141,13 +1166,18 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Filet de poulet", "quantite": "130 g" },
-      { "nom": "Aubergine, courgette, poivron, tomate", "quantite": "250 g" },
-      { "nom": "Huile d'olive vierge extra", "quantite": "2 c. à café" },
-      { "nom": "Thym, romarin, ail", "quantite": "au goût" }
+      { "alimentId": "blanc-poulet", "nom": "Filet de poulet", "grammes": 130, "role": "proteine" },
+      { "alimentId": "aubergine", "nom": "Aubergine", "grammes": 70 },
+      { "alimentId": "courgette", "nom": "Courgette", "grammes": 60 },
+      { "alimentId": "poivron", "nom": "Poivron", "grammes": 60 },
+      { "alimentId": "tomate", "nom": "Tomate", "grammes": 60 },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 10, "quantite": "2 c. à café" },
+      { "alimentId": "thym", "nom": "Thym", "grammes": 1, "quantite": "au goût" },
+      { "alimentId": "romarin", "nom": "Romarin", "grammes": 1, "quantite": "au goût" },
+      { "alimentId": "ail", "nom": "Ail", "grammes": 2, "quantite": "au goût" }
     ],
-    "macros": { "calories": 335, "proteines": 34, "glucides": 20, "sucres": 11, "fibres": 7, "lipides": 13, "graissesSaturees": 2 },
-    "micros": { "sodium": 400, "potassium": 980, "calcium": 70, "fer": 2.2, "magnesium": 75, "folates": 70, "vitamineC": 70, "vitamineD": 0.2 },
+    "macros": { "calories": 366, "proteines": 43.1, "glucides": 10.2, "sucres": 7.6, "fibres": 5.3, "lipides": 15.5, "graissesSaturees": 2.9 },
+    "micros": { "sodium": 109, "potassium": 944, "calcium": 81, "fer": 3.7, "magnesium": 77, "folates": 77, "vitamineC": 99, "vitamineD": 0.1 },
     "allergenes": [],
     "atouts": [
       "Seulement 20 g de glucides",
@@ -1167,14 +1197,18 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Crevettes décortiquées (cuites à cœur)", "quantite": "120 g" },
-      { "nom": "Nouilles soba (cuites)", "quantite": "110 g" },
-      { "nom": "Brocolis, poivron, pois gourmands", "quantite": "150 g" },
-      { "nom": "Sauce soja réduite en sel", "quantite": "1 c. à café" },
-      { "nom": "Huile de sésame, gingembre, ail", "quantite": "1 c. à café" }
+      { "alimentId": "crevette", "nom": "Crevettes décortiquées (cuites à cœur)", "grammes": 120, "role": "proteine" },
+      { "alimentId": "soba", "nom": "Nouilles soba cuites", "grammes": 110, "role": "glucide" },
+      { "alimentId": "brocoli", "nom": "Brocolis", "grammes": 60 },
+      { "alimentId": "poivron", "nom": "Poivron", "grammes": 50 },
+      { "alimentId": "pois-gourmand", "nom": "Pois gourmands", "grammes": 40 },
+      { "alimentId": "sauce-soja", "nom": "Sauce soja réduite en sel", "grammes": 5, "quantite": "1 c. à café" },
+      { "alimentId": "huile-sesame", "nom": "Huile de sésame", "grammes": 3, "quantite": "½ c. à café" },
+      { "alimentId": "gingembre", "nom": "Gingembre frais", "grammes": 2, "quantite": "au goût" },
+      { "alimentId": "ail", "nom": "Ail", "grammes": 2, "quantite": "au goût" }
     ],
-    "macros": { "calories": 360, "proteines": 30, "glucides": 40, "sucres": 6, "fibres": 6, "lipides": 9, "graissesSaturees": 1.5 },
-    "micros": { "sodium": 650, "potassium": 520, "calcium": 120, "fer": 2.8, "magnesium": 95, "folates": 60, "vitamineC": 55, "vitamineD": 0.1 },
+    "macros": { "calories": 312, "proteines": 38.1, "glucides": 32.1, "sucres": 5.4, "fibres": 5.2, "lipides": 4, "graissesSaturees": 0.5 },
+    "micros": { "sodium": 735, "potassium": 752, "calcium": 142, "fer": 2.7, "magnesium": 86, "folates": 90, "vitamineC": 142, "vitamineD": 0 },
     "allergenes": ["crustacés", "soja", "gluten", "sésame"],
     "atouts": [
       "Crevettes riches en protéines et en iode",
@@ -1194,14 +1228,19 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Légumes (carotte, courgette, céleri, tomate, chou)", "quantite": "220 g" },
-      { "nom": "Haricots blancs (cuits)", "quantite": "80 g" },
-      { "nom": "Petites pâtes complètes (crues)", "quantite": "25 g" },
-      { "nom": "Parmesan râpé", "quantite": "10 g" },
-      { "nom": "Huile d'olive, basilic", "quantite": "1 c. à café" }
+      { "alimentId": "carotte", "nom": "Carotte", "grammes": 50 },
+      { "alimentId": "courgette", "nom": "Courgette", "grammes": 50 },
+      { "alimentId": "celeri", "nom": "Céleri branche", "grammes": 30 },
+      { "alimentId": "tomate", "nom": "Tomate", "grammes": 50 },
+      { "alimentId": "chou", "nom": "Chou rouge ou blanc", "grammes": 40 },
+      { "alimentId": "haricot-blanc", "nom": "Haricots blancs cuits", "grammes": 80, "role": "proteine" },
+      { "alimentId": "pates-completes", "nom": "Petites pâtes complètes (crues)", "grammes": 25, "role": "glucide" },
+      { "alimentId": "parmesan", "nom": "Parmesan râpé", "grammes": 10 },
+      { "alimentId": "huile-olive", "nom": "Huile d'olive vierge extra", "grammes": 4, "quantite": "1 c. à café" },
+      { "alimentId": "basilic", "nom": "Basilic", "grammes": 1, "quantite": "au goût" }
     ],
-    "macros": { "calories": 275, "proteines": 15, "glucides": 38, "sucres": 8, "fibres": 11, "lipides": 7, "graissesSaturees": 2 },
-    "micros": { "sodium": 520, "potassium": 820, "calcium": 150, "fer": 3, "magnesium": 80, "folates": 110, "vitamineC": 30, "vitamineD": 0.1 },
+    "macros": { "calories": 327, "proteines": 16.9, "glucides": 44.8, "sucres": 7.4, "fibres": 11.3, "lipides": 8, "graissesSaturees": 2.5 },
+    "micros": { "sodium": 222, "potassium": 1099, "calcium": 261, "fer": 4.9, "magnesium": 121, "folates": 121, "vitamineC": 43, "vitamineD": 0.1 },
     "allergenes": ["gluten", "lait", "céleri"],
     "atouts": [
       "Hydratant et rassasiant",
@@ -1221,13 +1260,16 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Bœuf haché maigre (5 %)", "quantite": "120 g" },
-      { "nom": "Purée de chou-fleur", "quantite": "200 g" },
-      { "nom": "Sauce yaourt pasteurisé", "quantite": "40 g" },
-      { "nom": "Persil, coriandre, cumin, oignon", "quantite": "au goût" }
+      { "alimentId": "boeuf-hache-5", "nom": "Bœuf haché maigre (5 %)", "grammes": 120, "role": "proteine" },
+      { "alimentId": "chou-fleur", "nom": "Purée de chou-fleur", "grammes": 200 },
+      { "alimentId": "yaourt-nature", "nom": "Sauce yaourt pasteurisé", "grammes": 40 },
+      { "alimentId": "oignon", "nom": "Oignon", "grammes": 10 },
+      { "alimentId": "persil", "nom": "Persil", "grammes": 3, "quantite": "au goût" },
+      { "alimentId": "coriandre", "nom": "Coriandre", "grammes": 2, "quantite": "au goût" },
+      { "alimentId": "cumin", "nom": "Cumin", "grammes": 1, "quantite": "au goût" }
     ],
-    "macros": { "calories": 365, "proteines": 32, "glucides": 14, "sucres": 6, "fibres": 6, "lipides": 20, "graissesSaturees": 7 },
-    "micros": { "sodium": 500, "potassium": 850, "calcium": 120, "fer": 4, "magnesium": 60, "folates": 90, "vitamineC": 75, "vitamineD": 0.2 },
+    "macros": { "calories": 282, "proteines": 36.8, "glucides": 9.3, "sucres": 6.2, "fibres": 4.4, "lipides": 10, "graissesSaturees": 4.2 },
+    "micros": { "sodium": 167, "potassium": 1128, "calcium": 124, "fer": 5, "magnesium": 68, "folates": 134, "vitamineC": 102, "vitamineD": 0.2 },
     "allergenes": ["lait"],
     "atouts": [
       "Chou-fleur à la place des pommes de terre : 14 g de glucides",
@@ -1247,15 +1289,15 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Haricots noirs (cuits)", "quantite": "30 g" },
-      { "nom": "Cacao non sucré", "quantite": "6 g" },
-      { "nom": "Œuf", "quantite": "1/4" },
-      { "nom": "Purée d'amande", "quantite": "8 g" },
-      { "nom": "Chocolat noir 85 %", "quantite": "5 g" },
-      { "nom": "Érythritol (édulcorant)", "quantite": "8 g" }
+      { "alimentId": "haricot-noir", "nom": "Haricots noirs cuits", "grammes": 30 },
+      { "alimentId": "cacao", "nom": "Cacao non sucré", "grammes": 6 },
+      { "alimentId": "oeuf", "nom": "Œuf", "grammes": 12, "quantite": "¼" },
+      { "alimentId": "puree-amande", "nom": "Purée d'amande", "grammes": 8 },
+      { "alimentId": "chocolat-noir", "nom": "Chocolat noir 85 %", "grammes": 5 },
+      { "alimentId": "erythritol", "nom": "Érythritol (édulcorant)", "grammes": 8 }
     ],
-    "macros": { "calories": 160, "proteines": 6, "glucides": 14, "sucres": 4, "fibres": 5, "lipides": 9, "graissesSaturees": 2.5 },
-    "micros": { "sodium": 90, "potassium": 300, "calcium": 40, "fer": 2, "magnesium": 60, "folates": 50, "vitamineC": 0, "vitamineD": 0.2 },
+    "macros": { "calories": 150, "proteines": 7.6, "glucides": 9.7, "sucres": 1.2, "fibres": 6, "lipides": 9.1, "graissesSaturees": 2.7 },
+    "micros": { "sodium": 19, "potassium": 314, "calcium": 55, "fer": 2.6, "magnesium": 86, "folates": 57, "vitamineC": 0, "vitamineD": 0.2 },
     "allergenes": ["œufs", "fruits à coque"],
     "atouts": [
       "Haricots noirs et amande à la place de la farine blanche",
@@ -1275,14 +1317,14 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Flocons d'avoine", "quantite": "15 g" },
-      { "nom": "Purée de noisette", "quantite": "12 g" },
-      { "nom": "Cacao non sucré", "quantite": "5 g" },
-      { "nom": "Graines de chia", "quantite": "5 g" },
-      { "nom": "Datte deglet nour", "quantite": "1 (8 g)" }
+      { "alimentId": "avoine", "nom": "Flocons d'avoine", "grammes": 15 },
+      { "alimentId": "puree-noisette", "nom": "Purée de noisette", "grammes": 12 },
+      { "alimentId": "cacao", "nom": "Cacao non sucré", "grammes": 5 },
+      { "alimentId": "chia", "nom": "Graines de chia", "grammes": 5 },
+      { "alimentId": "datte", "nom": "Datte deglet nour", "grammes": 8, "quantite": "1 (8 g)" }
     ],
-    "macros": { "calories": 170, "proteines": 5, "glucides": 15, "sucres": 6, "fibres": 4, "lipides": 10, "graissesSaturees": 1.5 },
-    "micros": { "sodium": 5, "potassium": 200, "calcium": 40, "fer": 1.5, "magnesium": 55, "folates": 20, "vitamineC": 0, "vitamineD": 0 },
+    "macros": { "calories": 189, "proteines": 5.8, "glucides": 15.8, "sucres": 5.8, "fibres": 6.7, "lipides": 10.7, "graissesSaturees": 1.3 },
+    "micros": { "sodium": 2, "potassium": 285, "calcium": 63, "fer": 2.4, "magnesium": 86, "folates": 24, "vitamineC": 1, "vitamineD": 0 },
     "allergenes": ["gluten", "fruits à coque"],
     "atouts": [
       "Fibres et lipides qui ralentissent le sucre",
@@ -1302,14 +1344,16 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Fromage blanc pasteurisé", "quantite": "70 g" },
-      { "nom": "Base avoine et poudre d'amande", "quantite": "15 g" },
-      { "nom": "Œuf", "quantite": "1/4" },
-      { "nom": "Coulis de fruits rouges sans sucre", "quantite": "20 g" },
-      { "nom": "Érythritol (édulcorant), vanille", "quantite": "6 g" }
+      { "alimentId": "fromage-blanc", "nom": "Fromage blanc pasteurisé", "grammes": 70 },
+      { "alimentId": "avoine", "nom": "Flocons d'avoine (base)", "grammes": 8 },
+      { "alimentId": "amande", "nom": "Poudre d'amande (base)", "grammes": 7 },
+      { "alimentId": "oeuf", "nom": "Œuf", "grammes": 12, "quantite": "¼" },
+      { "alimentId": "fruits-rouges", "nom": "Coulis de fruits rouges sans sucre", "grammes": 20 },
+      { "alimentId": "erythritol", "nom": "Érythritol (édulcorant)", "grammes": 5 },
+      { "alimentId": "vanille", "nom": "Vanille", "grammes": 1, "quantite": "1 pincée" }
     ],
-    "macros": { "calories": 165, "proteines": 12, "glucides": 14, "sucres": 7, "fibres": 2, "lipides": 7, "graissesSaturees": 3 },
-    "micros": { "sodium": 120, "potassium": 200, "calcium": 150, "fer": 0.5, "magnesium": 20, "folates": 20, "vitamineC": 10, "vitamineD": 0.2 },
+    "macros": { "calories": 152, "proteines": 9.8, "glucides": 9.9, "sucres": 4.6, "fibres": 2.6, "lipides": 7.4, "graissesSaturees": 2.1 },
+    "micros": { "sodium": 45, "potassium": 223, "calcium": 112, "fer": 1, "magnesium": 42, "folates": 23, "vitamineC": 7, "vitamineD": 0.3 },
     "allergenes": ["lait", "œufs", "gluten", "fruits à coque"],
     "atouts": [
       "12 g de protéines : un dessert qui rassasie",
@@ -1329,14 +1373,14 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Poudre d'amande", "quantite": "12 g" },
-      { "nom": "Flocons d'avoine", "quantite": "12 g" },
-      { "nom": "Chocolat noir 85 %", "quantite": "6 g" },
-      { "nom": "Œuf", "quantite": "1/6" },
-      { "nom": "Érythritol (édulcorant)", "quantite": "6 g" }
+      { "alimentId": "amande", "nom": "Poudre d'amande", "grammes": 12 },
+      { "alimentId": "avoine", "nom": "Flocons d'avoine", "grammes": 12 },
+      { "alimentId": "chocolat-noir", "nom": "Chocolat noir 85 %", "grammes": 6 },
+      { "alimentId": "oeuf", "nom": "Œuf", "grammes": 8, "quantite": "⅙" },
+      { "alimentId": "erythritol", "nom": "Érythritol (édulcorant)", "grammes": 6 }
     ],
-    "macros": { "calories": 175, "proteines": 5, "glucides": 14, "sucres": 3, "fibres": 3, "lipides": 11, "graissesSaturees": 2.5 },
-    "micros": { "sodium": 60, "potassium": 150, "calcium": 40, "fer": 1.2, "magnesium": 50, "folates": 10, "vitamineC": 0, "vitamineD": 0.1 },
+    "macros": { "calories": 161, "proteines": 5.7, "glucides": 9.5, "sucres": 1.4, "fibres": 3.5, "lipides": 10.6, "graissesSaturees": 2.6 },
+    "micros": { "sodium": 12, "potassium": 190, "calcium": 49, "fer": 1.8, "magnesium": 64, "folates": 13, "vitamineC": 0, "vitamineD": 0.2 },
     "allergenes": ["gluten", "fruits à coque", "œufs"],
     "atouts": [
       "Poudre d'amande à la place de la farine blanche",
@@ -1356,14 +1400,14 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Avocat", "quantite": "60 g" },
-      { "nom": "Chocolat noir 85 % fondu", "quantite": "10 g" },
-      { "nom": "Cacao non sucré", "quantite": "5 g" },
-      { "nom": "Boisson à l'amande sans sucre", "quantite": "20 ml" },
-      { "nom": "Érythritol (édulcorant)", "quantite": "6 g" }
+      { "alimentId": "avocat", "nom": "Avocat", "grammes": 60 },
+      { "alimentId": "chocolat-noir", "nom": "Chocolat noir 85 % fondu", "grammes": 10 },
+      { "alimentId": "cacao", "nom": "Cacao non sucré", "grammes": 5 },
+      { "alimentId": "boisson-amande", "nom": "Boisson à l'amande sans sucre", "grammes": 20, "quantite": "20 ml" },
+      { "alimentId": "erythritol", "nom": "Érythritol (édulcorant)", "grammes": 6 }
     ],
-    "macros": { "calories": 190, "proteines": 4, "glucides": 12, "sucres": 5, "fibres": 7, "lipides": 14, "graissesSaturees": 4 },
-    "micros": { "sodium": 20, "potassium": 450, "calcium": 50, "fer": 2.5, "magnesium": 70, "folates": 60, "vitamineC": 5, "vitamineD": 0 },
+    "macros": { "calories": 170, "proteines": 3.3, "glucides": 3.8, "sucres": 1.7, "fibres": 7, "lipides": 14.7, "graissesSaturees": 4.7 },
+    "micros": { "sodium": 20, "potassium": 457, "calcium": 47, "fer": 2.3, "magnesium": 67, "folates": 50, "vitamineC": 6, "vitamineD": 0.2 },
     "allergenes": ["fruits à coque"],
     "atouts": [
       "Sans œuf cru : sûre pendant la grossesse",
@@ -1383,11 +1427,12 @@
     "regimes": ["grossesse", "post-partum", "diabete-type-1", "diabete-type-2", "menopause"],
     "indexGlycemique": "bas",
     "ingredients": [
-      { "nom": "Edamame (fèves de soja) cuits vapeur", "quantite": "100 g" },
-      { "nom": "Citron, fleur de sel", "quantite": "1 pincée" }
+      { "alimentId": "edamame", "nom": "Edamame (fèves de soja) cuits vapeur", "grammes": 100 },
+      { "alimentId": "citron", "nom": "Citron (jus)", "grammes": 5, "quantite": "au goût" },
+      { "alimentId": "sel", "nom": "Fleur de sel", "grammes": 0.5, "quantite": "1 pincée" }
     ],
-    "macros": { "calories": 125, "proteines": 11, "glucides": 9, "sucres": 2, "fibres": 5, "lipides": 5, "graissesSaturees": 0.7 },
-    "micros": { "sodium": 180, "potassium": 430, "calcium": 60, "fer": 2.2, "magnesium": 60, "folates": 310, "vitamineC": 6, "vitamineD": 0 },
+    "macros": { "calories": 122, "proteines": 12, "glucides": 9.3, "sucres": 2.3, "fibres": 5.2, "lipides": 5.2, "graissesSaturees": 0.6 },
+    "micros": { "sodium": 201, "potassium": 441, "calcium": 63, "fer": 2.3, "magnesium": 64, "folates": 312, "vitamineC": 8, "vitamineD": 0 },
     "allergenes": ["soja"],
     "atouts": [
       "310 µg de folates",

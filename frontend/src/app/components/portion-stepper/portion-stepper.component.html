@@ -1,0 +1,12 @@
+<div class="stepper" [class.modifie]="modifie">
+  <span class="texte">
+    <span class="type">{{ type }}</span>
+    <span class="ingredient">{{ ingredient }}</span>
+    <span *ngIf="modifie" class="reference">standard {{ reference }} g</span>
+  </span>
+  <span class="controles">
+    <button type="button" [disabled]="grammes <= min" (click)="moins()" [attr.aria-label]="'Diminuer ' + ingredient + ' de ' + pas + ' g'">−</button>
+    <span class="valeur" aria-live="polite">{{ grammes }} g</span>
+    <button type="button" [disabled]="grammes >= max" (click)="plus()" [attr.aria-label]="'Augmenter ' + ingredient + ' de ' + pas + ' g'">+</button>
+  </span>
+</div>

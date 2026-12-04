@@ -37,17 +37,30 @@ Le sujet couvre tous les principes obligatoires : CRUD sur plusieurs entités, f
 
 ## 3. Modèle de données
 
-L'énoncé exige au moins 2 entités avec CRUD complet. Le projet en prévoit 2 + une entité d'authentification.
+L'énoncé exige au moins 2 entités avec CRUD complet. Le projet en prévoit 4 (Plat, Commande, Patient, Programme), plus l'entité de référence Aliment et une entité d'authentification. Mis à jour le 2026-12-04.
+
+**Aliment** (référence, écriture réservée à l'admin ; importé de la table Ciqual de l'ANSES dans `seed.py`)
+`id (slug), nom, categorie, familles[] (familles « je n'aime pas » : pain, ail, poivron…), et pour 100 g : calories, proteines, glucides, sucres, fibres, lipides, graisses_saturees, sodium, potassium, calcium, fer, magnesium, folates, vitamine_c, vitamine_d, code_ciqual`
+Seuls les aliments utilisés par les plats sont importés (environ 130), pas les 3 000 lignes de Ciqual.
 
 **Plat** (CRUD complet, réservé à l'admin pour l'écriture)
-`id, nom, description, prix, imageUrl, creneaux[] (PETIT_DEJEUNER | DEJEUNER | DINER | COLLATION), regimes[] (DIABETE, CARDIAQUE…), calories, glucides, proteines, lipides, sodium, potassium, phosphore, texture (NORMALE | TENDRE | HACHEE | MIXEE), disponible`
+`id, slug, nom, cuisine, description, prix, poids, creneaux[] (PETIT_DEJEUNER | DEJEUNER | DINER | COLLATION), regimes[] (5 régimes), index_glycemique, allergenes[], atouts[]`
++ **PlatIngredient** (table de liaison) : `plat_id, aliment_id, nom_affiche, grammes, mesure (facultatif), role (PROTEINE | GLUCIDE | null)`
+Règle métier : les macros et micros d'un plat ne sont **jamais saisis**, ils sont calculés dans `services/` : somme des grammes × valeurs pour 100 g de chaque aliment. Au plus 5 g de graisses saturées par portion ; au plus une protéine et un glucide principaux.
 
 **Commande** = une semaine composée (CRUD complet par le client)
 `id, utilisateurId, regime, budget, semaineDu (date), statut (BROUILLON | VALIDEE | LIVREE | ANNULEE), lignes[] { jour, creneau, platId, prixUnitaire }, total, creeLe`
 Règle métier : une commande n'est modifiable ou supprimable que tant qu'elle est en `BROUILLON`.
 
+**Patient** (CRUD complet par le nutritionniste)
+`id, nutritionniste_id, prenom, nom, sexe, age, taille, poids, activite, regimes[], notes, allergenes[], aliments_exclus[] (familles), objectifs { calories, proteines, glucides, lipides }`
+
+**Programme** = semaine composée par le nutritionniste pour un patient (CRUD complet)
+`id, patient_id, semaine_du, lignes[] { jour, creneau, plat_id, grammes_proteine, grammes_glucide }`
+Règles : un programme par patient et par semaine ; plats compatibles avec tous les régimes du patient, sans ses allergènes ; portions entre la moitié et le double du standard.
+
 **Utilisateur** (inscription / connexion)
-`id, nom, prenom, email, motDePasseHash, telephone, adresse, role (CLIENT | ADMIN)`
+`id, nom, prenom, email, motDePasseHash, telephone, adresse, role (CLIENT | NUTRITIONNISTE | ADMIN)`
 
 Les profils de régime (règles nutritionnelles) sont des données de référence en lecture seule (`GET /api/regimes`).
 
@@ -67,11 +80,17 @@ Chaque endpoint est documenté dans Swagger : description, paramètres, corps de
 | POST | `/api/plats` | admin | Créer un plat |
 | PUT | `/api/plats/{id}` | admin | Modifier un plat |
 | DELETE | `/api/plats/{id}` | admin | Supprimer un plat |
+| GET | `/api/aliments` | public | Aliments et valeurs pour 100 g (`?categorie=`) |
+| POST / PUT / DELETE | `/api/aliments[/{id}]` | admin | Gérer les aliments (suppression refusée si un plat l'utilise) |
 | GET | `/api/commandes` | client | Mes commandes (admin : toutes) |
 | GET | `/api/commandes/{id}` | client | Détail d'une commande |
 | POST | `/api/commandes` | client | Créer une semaine (vérifie budget + régime côté serveur) |
 | PUT | `/api/commandes/{id}` | client | Modifier une semaine en brouillon |
 | DELETE | `/api/commandes/{id}` | client | Supprimer / annuler une semaine en brouillon |
+| GET / POST | `/api/patients` | nutritionniste | Mes patients / créer un patient |
+| GET / PUT / DELETE | `/api/patients/{id}` | nutritionniste | Fiche, modification, suppression (avec ses programmes) |
+| GET / POST | `/api/patients/{id}/programmes` | nutritionniste | Programmes du patient / nouvelle semaine |
+| GET / PUT / DELETE | `/api/programmes/{id}` | nutritionniste | Détail, modification, suppression d'un programme |
 
 ---
 
@@ -113,10 +132,12 @@ Chaque ligne devient une **Issue** GitHub (responsable, description, date limite
 | # | Issue | Branche |
 |---|---|---|
 | 1.1 | Initialiser l'API FastAPI : structure `backend/app/`, `config.py` (variables d'environnement), CORS, Swagger sur `/swagger`, `requirements.txt` | `feature/api-init` |
-| 1.2 | Modèles SQLModel (Utilisateur, Plat, Commande, LigneCommande) + migrations Alembic + `seed.py` (plats tunisiens, comptes admin et client de démo) | `feature/api-bdd` |
-| 1.3 | CRUD Plats : schémas Pydantic (`PlatCreate`, `PlatUpdate`, `PlatOut`), router, service | `feature/api-plats` |
+| 1.2 | Modèles SQLModel (Utilisateur, Aliment, Plat, PlatIngredient, Commande, LigneCommande, Patient, Programme) + migrations Alembic + `seed.py` (aliments depuis Ciqual, plats de `plats.json`, comptes admin, nutritionniste et client de démo) | `feature/api-bdd` |
+| 1.3 | CRUD Plats : schémas Pydantic (`PlatCreate`, `PlatUpdate`, `PlatOut`), router, service qui **calcule** macros et micros à partir des ingrédients (+ tests pytest du calcul) | `feature/api-plats` |
+| 1.3b | API Aliments : lecture publique, écriture admin, import Ciqual dans `seed.py` (codes Ciqual conservés pour la citation) | `feature/api-aliments` |
 | 1.4 | Auth : inscription, connexion, JWT, dépendances `utilisateur_courant` et `exiger_admin` | `feature/api-auth` |
 | 1.5 | CRUD Commandes + règles métier dans `services/` (budget, régime, modification seulement en brouillon) + tests pytest | `feature/api-commandes` |
+| 1.5b | CRUD Patients et Programmes (rôle nutritionniste) + règles dans `services/` (régimes, allergènes, une semaine par patient, bornes des portions) | `feature/api-nutritionniste` |
 | 1.6 | Finaliser la documentation Swagger : `summary`, description, paramètres, exemples de corps, tous les codes de réponse ; capture pour le README | `feature/api-swagger` |
 
 ### Phase 2 · Conteneurisation
@@ -154,6 +175,7 @@ Chaque ligne devient une **Issue** GitHub (responsable, description, date limite
 | 5.2 | `authInterceptor` + `errorInterceptor` (bonus) | `feature/interceptors` |
 | 5.3 | `authGuard` + `adminGuard` (bonus) | `feature/guards` |
 | 5.4 | Admin : liste, création, modification, suppression des plats (formulaire réactif) | `feature/admin-plats` |
+| 5.4b | Admin : gestion des aliments (valeurs pour 100 g, familles) ; modifier un aliment recalcule les plats qui l'utilisent | `feature/admin-aliments` |
 
 ### Phase 6 · Tests et qualité
 | # | Issue | Branche |

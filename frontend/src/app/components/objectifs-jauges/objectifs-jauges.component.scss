@@ -1,0 +1,81 @@
+.jauges {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.texte {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.valeurs {
+  color: var(--ink-soft);
+
+  strong {
+    color: var(--ink);
+  }
+}
+
+.etat {
+  font-size: 0.8125rem;
+}
+
+li[data-etat='ok'] .etat {
+  color: var(--tag-chronic-fg);
+  font-weight: 600;
+}
+
+li[data-etat='bas'] .etat,
+li[data-etat='haut'] .etat {
+  color: #9a3412;
+  font-weight: 600;
+}
+
+.barre {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--green-50);
+  overflow: hidden;
+}
+
+.remplie {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: #c98a5a;
+  transition: width 0.25s ease;
+
+  li[data-etat='ok'] & {
+    background: var(--tag-chronic-fg);
+  }
+
+  li[data-etat='haut'] & {
+    background: #9a3412;
+  }
+}
+
+/* The ±10 % target zone, drawn at the end of the bar (90 % to 100 %). */
+.zone {
+  position: absolute;
+  inset: 0 0 0 90%;
+  border-left: 2px solid var(--green-900);
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .remplie {
+    transition: none;
+  }
+}
