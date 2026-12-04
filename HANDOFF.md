@@ -14,10 +14,10 @@ The course requires: Angular app + our own REST API documented with Swagger UI +
 
 | | |
 |---|---|
-| Remote | `origin` = `github.com/Developpement-Web-IGL3/bentekaya-emna-healthy-for-all`, the course organisation (confirmed 2026-12-02; `Angluar-ICE4` is not used). `master` there is at `78693ca` and includes the restructure |
-| Current branch | `feature/catalogue-plats` (branched from `chore/structure-depot`), **uncommitted**: meal catalogue + CLAUDE.md/HANDOFF.md edits |
-| Commits | `588cbb7` initial commit → `f91e774` home-page → `0ace142` structure-repo |
-| `master` | Still at `f91e774`; `chore/structure-depot` is **not merged** and has **no Pull Request** yet |
+| Remote | `github.com/Developpement-Web-IGL3/bentekaya-emna-healthy-for-all`, the course organisation (confirmed 2026-12-02; `Angluar-ICE4` is not used). PRs #1 (`chore/structure-depot`) and #2 (`feature/catalogue-plats`) exist; remote `master` is at `3283c19`, which contains both branches |
+| Two local clones | `C:\Users\user\PhpstormProjects\bentekaya-emna-healthy-for-all` (origin = the org repo, plus a `github` remote = `emnabentekaya/healthy-for-all-backup`) and `C:\Users\user\dev\healthy-for-all` (origin still = old `emnabentekaya/healthy-for-all` URL, which GitHub redirects to the org repo). Both were in sync on 2026-12-03 |
+| Current branch | `feature/admin-space` at `d8da674` (admin meal CRUD + disliked ingredients + Kanban docs), committed, **not pushed**, no PR yet |
+| Commits | `588cbb7` initial → `f91e774` home-page → `0ace142` structure-repo → `78693ca` repo-structure (merge) → `129c541` client-space → `3283c19` weekly-meal-plan-and-allergies (merge) → `d8da674` admin-space |
 
 ## Done
 
@@ -67,9 +67,9 @@ The course requires: Angular app + our own REST API documented with Swagger UI +
 
 ## Next steps (in order)
 
-0. Review and commit on `feature/catalogue-plats` (it now also holds the client space and composer; consider splitting into a second commit/branch `feature/composer-semaine`), then open the PR(s). Data gap: with gluten + fish excluded, Diabète type 2 has only 1 lunch; add gluten-free lunches. Add unit tests for `PlatService` and `PrixPipe` once tests can run (Docker). Get the meal values checked by a dietitian if possible, and add meals for the 7 other diets.
-1. **User:** send GitHub username via Classroom, accept the `Angluar-ICE4` invitation, create the repo there, push the history, add the teacher as collaborator (plan tasks 0.1, 0.2).
-2. Open a Pull Request from `chore/structure-depot` into the default branch (course workflow: everything goes through PRs).
+0. Push `feature/admin-space` and open its Pull Request into `master`. Data gap: with gluten + fish excluded, Diabète type 2 has only 1 lunch; add gluten-free lunches. Add unit tests for `PlatService` and `PrixPipe` once tests can run (Docker). Get the meal values checked by a dietitian if possible.
+1. **User:** check the teacher is a collaborator on the org repo (plan task 0.2).
+2. Optional: point this clone's `origin` at the org URL (`git remote set-url origin https://github.com/Developpement-Web-IGL3/bentekaya-emna-healthy-for-all.git`); the old URL works only through GitHub's redirect.
 3. **User:** create the Kanban "Suivi du projet - Healthy for All" (Board template; columns 📌 Backlog, 📝 À faire, 🔄 En cours, 👀 En revue, ✅ Terminé; a `Date limite` date field; workflows for added / closed / merged). Then create the Issues, manually or via `gh` (task 0.3).
 4. Tasks 0.5–0.7: cahier des charges, mockups, design diagrams in `docs/`.
 5. Phase 1: FastAPI backend (`feature/api-init` first).
